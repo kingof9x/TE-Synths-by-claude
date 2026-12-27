@@ -282,11 +282,11 @@
       "plus"
     ],
     "display": {
-      "stateBytes": 40,
+      "stateBytes": 56,
       "stateAlignment": 4,
       "paths": 0,
       "points": 0,
-      "nodes": 72,
+      "nodes": 144,
       "texts": 9,
       "palette": 4
     }

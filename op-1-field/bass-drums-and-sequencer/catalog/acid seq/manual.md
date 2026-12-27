@@ -2,7 +2,7 @@
 
 A sequencer that makes up acid bass lines of up to 64 steps and keeps one on every key, the way the finger sequencer does. Made for acid rain, and it plays any synth engine.
 
-![The 24 keys and the chosen key's pattern as rooftops](screen.png)
+![A map of the whole pattern, and Clawd running over its steps as rooftops](screen.png)
 
 > Not yet tried on an OP-1 Field: it builds and passes its tests on a computer. Please report what you find.
 
@@ -79,4 +79,4 @@ Set acid rain's accent and slide to auto. Accented steps are sent at velocity 10
 
 ## The page
 
-Each step is a rooftop: its height is the pitch and its width the length. Red steps are accented, a slope is a slide and water is a rest. Clawd runs along the step playing. A longer pattern shows 16 steps at a time, and the top right says which.
+Each step is a rooftop: its height is the pitch and its width the length. Red steps are accented, a slope is a slide and water is a rest. The pattern goes past Clawd as it plays, and a dashed post marks its first step. The strip above is a map of the whole pattern, up to 64 steps, with an orange mark under the step playing. The top right names the key the knobs are on, and the key playing when it is another.

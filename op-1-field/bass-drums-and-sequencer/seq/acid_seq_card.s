@@ -20,7 +20,7 @@ op1f_card_acid_seq_level:
 .global op1f_card_acid_seq
 .type op1f_card_acid_seq, STT_OBJECT
 op1f_card_acid_seq:
-    .long 0x44524143, 64, 5, 2
+    .long 0x44524143, 64, 5, 3
     .ascii "acid seq"
     .fill 8, 1, 0
     .long acid_frame

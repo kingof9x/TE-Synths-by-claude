@@ -1,0 +1,4 @@
+plugins/blot ("clawd blot") is op1r's plugins/blot by pcppcp (Copyright (C) 2026 pcppcp, GPL-3.0-or-later with the
+OP-1 firmware permission): blot.c down to its screen section, blot_dsp.S, blot_tables.h and gen_tables.py are
+unchanged apart from the engine symbol's name. Its filter follows Open303's TeeBeeFilter (Robin Schmidt, MIT).
+Only the screen is new.

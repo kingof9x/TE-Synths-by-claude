@@ -158,16 +158,23 @@ static void aq_start(aq_seq_t *s)
 }
 static void aq_stop(int m) { aq[m & 1].running = 0; aq_silence(m & 1); }
 
-/* before a change: what there is now goes on the undo pile, the oldest of five off it (loops: a plugin links no memmove) */
+/* byte by byte: the compiler turns a struct's copy into a call to memcpy, which a plugin cannot make */
+static void aq_copy(void *to, const void *from, unsigned bytes)
+{
+    volatile uint8_t *a = (volatile uint8_t *)to;
+    const uint8_t *b = (const uint8_t *)from;
+    while (bytes--) *a++ = *b++;
+}
+/* before a change: what there is now goes on the undo pile, the oldest of five off it */
 static void aq_remember(aq_seq_t *s)
 {
     if (s->undo_count == AQ_KEPT) {
-        for (int i = 0; i + 1 < AQ_KEPT; i++) s->undo[i] = s->undo[i + 1];
+        for (int i = 0; i + 1 < AQ_KEPT; i++) aq_copy(&s->undo[i], &s->undo[i + 1], sizeof s->undo[i]);
         s->undo_count--;
     }
     aq_moment_t *now = &s->undo[s->undo_count++];
-    for (int k = 0; k < AQ_KEYS; k++) now->keys[k] = s->keys[k];
-    now->set = s->set;
+    aq_copy(now->keys, s->keys, sizeof now->keys);
+    aq_copy(&now->set, &s->set, sizeof now->set);
 }
 /* the last change taken back */
 static void aq_undo(int m)
@@ -175,8 +182,8 @@ static void aq_undo(int m)
     aq_seq_t *s = &aq[m & 1];
     if (!s->undo_count) return;
     const aq_moment_t *was = &s->undo[--s->undo_count];
-    for (int k = 0; k < AQ_KEYS; k++) s->keys[k] = was->keys[k];
-    s->set = was->set;
+    aq_copy(s->keys, was->keys, sizeof s->keys);
+    aq_copy(&s->set, &was->set, sizeof s->set);
     if (!s->set.latch && !s->held) aq_stop(m);
     s->remake = 1;
 }
@@ -186,7 +193,7 @@ static void aq_previous(aq_seq_t *s)
     const int k = s->chosen;
     if (!s->before_count[k]) return;
     aq_remember(s);
-    s->keys[k] = s->before[k][--s->before_count[k]];
+    aq_copy(&s->keys[k], &s->before[k][--s->before_count[k]], sizeof s->keys[k]);
     s->remake = 1;
 }
 
@@ -194,10 +201,10 @@ static void aq_previous(aq_seq_t *s)
 static void aq_new_line(aq_seq_t *s, int key)
 {
     if (s->before_count[key] == AQ_KEPT) {
-        for (int i = 0; i + 1 < AQ_KEPT; i++) s->before[key][i] = s->before[key][i + 1];
+        for (int i = 0; i + 1 < AQ_KEPT; i++) aq_copy(&s->before[key][i], &s->before[key][i + 1], sizeof s->before[key][i]);
         s->before_count[key]--;
     }
-    s->before[key][s->before_count[key]++] = s->keys[key];
+    aq_copy(&s->before[key][s->before_count[key]++], &s->keys[key], sizeof s->keys[key]);
     unsigned n = 1u + ((cw_hash(aq_clock + (unsigned)key * 7u, aq_frames + s->keys[key].line) * 99u) >> 8);
     if (n == s->keys[key].line) n = n % 99u + 1u;
     s->keys[key].line = (uint8_t)n;

@@ -9,11 +9,13 @@
 //
 // Values: knobs model, timbre, color, fm depth; with shift fm ratio, bits, rate, drift.
 //
-// The page: the model's name, large, and Clawd in two braids that the knobs shape and the sound moves.
+// The page: Clawd between two paisley ornaments with the wave running round inside them, over a sheet of typed characters.
 #define MACROOSC_DELAY_SLOTS 1
 #include "build_r6e_card.h"
 #include "port.h"
 #include "clawd.h"
+#include "scene.h"
+#include "paisley.h"
 #include "machine/engine.cpp"
 
 typedef unsigned u32;
@@ -144,61 +146,191 @@ static void value_text(u32 i, int v, screen::Text& t, int& fraction) {
     }
 }
 
-struct Hills {
-    static int ridge(int x, int tall, int step, int from) {
-        return (tall * (9011 + ((4915 * sine(x * step + from)) >> 14) + ((2458 * sine(((x * step * 11) >> 2) + from * 3)) >> 14))) >> 14;
+// The page is after the art printed on the panel of the module the sound comes from: grey ornaments, lace, dotted lines
+// and teal and pink labels, drawn anew (paisley.h), over a sheet of typed characters.
+const unsigned TEAL = OP1F_COLOUR(0x00, 0x9a, 0xa0), PINK = OP1F_COLOUR(0xd8, 0x36, 0x5d);
+
+// One ornament, drawn once a picture and shown twice: as it is at the left, as its mirror image at the right.
+struct Ornament {
+    enum { W = 164, H = 132, MIDDLE_X = 82, MIDDLE_Y = 66, COLOURS = 8, AT_X = 100, AT_Y = 36 };   // AT_: where it stands on the screen
+    enum { NOTHING, INK_DIM, INK_MID, INK_GREY, INK_LIGHT, INK_WHITE, INK_TEAL, INK_PINK };
+    unsigned char at[H][W];
+    short left[H], right[H];                                 // what each row covers: no characters show through it
+    int c, s;                                                // how far it is turned
+
+    void clear(int turn) {
+        u32* words = (u32*)(void*)&at[0][0];
+        for (u32 i = 0; i < (u32)(W * H) / 4u; ++i) words[i] = 0;
+        for (int y = 0; y < H; ++y) { left[y] = W; right[y] = -1; }
+        c = clawd::cosine(turn);
+        s = clawd::sine(turn);
     }
-    static int sine(int turn) { return clawd::sine(turn); }
-    int operator()(int x, int y) const { return y > 158 - ridge(x, 26, 468, 36045) ? 192 : y > 158 - ridge(x, 46, 285, 6554) ? 77 : 0; }
-};
-
-// Two braids of three strands run out from Clawd's head, drawn in cells of three pixels: 56 along, 28 down.
-enum { ALONG = 56, DOWN = 28 };
-static unsigned char braid[DOWN][ALONG];                     // 0 nothing, 1 an edge, 2 to 4 a strand, 5 to 7 its underside
-
-// timbre opens the braids, color twists them, fm shakes them (its ratio how finely), drift bends them slowly, bits and
-// rate step them, and the sound's own level keeps them moving.
-static void plait(const int* value, u32 ms, int loud) {
-    using namespace clawd;
-    for (u32 r = 0; r < (u32)DOWN; ++r)
-        for (u32 c = 0; c < (u32)ALONG; ++c) braid[r][c] = 0;
-    const int open = 6 * 16 + ((value[TIMBRE] * 320) >> 15), twist = 307 + ((value[COLOR] * 870) >> 15);
-    const int fine = 256 + ((value[FM_RATIO] * 2048) >> 15), shake = value[FM_DEPTH] >> 1, bend = (value[DRIFT] * 22938) >> 15;
-    const int hold = 1 + (((32767 - value[RATE]) * 5 + 16384) >> 15);                 // cells a step along
-    int rise = ((32767 - value[BITS]) * 14 + 16384) >> 15;                            // pixels a step up
-    if (rise < 3) rise = 3;
-    const u32 over = clawd::udiv(65536u, (u32)rise) + 1u;
-    const int live = 115 + ((141 * loud) >> 15);
-    int held = 0, count = 0;
-    for (int c = 0; c < ALONG; ++c) {
-        if (count == 0) held = c;
-        if (++count >= hold) count = 0;
-        const int f = held * 1170;                                                   // 0 to 65536 along the braid
-        const int turn = ((f * twist) >> 8) - spin(ms, 6453) + ((sine(((f * fine) >> 8) - spin(ms, 18641)) * shake) >> 13)
-                       + ((sine(((f * 589) >> 8) + spin(ms, 9869)) * bend) >> 14);
-        int wide = 92 + ((f * 6) >> 8);                                              // it opens from the head, Q8
-        if (wide > 256) wide = 256;
-        wide = (wide * (256 - ((f * 90) >> 16))) >> 8;
-        const int swing = (((open * wide) >> 8) * live) >> 8;                         // Q4 pixels
-        int y[3], z[3];
-        for (int i = 0; i < 3; ++i) {
-            const int at = turn + i * 21845;
-            const int raw = ((sine(at) * swing) >> 18) + ((f * 8) >> 16) + 42 + (rise >> 1);
-            y[i] = (int)(((u32)raw * over) >> 16) * rise;
-            z[i] = sine(2 * at + 16384);
+    int x_of(int x, int y) const { return (MIDDLE_X << 4) + ((x * c - y * s) >> 14); }
+    int y_of(int x, int y) const { return (MIDDLE_Y << 4) + ((x * s + y * c) >> 14); }
+    void dot(int x, int y, int size, int ink) {
+        for (int r = y; r < y + size; ++r) {
+            if ((unsigned)r >= (unsigned)H) continue;
+            for (int q = x; q < x + size; ++q)
+                if ((unsigned)q < (unsigned)W) at[r][q] = (unsigned char)ink;
+            if (x < left[r]) left[r] = (short)(x < 0 ? 0 : x);
+            if (x + size > right[r]) right[r] = (short)(x + size > W ? W : x + size);
         }
-        int order[3] = {0, 1, 2};                                                    // the furthest first
-        for (int pass = 0; pass < 2; ++pass)
-            for (int i = 0; i < 2; ++i)
-                if (z[order[i]] > z[order[i + 1]]) { const int o = order[i]; order[i] = order[i + 1]; order[i + 1] = o; }
-        for (int k = 0; k < 3; ++k) {
-            const int i = order[k], top = ((y[i] * 171) >> 9) - 2;                    // y / 3
-            for (int r = 0; r < 5; ++r) {
-                if (top + r < 0 || top + r >= DOWN) continue;
-                braid[top + r][c] = (unsigned char)(r == 0 || r == 4 ? 1 : r == 3 ? 5 + i : 2 + i);
+    }
+    void line(int x0, int y0, int x1, int y1, int size, int ink) {      // Q4 pixels
+        x0 >>= 4; y0 >>= 4; x1 >>= 4; y1 >>= 4;
+        const int wide = x1 < x0 ? x0 - x1 : x1 - x0, tall = y1 < y0 ? y0 - y1 : y1 - y0;
+        const int right_way = x1 < x0 ? -1 : 1, down_way = y1 < y0 ? -1 : 1;
+        int off = wide - tall;
+        for (int n = wide > tall ? wide : tall; n >= 0; --n) {
+            dot(x0, y0, size, ink);
+            const int twice = 2 * off;
+            if (twice > -tall) { off -= tall; x0 += right_way; }
+            if (twice < wide) { off += wide; y0 += down_way; }
+        }
+    }
+    void layer(int which, int size, int ink) {
+        int px = 0, py = 0;
+        for (int i = 0; i < PAISLEY_POINTS; ++i) {
+            const short* p = PAISLEY_AT[which][i];
+            const int x = x_of(p[0], p[1]), y = y_of(p[0], p[1]);
+            if (i) line(px, py, x, y, size, ink);
+            px = x;
+            py = y;
+        }
+    }
+    // Whether a character at (x, y) of the screen would show through it.
+    bool covers(int x, int y) const {
+        const int r = y - AT_Y + 3, q = (x < 240 ? x : 474 - x) - AT_X + MIDDLE_X;
+        return (unsigned)r < (unsigned)H && q + 6 > left[r] && q < right[r];
+    }
+    void paint(void* canvas) const {
+        static const unsigned short INK[COLOURS] = {
+            0, (unsigned short)clawd::DIM, (unsigned short)clawd::MID, (unsigned short)clawd::GREY, (unsigned short)clawd::LIGHT,
+            (unsigned short)clawd::WHITE, (unsigned short)TEAL, (unsigned short)PINK};
+        for (int y = 0; y < H; y += 3) {
+            clawd::clear_dots();
+            bool any = false;
+            for (int r = 0; r < 3 && y + r < H; ++r) {
+                unsigned short* row = clawd::dots.at + r * 480;
+                for (int x = left[y + r]; x < right[y + r]; ++x) {
+                    const u32 k = at[y + r][x];
+                    if (!k) continue;
+                    row[AT_X - MIDDLE_X + x] = row[479 - AT_X + MIDDLE_X - x] = INK[k];
+                    any = true;
+                }
             }
+            if (any) op1f_paint_block(canvas, 0, AT_Y + y, 480, 3, clawd::dots.at, 480, 0);
         }
     }
+};
+CLAWD_WORDS static Ornament ornament;
+
+// The wave runs round inside the ornament. The model gives it its turns and its overtone, timbre how high that stands,
+// color a second wave in pink and the eyes in the middle, fm depth shakes it at the fm ratio, bits step its height, rate
+// how long it holds one, and the sound's own level makes it swell. Drift rocks the whole ornament.
+static void draw_ornament(const int* value, int model, u32 ms, int loud, u32 since) {
+    using namespace clawd;
+    Ornament& o = ornament;
+    o.clear(((sine(spin(ms, 8000)) * (600 + ((value[DRIFT] * 2400) >> 15))) >> 14));
+    const int struck = since < 320u ? (int)(since * PAISLEY_LACE) >> 8 : 99;           // the hit runs along the lace
+    static const signed char RING[7][2] = {{5, 0}, {3, 4}, {-1, 5}, {-4, 2}, {-4, -2}, {-1, -5}, {3, -4}};
+    for (int i = 0; i < PAISLEY_LACE; ++i) {
+        const int x = o.x_of(PAISLEY_RING[i][0], PAISLEY_RING[i][1]) >> 4, y = o.y_of(PAISLEY_RING[i][0], PAISLEY_RING[i][1]) >> 4;
+        const bool hit = i <= struck && i > struck - 5;
+        for (int k = 0; k < 7; ++k) o.dot(x + RING[k][0], y + RING[k][1], hit ? 2 : 1, hit ? Ornament::INK_WHITE : Ornament::INK_GREY);
+        o.dot(x - 1, y - 1, 2, hit ? Ornament::INK_WHITE : ((i + (int)(ms >> 8)) & 3) == 0 ? Ornament::INK_TEAL : Ornament::INK_GREY);
+    }
+    const int bright = 2 + ((loud * 5) >> 15);
+    for (int i = 0; i < PAISLEY_TICKS; ++i) {
+        const short* p = PAISLEY_TICK[i];
+        const bool on = ((i - (int)(ms >> 6)) & 7) < bright;
+        o.line(o.x_of(p[0], p[1]), o.y_of(p[0], p[1]), o.x_of(p[2], p[3]), o.y_of(p[2], p[3]), 1, on ? Ornament::INK_LIGHT : Ornament::INK_DIM);
+    }
+    o.layer(PAISLEY_EDGE, 2, Ornament::INK_LIGHT);
+    o.layer(PAISLEY_RIM, 1, Ornament::INK_GREY);
+    o.layer(PAISLEY_HEART, 1, Ornament::INK_GREY);
+    for (int i = 1; i < PAISLEY_POINTS; i += 3) {                 // two strings of beads, a light running along each
+        const bool on = ((i - (int)(ms >> 5)) & 15) < 3;
+        const short *p = PAISLEY_AT[PAISLEY_BEADS][i], *q = PAISLEY_AT[PAISLEY_INNER][i];
+        o.dot(o.x_of(p[0], p[1]) >> 4, o.y_of(p[0], p[1]) >> 4, 2, on ? Ornament::INK_WHITE : Ornament::INK_PINK);
+        if (i & 1) o.dot(o.x_of(q[0], q[1]) >> 4, o.y_of(q[0], q[1]) >> 4, 2, on ? Ornament::INK_WHITE : Ornament::INK_TEAL);
+    }
+
+    const int eyes = 4 + ((value[COLOR] * 6) >> 15), apart = (int)udiv((PAISLEY_POINTS - 22) << 8, (u32)eyes);
+    for (int e = 0; e < eyes; ++e) {
+        const int i = 12 + ((e * apart + (apart >> 1)) >> 8);
+        const short *u = PAISLEY_AT[PAISLEY_SEED_OUT][i], *v = PAISLEY_AT[PAISLEY_SEED_IN][i];
+        const int mx = (u[0] + v[0]) >> 1, my = (u[1] + v[1]) >> 1, lx = (u[0] - v[0]) >> 1, ly = (u[1] - v[1]) >> 1;
+        int px = 0, py = 0;
+        for (int k = 0; k <= 8; ++k) {
+            const int a = sine(k * 8192 + 16384), b = (sine(k * 8192) * 7) >> 4;
+            const int x = mx + ((lx * a - ly * b) >> 14), y = my + ((ly * a + lx * b) >> 14);
+            const int qx = o.x_of(x, y), qy = o.y_of(x, y);
+            if (k) o.line(px, py, qx, qy, 1, e & 1 ? Ornament::INK_GREY : Ornament::INK_TEAL);
+            px = qx;
+            py = qy;
+        }
+        o.dot((o.x_of(mx, my) >> 4) - 1, (o.y_of(mx, my) >> 4) - 1, 2, Ornament::INK_LIGHT);
+    }
+
+    const int turns = (3 + (int)udiv((u32)model * 5u, 47u)) * 745, overtone = 2 + (model & 3);     // 745: 1 / 88 of a turn
+    const int high = (56 + ((value[TIMBRE] * 170) >> 15)) * (90 + ((loud * 166) >> 15)) >> 8;     // Q4 pixels
+    const int hold = 1 + (((32767 - value[RATE]) * 7 + 16384) >> 15), ratio = 256 + ((value[FM_RATIO] * 2048) >> 15);
+    const u32 step = 1u + (u32)(((32767 - value[BITS]) * 95) >> 15), over = udiv(65536u, step) + 1u;      // Q4 pixels
+    for (int pass = value[COLOR] > 3000 ? 0 : 1; pass < 2; ++pass) {
+        int px = 0, py = 0, height = 0, count = 0;
+        for (int i = 0; i < PAISLEY_POINTS; ++i) {
+            if (count == 0) {
+                const int along = i * 745;
+                const int turn = i * turns + (int)spin(ms, 25000) + (pass ? 0 : 20000)
+                               + ((sine(((along * ratio) >> 8) - (int)spin(ms, 60000)) * (value[FM_DEPTH] >> 2)) >> 13);
+                int w = (sine(turn) * 11 + ((sine(turn * overtone) * (value[TIMBRE] >> 7)) >> 5)) >> 4;       // about Q14
+                w = (w * high) >> 14;
+                if (!pass) w = (w * value[COLOR]) >> 15;
+                w = (w * sine((along >> 1) & 32767)) >> 14;                       // nothing at the tail's two ends
+                height = (int)(((u32)(w + 2048) * over) >> 16) * (int)step - 2048;
+            }
+            if (++count >= hold) count = 0;
+            const short *p = PAISLEY_AT[PAISLEY_WAVE][i], *n = PAISLEY_OUT[i];
+            const int x = p[0] + ((n[0] * height) >> 8), y = p[1] + ((n[1] * height) >> 8);
+            const int qx = o.x_of(x, y), qy = o.y_of(x, y);
+            if (i) o.line(px, py, qx, qy, pass ? 3 : 1, pass ? Ornament::INK_WHITE : Ornament::INK_PINK);
+            px = qx;
+            py = qy;
+        }
+    }
+}
+
+// The sheet behind: characters, denser and lighter where slow swells and each note's ring pass over them, and a woven
+// strip along the top.
+static void typed_sheet(void* canvas, u32 ms, u32 since) {
+    using namespace clawd;
+    static const char RAMP[12] = " .:-=+*o%#@";
+    field.clear();
+    const int ring = since < 640u ? (int)(since * 180u) >> 8 : -999;
+    const int a = spin(ms, 11650), b = spin(ms, 8060);
+    for (int r = 1; r < Field::ROWS; ++r) {
+        const int dy = r * 8 - 68, tide = sine(r * 4900 - b);
+        for (int c = 0; c < Field::COLUMNS; ++c) {
+            const int dx = c * 6 - 237;
+            int v = 28 + ((((sine(c * 2160 + a) * tide) >> 14) * 26) >> 14);
+            const int from = scene::far(dx, (dy * 3) >> 1) - ring;
+            if (from > -20 && from < 20) v += ((20 - scene::size(from)) * (640 - (int)since)) >> 6;
+            const int k = v >> 4;
+            if (k <= 0 || ornament.covers(c * 6, 28 + r * 8)) continue;
+            field.put(c, r, RAMP[k > 10 ? 10 : k], v > 120 ? 3 : v > 70 ? 2 : v > 44 ? 1 : 0);
+        }
+    }
+    const int along = (int)(ms >> 8);
+    for (int c = 0; c < Field::COLUMNS; ++c) {                    // twelve and a knot: the strip runs in from both sides
+        const int q = c < 40 ? c : 79 - c;
+        const bool lit = since < 320u && scene::size(39 - q - ((int)since >> 3)) < 3;
+        const int k = (int)((u32)(q * 5042) >> 16) * 13;
+        const bool knot = q - k == 12;
+        field.put(c, 0, knot ? 'o' : c < 40 ? '>' : '<', lit ? 5 : knot ? 4 : ((q - along) & 3) == 0 ? 2 : 1);
+    }
+    static const unsigned INKS[Field::COLOURS] = {DIM, DIM, MID, GREY, LIGHT, TEAL};
+    field.paint(canvas, 0, 28, INKS);
 }
 
 static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
@@ -220,64 +352,23 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     if (peak > 32767) peak = 32767;
     page.loud += (peak - page.loud) >> (peak > page.loud ? 1 : 3);
     const u32 since = page.begun_at ? ms - page.begun_at : 9999u;
-    // Each note makes Clawd spring off its crouch and lean the other way, back upright as the note goes on; the braids go
-    // with its head and the bows at their ends follow later.
-    Pose pose, before;
-    pose.left = pose.right = before.left = before.right = NO_ARM;
-    const int up = jump(pose, since, 5, 6, 80, 110), up_before = jump(before, since < 60u ? 9999u : since - 60u, 5, 6, 80, 110);
+    const int m = model_of(value[MODEL]);
+
+    draw_ornament(value, m, ms, page.loud, since);
+    typed_sheet(canvas, ms, since);
+    ornament.paint(canvas);
+
+    // Each note makes Clawd spring off its crouch with its arms up and lean the other way, back upright as the note goes on.
+    Pose pose;
+    const int up = jump(pose, since, 12, 6, 80, 110);
     if (since < 700u) {
         const int far = since < 200u ? slowing(((int)since * 327) >> 8) : 256 - slowing(((int)(since - 200u) * 131) >> 8);
         lean(pose, begins & 1u ? far : -far, 6);
     }
     idle(pose, since, 6);
-    const int y0 = 84 - up, head = y0 - pose.lift, middle = head + 18, ends = 102 - up_before - before.lift;
-
-    const int m = model_of(value[MODEL]);
-    Hills hills;
-    halftone(canvas, 112, 158, hills);
-    static const unsigned INKS[Field::COLOURS] = {DIM, DIM, DIM, DIM, DIM, DIM};
-    field.clear();
-    for (u32 i = 0; i < 40u; ++i) {                            // stars
-        const int c = (scatter(i, 1) * 76) >> 8, r = (scatter(i, 2) * 10) >> 8, x = 12 + c * 6;
-        if ((x > 165 && x < 315) && r < 6) continue;
-        field.put(c, r, scatter(i, (ms >> 10) + i) < 64 ? '+' : '.', 0);
-    }
-    field.paint(canvas, 12, 30, INKS);
-    centred(canvas, 240, 30, MODEL_NAMES[m], WHITE, 5);
-
-    plait(value, ms, page.loud);
-    static const unsigned short STRAND[8] = {0, 1, (unsigned short)LIGHT_BLUE, (unsigned short)LIGHT_OCHRE, (unsigned short)LIGHT,
-                                             (unsigned short)BLUE, (unsigned short)OCHRE, (unsigned short)MID};
-    for (int r = 0; r < DOWN; ++r) {
-        clear_dots();
-        bool any = false;
-        for (int c = 0; c < ALONG; ++c) {
-            const unsigned short ink = STRAND[braid[r][c]];
-            if (!ink) continue;
-            any = true;
-            for (int k = 0; k < 3; ++k) {
-                unsigned short* row = dots.at + k * 480;
-                const int right = 280 + c * 3, left = 197 - c * 3;
-                row[right] = row[right + 1] = row[right + 2] = ink;
-                row[left] = row[left + 1] = row[left + 2] = ink;
-            }
-        }
-        if (any) op1f_paint_block(canvas, 0, middle - 42 + r * 3, 480, 3, dots.at, 480, 0);
-    }
-    for (int side = -1; side < 2; side += 2) {                 // a bow at each end
-        const int x = 240 + side * 214, y = ends + 8;
-        op1f_paint_box(canvas, x - 15, y - 9, 9, 18, RED);
-        op1f_paint_box(canvas, x + 6, y - 9, 9, 18, RED);
-        op1f_paint_box(canvas, x - 6, y - 4, 12, 9, RED);
-        op1f_paint_box(canvas, x - 1, y - 1, 3, 3, WHITE);
-    }
     pose.eyes = blink(ms) ? SHUT : since < 500u ? HAPPY : OPEN;
-    body(canvas, 204, y0, 6, pose);
-    const int across = pose.sway;
-    op1f_paint_box(canvas, 198 + across, middle - 12 - pose.tilt, 6, 24, RED);
-    op1f_paint_box(canvas, 276 + across, middle - 12 + pose.tilt, 6, 24, RED);
-    op1f_paint_box(canvas, 180 + across, head + 36 - 2 * pose.tilt, 24, 6, ORANGE);
-    op1f_paint_box(canvas, 276 + across, head + 36 + 2 * pose.tilt, 24, 6, ORANGE);
+    op1f_paint_box(canvas, 195 + (pose.sway >> 1), 81 - up, 90, 61 + up, BLACK);
+    body(canvas, 204, 80 - up, 6, pose);
 
     screen::Text count;
     count.put("model ").put(m + 1).put(" of 47");
@@ -288,6 +379,11 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
         int fraction = 0;
         value_text(first + k, value[first + k], t, fraction);
         clawd::slot(canvas, k, NAMES[first + k], fraction, t.s);
+        if (!shift && (k == (u32)TIMBRE || k == (u32)COLOR)) {      // the panel's own two labels
+            const int x = 16 + 116 * (int)k;
+            op1f_paint_box(canvas, x - 4, 164, screen::width(NAMES[k], 1) + 7, 11, k == (u32)TIMBRE ? TEAL : PINK);
+            op1f_paint_text(canvas, x, 166, NAMES[k], WHITE, 1);
+        }
     }
 }
 

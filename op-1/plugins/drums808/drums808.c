@@ -82,7 +82,8 @@ static void d8_screen_update(void *scr, int dt)
     int key = dk_last < DK_KEYS ? dk_last : 0;
     if (hits != d8_seen) { d8_seen = hits; d8_hit_at = d8_t; d8_piece = d8_sounds[key].piece; }
     int hit = hits && d8_t - d8_hit_at < 10;
-    int lit[P_N] = { 0 };
+    volatile int lit[P_N];                                          /* volatile: cleared here, not by a memset a plugin cannot call */
+    for (int i = 0; i < P_N; i++) lit[i] = 0;
     for (int i = 0; i < DK_KEYS; i++) { int p = d8_sounds[i].piece; if (dk_level[i] > lit[p]) lit[p] = dk_level[i]; }
     op1_screen_draw(scr, dt);
     void *r = op1_raster();

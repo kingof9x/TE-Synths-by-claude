@@ -1,0 +1,79 @@
+name: OP-1 Field
+
+on:
+  push:
+    branches: [main]
+    paths: ['op-1-field/**', '.github/workflows/op-1-field.yml']
+  pull_request:
+    paths: ['op-1-field/**', '.github/workflows/op-1-field.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PC tests (sound and screens)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [synths-and-effects, bass-drums-and-sequencer]
+    defaults:
+      run:
+        working-directory: op-1-field/${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 32-bit compiler support and Pillow
+        run: sudo apt-get update -q && sudo apt-get install -y -q g++-multilib && pip install pillow
+      - name: Run the tests
+        run: python3 build.py test
+
+  build:
+    name: Build the packs
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [synths-and-effects, bass-drums-and-sequencer]
+    defaults:
+      run:
+        shell: bash
+        working-directory: op-1-field/${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get open-field, open-xy and the Blackfin toolchain
+        run: python build.py fetch
+      - name: Build the packs
+        run: python build.py build
+      - name: No pack asks for a name the base does not offer
+        run: |
+          # A pack that needs memset or a compiler helper is left out by the loader at start.
+          root=$PWD
+          cd work/open-field
+          for f in "$root"/out/*.pack; do
+            wants=$(python -I tools/pack_build.py check --pack "$f" | grep '^wants:' | sed 's/^wants: //; s/ (optional)//g; s/, /\n/g')
+            bad=$(printf '%b\n' "$wants" | grep -v '^op1f_' | grep -v '^nothing$' | grep -v '^$' || true)
+            if [ -n "$bad" ]; then echo "::error::$(basename "$f") asks for $(echo $bad): the unit would leave it out"; exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs-${{ matrix.part }}
+          path: op-1-field/${{ matrix.part }}/out/*.pack
+          if-no-files-found: error
+      - name: The packs in the repository are the ones this build made
+        run: |
+          same() { cmp "$1" "$2" && echo "same: $1" || { echo "::error::$1 differs from this build: take the new pack from this run's artifact and commit it"; bad=1; }; }
+          bad=0
+          if [ -d packs ]; then
+            for f in packs/*.pack; do same "$f" "out/$(basename "$f")"; done
+          else
+            same "bass808/808 bass.pack" "out/808 bass.pack"
+            same "drums808/808 drums.pack" "out/808 drums.pack"
+            same "drums909/drums909.pack" "out/909 drums.pack"
+            same "seq/acid seq.pack" "out/acid seq.pack"
+          fi
+          exit $bad

@@ -1,0 +1,19 @@
+{
+  "name": "909 drums",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_drums909",
+  "sources": [
+    "drums909.c"
+  ],
+  "defaults": [
+    16384,
+    16384,
+    16384,
+    16384
+  ],
+  "screen": {
+    "svg": "drums909.svg",
+    "symbol": "SCREEN_drums909"
+  }
+}

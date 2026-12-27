@@ -1,0 +1,330 @@
+{
+  "about": "playloop kit: an original, fully synthesized drum engine in the style of PlayLoop FM's drum voices, for base 63's drum engine that sounds and base 65's more values. 24 keys, four types of six: kicks, snares, hats, percussion, all made from oscillators, noise, envelopes, filters and drive, no samples. Each key's drum-sampler settings steer its sound (pitch tune, fade snap, gain, pan); velocity is the accent; closed hats cut the open hat. Each key keeps a crush and a decay of its own (48 more values, saved with the sound). T1 shows the kit with the struck sound lit; shift and the blue or ochre knob turn its crush or decay. 256 bytes of working memory a voice, stereo.",
+  "name": "playloopkit",
+  "version": 1,
+  "interface": 1,
+  "build": "build_playloopkit",
+  "sources": [
+    "playloopkit/playloopkit.cpp",
+    "playloopkit/playloopkit_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "playloopkit_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "playloopkit_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "drum engine",
+        "name": "playloop kit",
+        "shown": "playloopkit_shown",
+        "render": "playloopkit_render",
+        "reset": null,
+        "cycles": 40000,
+        "voice_bytes": 256,
+        "voice_align": 4,
+        "stereo": true,
+        "more": [
+          {
+            "name": "crush 1",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 2",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 3",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 4",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 5",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 6",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 7",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 8",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 9",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 10",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 11",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 12",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 13",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 14",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 15",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 16",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 17",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 18",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 19",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 20",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 21",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 22",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 23",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "crush 24",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "decay 1",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 2",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 3",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 4",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 5",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 6",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 7",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 8",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 9",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 10",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 11",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 12",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 13",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 14",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 15",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 16",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 17",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 18",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 19",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 20",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 21",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 22",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 23",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "decay 24",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

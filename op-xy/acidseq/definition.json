@@ -1,0 +1,295 @@
+{
+  "schema": 2,
+  "id": "acidseq",
+  "name": "Acid Seq",
+  "parameters": [
+    {
+      "id": "type",
+      "label": "Type",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 0
+    },
+    {
+      "id": "density",
+      "label": "Density",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 1
+    },
+    {
+      "id": "steps",
+      "label": "Steps",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 2
+    },
+    {
+      "id": "octaves",
+      "label": "Octaves",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 3
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 4
+    },
+    {
+      "id": "slide",
+      "label": "Slide",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 5
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 6
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "none",
+      "caption": "stock00to99",
+      "slot": 7
+    }
+  ],
+  "shift": [
+    {
+      "id": "root",
+      "label": "Root",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "swing",
+      "label": "Swing",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "change",
+      "label": "Change",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "latch",
+      "label": "Play",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "fill",
+      "label": "New",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "trans",
+      "label": "Trans",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "dir",
+      "label": "Dir",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "a",
+            "label": "a"
+          },
+          {
+            "id": "b",
+            "label": "b"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "lifecycle": 1,
+    "controlUpdates": 1,
+    "projectState": 1,
+    "encoderTurns": 1,
+    "noteSource": 1,
+    "shiftButtons": [
+      "minus",
+      "plus"
+    ],
+    "display": {
+      "stateBytes": 40,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 72,
+      "texts": 9,
+      "palette": 4
+    }
+  },
+  "press": "page"
+}

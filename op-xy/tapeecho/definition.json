@@ -1,0 +1,103 @@
+{
+  "schema": 2,
+  "id": "tapeecho",
+  "name": "Tape Echo",
+  "parameters": [
+    {
+      "id": "time",
+      "label": "Time",
+      "default": 0.65625,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "division"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "default": 0.55,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "tone",
+      "label": "Tone",
+      "default": 0.35,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "dry",
+      "label": "Dry",
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "bufferBytes": 262144,
+    "transport": 1,
+    "busShift": 11,
+    "tailFrames": 8388608,
+    "display": {
+      "stateBytes": 60,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 14,
+      "texts": 0,
+      "palette": 7,
+      "audioTransport": 1,
+      "audioWords": 4,
+      "audioMode": 0
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "time",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "tone",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

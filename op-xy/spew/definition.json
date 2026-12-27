@@ -1,0 +1,179 @@
+{
+  "schema": 2,
+  "id": "spew",
+  "name": "Spew",
+  "parameters": [
+    {
+      "id": "chaos",
+      "label": "Chaos",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "default": 0.55,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "default": 0.5,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "bar",
+            "label": "1/1"
+          },
+          {
+            "id": "half",
+            "label": "1/2"
+          },
+          {
+            "id": "quarter",
+            "label": "1/4"
+          },
+          {
+            "id": "eighthdotted",
+            "label": "1/8."
+          },
+          {
+            "id": "eighth",
+            "label": "1/8"
+          },
+          {
+            "id": "sixteenthdotted",
+            "label": "1/16."
+          },
+          {
+            "id": "eighthtriplet",
+            "label": "1/8t"
+          },
+          {
+            "id": "sixteenth",
+            "label": "1/16"
+          },
+          {
+            "id": "thirtyseconddotted",
+            "label": "1/32."
+          },
+          {
+            "id": "sixteenthtriplet",
+            "label": "1/16t"
+          },
+          {
+            "id": "thirtysecond",
+            "label": "1/32"
+          },
+          {
+            "id": "thirtysecondtriplet",
+            "label": "1/32t"
+          },
+          {
+            "id": "sixtyfourth",
+            "label": "1/64"
+          },
+          {
+            "id": "sixtyfourthtriplet",
+            "label": "1/64t"
+          },
+          {
+            "id": "hundredtwentyeighth",
+            "label": "1/128"
+          }
+        ]
+      },
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "dry",
+      "label": "Dry",
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "bufferBytes": 65536,
+    "transport": 1,
+    "busShift": 11,
+    "tailFrames": 2097152,
+    "display": {
+      "stateBytes": 1140,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 173,
+      "texts": 0,
+      "palette": 15,
+      "audioTransport": 1,
+      "audioWords": 5,
+      "audioMode": 0
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "chaos",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "rate",
+        false,
+        [
+          "bar",
+          "half",
+          "quarter",
+          "eighthdotted",
+          "eighth",
+          "sixteenthdotted",
+          "eighthtriplet",
+          "sixteenth",
+          "thirtyseconddotted",
+          "sixteenthtriplet",
+          "thirtysecond",
+          "thirtysecondtriplet",
+          "sixtyfourth",
+          "sixtyfourthtriplet",
+          "hundredtwentyeighth"
+        ]
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

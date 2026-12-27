@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "sdk": "1.7",
+  "kind": "synth",
+  "description": "Highly optimized Open303 port: auto accent, gate, slide and octave jump, off or p-locked. pH and dew drive the sound and the rain lane. Melt your face off :)",
+  "presets": "presets",
+  "presetDefaults": {
+    "amp": {
+      "release": 1024
+    }
+  }
+}

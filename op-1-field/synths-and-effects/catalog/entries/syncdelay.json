@@ -1,0 +1,27 @@
+{
+  "id": "syncdelay",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "effects"
+  ],
+  "description": "Clean repeats in time with the tempo that bounce left and right.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/synths-and-effects/packs/syncdelay.pack",
+  "version": 2,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/synths-and-effects/catalog/syncdelay/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/synths-and-effects/catalog/syncdelay/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/synths-and-effects/catalog/syncdelay/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

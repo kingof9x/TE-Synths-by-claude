@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "synth",
+  "description": "A sine bass in the manner of a long 808 kick played as a note: punch, decay, drive, tone, click and sub. Clawd on a speaker.",
+  "presetDefaults": {
+    "amp": {
+      "release": 1024
+    }
+  },
+  "presets": "presets"
+}

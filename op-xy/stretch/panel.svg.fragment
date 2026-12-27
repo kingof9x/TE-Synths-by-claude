@@ -1,0 +1,156 @@
+<g id="stretch_panel">
+<!-- SDK two-page header: keep this block before machine artwork below y=38. -->
+<path d="M0,0 L480,0 L480,38 L0,38 Z" fill="#000000" stroke="none"/>
+<path id="stretch_node_4" transform="matrix(1 0 0 1 0 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="stretch_node_5" transform="matrix(1 0 0 1 60 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#323232" stroke="#323232" stroke-width="0.5"/>
+<path id="stretch_node_6" transform="matrix(1 0 0 1 120 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.5"/>
+<path id="stretch_node_7" transform="matrix(1 0 0 1 180 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#646464" stroke="#646464" stroke-width="0.5"/>
+<path id="stretch_node_8" transform="matrix(1 0 0 1 240 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.5"/>
+<path id="stretch_node_9" transform="matrix(1 0 0 1 300 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#969696" stroke="#969696" stroke-width="0.5"/>
+<path id="stretch_node_10" transform="matrix(1 0 0 1 360 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="0.5"/>
+<path id="stretch_node_11" transform="matrix(1 0 0 1 420 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="0.5"/>
+<text id="stretch_text_0" transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_1" transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_2" transform="matrix(1 0 0 1 245 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_3" transform="matrix(1 0 0 1 365 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_4" transform="matrix(1 0 0 1 65 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="stretch_text_5" transform="matrix(1 0 0 1 185 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="stretch_text_6" transform="matrix(1 0 0 1 305 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="stretch_text_7" transform="matrix(1 0 0 1 425 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="stretch_text_8" transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_9" transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_10" transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_11" transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="stretch_text_12" transform="matrix(1 0 0 1 65 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="stretch_text_13" transform="matrix(1 0 0 1 185 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="stretch_text_14" transform="matrix(1 0 0 1 305 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="stretch_text_15" transform="matrix(1 0 0 1 425 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<!-- Scenery: the floor, still halftone dots under it, and the waveform's zero line. -->
+<path d="M11,201 L13,201 L13,203 L11,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M27,201 L29,201 L29,203 L27,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M43,201 L45,201 L45,203 L43,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M59,201 L61,201 L61,203 L59,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M75,201 L77,201 L77,203 L75,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M91,201 L93,201 L93,203 L91,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M107,201 L109,201 L109,203 L107,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,201 L125,201 L125,203 L123,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M139,201 L141,201 L141,203 L139,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M155,201 L157,201 L157,203 L155,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M171,201 L173,201 L173,203 L171,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M187,201 L189,201 L189,203 L187,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M203,201 L205,201 L205,203 L203,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M219,201 L221,201 L221,203 L219,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M235,201 L237,201 L237,203 L235,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M251,201 L253,201 L253,203 L251,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M267,201 L269,201 L269,203 L267,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M283,201 L285,201 L285,203 L283,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M299,201 L301,201 L301,203 L299,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M315,201 L317,201 L317,203 L315,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M331,201 L333,201 L333,203 L331,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M347,201 L349,201 L349,203 L347,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M363,201 L365,201 L365,203 L363,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,201 L381,201 L381,203 L379,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,201 L397,201 L397,203 L395,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M411,201 L413,201 L413,203 L411,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M427,201 L429,201 L429,203 L427,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M443,201 L445,201 L445,203 L443,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M459,201 L461,201 L461,203 L459,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M475,201 L477,201 L477,203 L475,203 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M3,209 L5,209 L5,211 L3,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M19,209 L21,209 L21,211 L19,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M35,209 L37,209 L37,211 L35,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M51,209 L53,209 L53,211 L51,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M67,209 L69,209 L69,211 L67,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M83,209 L85,209 L85,211 L83,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M99,209 L101,209 L101,211 L99,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,209 L117,209 L117,211 L115,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M131,209 L133,209 L133,211 L131,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M147,209 L149,209 L149,211 L147,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M163,209 L165,209 L165,211 L163,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M179,209 L181,209 L181,211 L179,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M195,209 L197,209 L197,211 L195,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M211,209 L213,209 L213,211 L211,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M227,209 L229,209 L229,211 L227,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M243,209 L245,209 L245,211 L243,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M259,209 L261,209 L261,211 L259,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M275,209 L277,209 L277,211 L275,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M291,209 L293,209 L293,211 L291,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M307,209 L309,209 L309,211 L307,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M323,209 L325,209 L325,211 L323,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M339,209 L341,209 L341,211 L339,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M355,209 L357,209 L357,211 L355,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M371,209 L373,209 L373,211 L371,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,209 L389,209 L389,211 L387,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M403,209 L405,209 L405,211 L403,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M419,209 L421,209 L421,211 L419,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M435,209 L437,209 L437,211 L435,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M451,209 L453,209 L453,211 L451,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M467,209 L469,209 L469,211 L467,211 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M24,196 L456,196 L456,198 L24,198 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M24,81.5 L30,81.5 L30,82.5 L24,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M36,81.5 L42,81.5 L42,82.5 L36,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M48,81.5 L54,81.5 L54,82.5 L48,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M60,81.5 L66,81.5 L66,82.5 L60,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M72,81.5 L78,81.5 L78,82.5 L72,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M84,81.5 L90,81.5 L90,82.5 L84,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M96,81.5 L102,81.5 L102,82.5 L96,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M108,81.5 L114,81.5 L114,82.5 L108,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M120,81.5 L126,81.5 L126,82.5 L120,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M132,81.5 L138,81.5 L138,82.5 L132,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M144,81.5 L150,81.5 L150,82.5 L144,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M156,81.5 L162,81.5 L162,82.5 L156,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M168,81.5 L174,81.5 L174,82.5 L168,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M180,81.5 L186,81.5 L186,82.5 L180,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M192,81.5 L198,81.5 L198,82.5 L192,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M204,81.5 L210,81.5 L210,82.5 L204,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M216,81.5 L222,81.5 L222,82.5 L216,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M228,81.5 L234,81.5 L234,82.5 L228,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M240,81.5 L246,81.5 L246,82.5 L240,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M252,81.5 L258,81.5 L258,82.5 L252,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M264,81.5 L270,81.5 L270,82.5 L264,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M276,81.5 L282,81.5 L282,82.5 L276,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M288,81.5 L294,81.5 L294,82.5 L288,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M300,81.5 L306,81.5 L306,82.5 L300,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M312,81.5 L318,81.5 L318,82.5 L312,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M324,81.5 L330,81.5 L330,82.5 L324,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M336,81.5 L342,81.5 L342,82.5 L336,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M348,81.5 L354,81.5 L354,82.5 L348,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M360,81.5 L366,81.5 L366,82.5 L360,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M372,81.5 L378,81.5 L378,82.5 L372,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M384,81.5 L390,81.5 L390,82.5 L384,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M396,81.5 L402,81.5 L402,82.5 L396,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M408,81.5 L414,81.5 L414,82.5 L408,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M420,81.5 L426,81.5 L426,82.5 L420,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M432,81.5 L438,81.5 L438,82.5 L432,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M444,81.5 L450,81.5 L450,82.5 L444,82.5 Z" fill="#3A3A3A" stroke="none"/>
+<!-- The waveform: four outlines side by side, reshaped by display.cpp to the sample's lows and highs. -->
+<path id="stretch_node_0" transform="matrix(1 0 0 1 78 82)" d="M-51.75,-0.5 L-47.25,-0.5 L-42.75,-0.5 L-38.25,-0.5 L-33.75,-0.5 L-29.25,-0.5 L-24.75,-0.5 L-20.25,-0.5 L-15.75,-0.5 L-11.25,-0.5 L-6.75,-0.5 L-2.25,-0.5 L2.25,-0.5 L6.75,-0.5 L11.25,-0.5 L15.75,-0.5 L20.25,-0.5 L24.75,-0.5 L29.25,-0.5 L33.75,-0.5 L38.25,-0.5 L42.75,-0.5 L47.25,-0.5 L51.75,-0.5 L56.25,-0.5 L56.25,0.5 L51.75,0.5 L47.25,0.5 L42.75,0.5 L38.25,0.5 L33.75,0.5 L29.25,0.5 L24.75,0.5 L20.25,0.5 L15.75,0.5 L11.25,0.5 L6.75,0.5 L2.25,0.5 L-2.25,0.5 L-6.75,0.5 L-11.25,0.5 L-15.75,0.5 L-20.25,0.5 L-24.75,0.5 L-29.25,0.5 L-33.75,0.5 L-38.25,0.5 L-42.75,0.5 L-47.25,0.5 L-51.75,0.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="stretch_node_1" transform="matrix(1 0 0 1 186 82)" d="M-51.75,-0.5 L-47.25,-0.5 L-42.75,-0.5 L-38.25,-0.5 L-33.75,-0.5 L-29.25,-0.5 L-24.75,-0.5 L-20.25,-0.5 L-15.75,-0.5 L-11.25,-0.5 L-6.75,-0.5 L-2.25,-0.5 L2.25,-0.5 L6.75,-0.5 L11.25,-0.5 L15.75,-0.5 L20.25,-0.5 L24.75,-0.5 L29.25,-0.5 L33.75,-0.5 L38.25,-0.5 L42.75,-0.5 L47.25,-0.5 L51.75,-0.5 L56.25,-0.5 L56.25,0.5 L51.75,0.5 L47.25,0.5 L42.75,0.5 L38.25,0.5 L33.75,0.5 L29.25,0.5 L24.75,0.5 L20.25,0.5 L15.75,0.5 L11.25,0.5 L6.75,0.5 L2.25,0.5 L-2.25,0.5 L-6.75,0.5 L-11.25,0.5 L-15.75,0.5 L-20.25,0.5 L-24.75,0.5 L-29.25,0.5 L-33.75,0.5 L-38.25,0.5 L-42.75,0.5 L-47.25,0.5 L-51.75,0.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="stretch_node_2" transform="matrix(1 0 0 1 294 82)" d="M-51.75,-0.5 L-47.25,-0.5 L-42.75,-0.5 L-38.25,-0.5 L-33.75,-0.5 L-29.25,-0.5 L-24.75,-0.5 L-20.25,-0.5 L-15.75,-0.5 L-11.25,-0.5 L-6.75,-0.5 L-2.25,-0.5 L2.25,-0.5 L6.75,-0.5 L11.25,-0.5 L15.75,-0.5 L20.25,-0.5 L24.75,-0.5 L29.25,-0.5 L33.75,-0.5 L38.25,-0.5 L42.75,-0.5 L47.25,-0.5 L51.75,-0.5 L56.25,-0.5 L56.25,0.5 L51.75,0.5 L47.25,0.5 L42.75,0.5 L38.25,0.5 L33.75,0.5 L29.25,0.5 L24.75,0.5 L20.25,0.5 L15.75,0.5 L11.25,0.5 L6.75,0.5 L2.25,0.5 L-2.25,0.5 L-6.75,0.5 L-11.25,0.5 L-15.75,0.5 L-20.25,0.5 L-24.75,0.5 L-29.25,0.5 L-33.75,0.5 L-38.25,0.5 L-42.75,0.5 L-47.25,0.5 L-51.75,0.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="stretch_node_3" transform="matrix(1 0 0 1 402 82)" d="M-51.75,-0.5 L-47.25,-0.5 L-42.75,-0.5 L-38.25,-0.5 L-33.75,-0.5 L-29.25,-0.5 L-24.75,-0.5 L-20.25,-0.5 L-15.75,-0.5 L-11.25,-0.5 L-6.75,-0.5 L-2.25,-0.5 L2.25,-0.5 L6.75,-0.5 L11.25,-0.5 L15.75,-0.5 L20.25,-0.5 L24.75,-0.5 L29.25,-0.5 L33.75,-0.5 L38.25,-0.5 L42.75,-0.5 L47.25,-0.5 L51.75,-0.5 L56.25,-0.5 L56.25,0.5 L51.75,0.5 L47.25,0.5 L42.75,0.5 L38.25,0.5 L33.75,0.5 L29.25,0.5 L24.75,0.5 L20.25,0.5 L15.75,0.5 L11.25,0.5 L6.75,0.5 L2.25,0.5 L-2.25,0.5 L-6.75,0.5 L-11.25,0.5 L-15.75,0.5 L-20.25,0.5 L-24.75,0.5 L-29.25,0.5 L-33.75,0.5 L-38.25,0.5 L-42.75,0.5 L-47.25,0.5 L-51.75,0.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<!-- The loop's markers: the start's flag points right, the end's left. -->
+<path id="stretch_node_12" transform="matrix(1 0 0 1 640 320)" d="M-3,-63 L9,-63 L9,-57 L0,-57 L0,54 L6,54 L6,63 L-3,63 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="stretch_node_13" transform="matrix(1 0 0 1 640 320)" d="M-9,-63 L3,-63 L3,63 L-6,63 L-6,54 L0,54 L0,-57 L-9,-57 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<!-- The rope from each of Clawd's hands to its marker: dashes that display.cpp spreads along it. -->
+<path id="stretch_node_14" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_15" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_16" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_17" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_18" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_19" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_20" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_21" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_22" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_23" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_24" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_25" transform="matrix(1 0 0 1 640 320)" d="M-3,-1.5 L3,-1.5 L3,1.5 L-3,1.5 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<!-- Clawd: the body and the eyes share the pivot at the feet. -->
+<path id="stretch_node_26" transform="matrix(1 0 0 1 0 0)" d="M-40,-30 L-30,-30 L-30,-50 L30,-50 L30,-30 L40,-30 L40,-20 L30,-20 L30,-10 L25,-10 L25,0 L20,0 L20,-10 L15,-10 L15,0 L10,0 L10,-10 L-10,-10 L-10,0 L-15,0 L-15,-10 L-20,-10 L-20,0 L-25,0 L-25,-10 L-30,-10 L-30,-20 L-40,-20 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="stretch_node_27" transform="matrix(1 0 0 1 0 0)" d="M-20,-40 L-15,-40 L-15,-30 L-20,-30 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="stretch_node_29" transform="matrix(1 0 0 1 640 320)" d="M-22.5,-35 L-12.5,-35 L-12.5,-32.5 L-22.5,-32.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="stretch_node_28" transform="matrix(1 0 0 1 0 0)" d="M15,-40 L20,-40 L20,-30 L15,-30 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="stretch_node_30" transform="matrix(1 0 0 1 640 320)" d="M12.5,-35 L22.5,-35 L22.5,-32.5 L12.5,-32.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<!-- What to do when there is no sample. -->
+<text id="stretch_text_16" transform="matrix(1 0 0 1 24 140)" fill="#9A9A9A" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<circle id="stretch_palette_0" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+</g>

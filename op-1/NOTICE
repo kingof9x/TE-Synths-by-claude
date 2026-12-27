@@ -1,0 +1,26 @@
+OP-1 synths by Claude - plugins for op1r, the custom firmware for the Teenage Engineering OP-1 (firmware R246)
+Copyright (C) 2026 Callum (kingof9x) and Claude
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed WITHOUT ANY WARRANTY; see the GNU General Public License (LICENSE) for details.
+
+ADDITIONAL PERMISSION (GPL-3.0 section 7), the same as op1r's
+As an additional permission, you may combine this program, or a work based on it, with the Teenage Engineering OP-1
+firmware (original or patched) and convey the resulting combination, provided that the parts of the combination
+that are this program or based on it are conveyed under the terms of the GPL with this additional permission. The
+OP-1 firmware itself is not covered by this license.
+
+FROM OP1R (github.com/pcppcp/op1r-src, Copyright (C) 2026 pcppcp, GPL-3.0-or-later with the same additional permission)
+- plugins/acidrain: the oscillator and the ladder filter are blot's (synth_sdk/plugins/blot): acidrain_dsp.S is
+  blot_dsp.S with the symbol renamed, blot_tables.h and gen_tables.py are unchanged, and the C oscillator and ladder
+  in acidrain.c follow blot.c. blot's ladder is the TB-303 mode of Open303's TeeBeeFilter (Robin Schmidt, MIT License,
+  (c) 2009 Robin Schmidt, rs-met.com).
+- The plugins are built and tested with op1r's plugin kit, fetched at build time (op1r.json), not copied here.
+
+NOT COVERED by this license
+- The Teenage Engineering OP-1 firmware and any part of it. This repository contains no firmware.
+- "Clawd" is Anthropic's character; it appears on the screens as a tribute and is not licensed by this file.
+
+The animation of Clawd (held poses, squash, eased jump arcs, lean) follows timings published in
+github.com/komarugif/clawd-animations, a recreation of the mascot's animations; no code or artwork from it is used.

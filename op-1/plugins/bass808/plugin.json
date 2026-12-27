@@ -1,0 +1,19 @@
+{
+  "name": "808 bass",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_bass808",
+  "sources": [
+    "bass808.c"
+  ],
+  "defaults": [
+    16000,
+    18000,
+    8000,
+    24000
+  ],
+  "screen": {
+    "svg": "bass808.svg",
+    "symbol": "SCREEN_bass808"
+  }
+}

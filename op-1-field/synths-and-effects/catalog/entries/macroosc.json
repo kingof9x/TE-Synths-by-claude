@@ -1,0 +1,27 @@
+{
+  "id": "macroosc",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "synths"
+  ],
+  "description": "Mutable Instruments Braids: 47 models with FM, bit and rate reduction and drift.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/synths-and-effects/packs/macroosc.pack",
+  "version": 3,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/synths-and-effects/catalog/macroosc/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/synths-and-effects/catalog/macroosc/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/synths-and-effects/catalog/macroosc/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

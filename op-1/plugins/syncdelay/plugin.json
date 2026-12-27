@@ -1,0 +1,20 @@
+{
+  "name": "sync delay",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "fx",
+  "symbol": "FX_syncdelay",
+  "sources": [
+    "syncdelay.c"
+  ],
+  "defaults": [
+    22937,
+    15520,
+    32767,
+    9830
+  ],
+  "stereo": true,
+  "screen": {
+    "svg": "syncdelay.svg",
+    "symbol": "SCREEN_syncdelay"
+  }
+}

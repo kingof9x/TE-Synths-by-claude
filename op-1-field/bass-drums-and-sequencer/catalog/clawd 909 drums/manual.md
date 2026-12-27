@@ -12,32 +12,39 @@ A drum kit in the style of the classic mid-80s drum machine, made from scratch a
 
 In drum mode, on a drum sound that uses the drum sampler, choose **clawd 909 drums** in the engine list. The kit underneath stays with the sound, unheard.
 
+> Needs open-field base 65 or later.
+
 ## The keys
 
 | Keys | Sounds |
 | --- | --- |
-| 1 to 4 | kick, kick short, kick long, kick hard |
-| 5 to 8 | snare, snare snappy, snare tight, rim |
-| 9 to 10 | clap, clap big |
-| 11 to 13 | tom low, tom mid, tom high |
-| 14 to 17 | hat closed, hat pedal, hat open, hat half |
-| 18 to 21 | crash, crash short, ride, ride bell |
-| 22 to 24 | tom floor, kick sub, snare accent |
+| 1 to 4 | kick, long kick, snare, rim shot |
+| 5 to 8 | bright snare, clap, low tom, closed hat |
+| 9 to 12 | mid tom, open hat, high tom, crash |
+| 13 to 16 | soft kick, ride, low snare, short rim |
+| 17 to 20 | ghost snare, short clap, hard kick, pedal hat |
+| 21 to 24 | floor tom, long open hat, ride bell, short crash |
 
-Key 1 is the leftmost key. A closed or pedal hat cuts the open and half-open hats.
+Key 1 is the leftmost key, the low F. A closed or pedal hat cuts both open hats.
 
-## Shape a key
+## The knobs
 
-Each key uses its own drum sampler settings for new jobs:
+They set the drum you struck last. The middle, 50, is the designed sound.
 
-| Setting | Here |
-| --- | --- |
-| pitch | tune, two octaves each way |
-| start | decay |
-| end | tone |
-| fade | snap: the click, rattle, bursts or ring |
+- `blue`: pitch, the drum sampler's own knob
+- `ochre`: decay
+- `grey`: tone
+- `orange`: snap: the click, rattle, bursts or ring
 
-> Start and end come from the kit's slices. If a drum is very short, long, dull or harsh, turn its decay or tone to the middle (the page shows 50).
+Snap is shared by all drums of a kind: all kicks, all hats and so on.
+
+## Five kits
+
+hold `shift`, turn `blue`
+
+Classic, warehouse, tight, rave and dub.
+
+`shift` and `ochre` tunes the whole kit, 12 semitones each way. Choosing a kit sets every decay, tone and snap, and all of it is saved with the drum sound.
 
 ## Accent
 

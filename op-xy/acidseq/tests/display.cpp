@@ -63,7 +63,7 @@ static int film() {
 
 int main(int argc, char**) {
     if (argc > 1) return film();
-    check("DisplayState is the 40 bytes the definition declares", sizeof(DisplayState) == 40);
+    check("DisplayState is the 56 bytes the definition declares", sizeof(DisplayState) == 56);
     const u32 key0 = 53;
     for (u32 round = 0; round < 5; ++round) {
         // Rounds: 1/16 at 120 bpm; 1/32; the edit view with every step a slide; reduced motion; 64 steps at 1/32.
@@ -94,21 +94,49 @@ int main(int argc, char**) {
         check("still at rest", rest == 0);
         check("the header names what the encoders do", frame.texts[0].chars[0] != 0 && frame.texts[4].chars[0] != 0);
     }
-    {   // A 64-step line: the page follows the steps playing and names them; the steps encoder shows the line's end.
+    {   // A 20-step line goes past Clawd a step at a time, over the loop's end too, and the map shows all of it.
         stock::Rig rig;
         std::memset(&frame, 0, sizeof frame);
         display_reset(state);
         draw(rig, 0, 34);
         check("the type's name beside its number, and density in per cent", !std::strcmp(frame.texts[4].chars, "10 acid") && !std::strcmp(frame.texts[5].chars, "70%"));
-        rig.turn(p_steps, 60);
+        rig.press(key0, opxy::player::NoteSource::KeyboardNote, true);
+        rig.turn(p_steps, 4);
+        rig.turn(p_density, 15);
         draw(rig, 0, 34);
-        check("turning steps shows the line's end", std::strstr(frame.texts[8].chars, "49-64") != nullptr);
-        for (u32 f = 0; f < 60; ++f) draw(rig, 0, 34);
-        check("for a moment", std::strstr(frame.texts[8].chars, " 1-16") != nullptr);
+        u32 dashes = 0;
+        for (u32 i = 0; i < steps_most; ++i) dashes += frame.nodes[screen::map + i].x < 480 * 1024;
+        check("the map has a dash for each of the 20 steps", dashes == 20);
         rig.press(key0);
-        rig.steps(20 * 60);
-        draw(rig, 0, 34);
-        check("steps 17 to 32 while they play", std::strstr(frame.texts[8].chars, "17-32") != nullptr && opxy::draw::valid(frame));
+        rig.steps(30);
+        draw(rig, 0, 200);
+        bool follows = true, slides = true;
+        for (u32 step = 0; step < 50; ++step) {
+            const i32 before = state.base;
+            rig.steps(60);
+            draw(rig, 0, 16);
+            follows = follows && state.base == rig.state.pos && state.stand == state.base && state.base == (before + 1) % 20;
+            slides = slides && state.from_slip == screen::pitch;
+            draw(rig, 0, 200);
+            follows = follows && state.slip == 0 && opxy::draw::valid(frame);
+        }
+        check("the step playing comes to Clawd's place, one step at a time", follows && slides);
+        u32 total = 0;
+        for (u32 f = 0; f < 300; ++f) { rig.steps(16); draw(rig, 0, 34); total += changed(); }
+        std::printf("acid seq page, every step a note, always moving: %.1f nodes a frame\n", total / 300.0);
+        check("about 20 nodes a frame while the picture keeps moving", total <= 22 * 300);
+        rig.shift_turn(7, 3);                                 // rand
+        bool sight = true;
+        u32 leaps = 0, cuts = 0;
+        for (u32 step = 0; step < 200; ++step) {
+            const i32 before = state.base;
+            rig.steps(60);
+            draw(rig, 1, 16);
+            draw(rig, 1, 200);
+            sight = sight && state.stand == rig.state.pos && in_sight(around(state.stand, state.base, 20));
+            ++(state.base == before ? leaps : cuts);
+        }
+        check("in rand Clawd leaps about the steps in sight", get(rig.state, p_dir) == dir_random && sight && leaps > cuts && cuts > 0);
     }
     if (!failures) std::puts("acid seq: all page checks passed");
     return failures ? 1 : 0;

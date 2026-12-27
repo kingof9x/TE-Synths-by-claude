@@ -170,4 +170,41 @@ static inline void fx_floor(void *r)
 {
     for (int x = 4; x < 312; x += 8) { cw_box(r, x, 100, 1, 1, CW_DIM); cw_box(r, x + 4, 104, 2, 1, CW_GREY); }
 }
+/* ---- scenery for the delays' pages: halftone dots of one to six pixels in four greys on a staggered 8-pixel grid,
+ * and the greys that go with how loud a repeat still is (0 .. 256) ---- */
+enum { FX_TINT = 0x1000 };                                  /* added to a dot's strength: in Clawd's colour */
+static const uint8_t FX_LIGHT[4] = { 0xCD, 0xD0, 0xC2, 0xFF };
+static inline int fx_held(int v, int low, int high) { return v < low ? low : v > high ? high : v; }
+static inline int fx_size(int v) { return v < 0 ? -v : v; }
+static inline int fx_far(int x, int y)                      /* about how far (x, y) is from (0, 0): within 7 % */
+{
+    x = fx_size(x); y = fx_size(y);
+    return x > y ? x + y * 3 / 8 : y + x * 3 / 8;
+}
+static inline const uint8_t *fx_grey(int v) { return v > 200 ? CW_WHITE : v > 120 ? FX_LIGHT : v > 50 ? CW_GREY : CW_DIM; }
+static inline void fx_dots(void *r, int x0, int x1, int y0, int y1, void (*row)(int y), int (*dot)(int x))
+{
+    int odd = 0;
+    for (int y = y0; y + 6 <= y1; y += 8, odd ^= 4) {
+        row(y + 3);
+        for (int x = x0 + odd; x + 6 <= x1; x += 8) {
+            int v = dot(x + 3);
+            const int tint = v & FX_TINT;
+            v &= FX_TINT - 1;
+            if (v < 44) continue;
+            const int z = v > 225 ? 6 : v > 180 ? 5 : v > 135 ? 4 : v > 90 ? 3 : v > 52 ? 2 : 1, in = (6 - z) / 2;
+            cw_box(r, x + in, y + in, z, z, tint ? CW_CLAWD : v > 200 ? FX_LIGHT : v > 84 ? CW_GREY : CW_DIM);
+        }
+    }
+}
+/* e^(-age / tau), 0 .. 256 */
+static inline int fx_fade(uint32_t age, uint32_t tau)
+{
+    if (age > 4000u) return 0;
+    const uint32_t x = age * 369u / tau, whole = x >> 8;
+    return whole > 8u ? 0 : (int)((256u - ((x & 255u) >> 1)) >> whole);
+}
+/* a sine -256 .. 256 of an angle in 8192ths of a turn; one that turns `ms` a radian */
+static inline int fx_sin(int32_t a) { return op1_sin(a & 8191) / 128; }
+static inline int32_t fx_turn(uint32_t ms, uint32_t a_radian) { return (int32_t)((ms % (a_radian * 1000u)) * 1304u / a_radian & 8191u); }
 #endif

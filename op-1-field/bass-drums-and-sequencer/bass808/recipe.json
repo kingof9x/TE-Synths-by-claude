@@ -1,7 +1,7 @@
 {
-  "about": "clawd 808 bass: a melodic, boomy sine bass synth engine (open-field levels 9 and 10), played across the keyboard like any synth. Pitch punch at note start, optional click, its own decay, soft-clip drive with a low-pass tone control, a sub octave and a DC-blocking high-pass. Eight values: punch, punch time, decay, drive on the knobs; tone, click, sub, level with shift. 64 bytes of working memory a voice. Two sounds of its own, long boom and trap slide. T1 shows the eight values as the sound plays them. It changes no place of the firmware and needs the base. MIT License.",
+  "about": "clawd 808 bass: a melodic, boomy sine bass synth engine (open-field levels 9 and 10), played across the keyboard two octaves under the keys. Pitch punch at note start, optional click, its own decay, soft-clip drive with a low-pass tone control, a sub octave and a DC-blocking high-pass. Eight values: punch, punch time, decay, drive on the knobs; tone, click, sub, level with shift. 64 bytes of working memory a voice. Two sounds of its own, long boom and trap slide. T1 shows the eight values as the sound plays them. It changes no place of the firmware and needs the base. MIT License.",
   "name": "clawd 808 bass",
-  "version": 2,
+  "version": 3,
   "interface": 1,
   "build": "build_bass808",
   "sources": [
@@ -35,7 +35,7 @@
             "name": "punch",
             "low": 0,
             "high": 100,
-            "start": 40
+            "start": 55
           },
           {
             "name": "punch time",
@@ -53,7 +53,7 @@
             "name": "drive",
             "low": 0,
             "high": 100,
-            "start": 20
+            "start": 45
           },
           {
             "name": "tone",
@@ -65,7 +65,7 @@
             "name": "click",
             "low": 0,
             "high": 100,
-            "start": 20
+            "start": 35
           },
           {
             "name": "sub",
@@ -77,7 +77,7 @@
             "name": "level",
             "low": 0,
             "high": 100,
-            "start": 80
+            "start": 100
           }
         ],
         "sounds": [

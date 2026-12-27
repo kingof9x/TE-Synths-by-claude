@@ -5,11 +5,13 @@
 | Folder | What it is |
 | --- | --- |
 | [`bass808/`](bass808) | The **clawd 808 bass** engine: a melodic sine bass synth. |
-| [`drums808/`](drums808) | The **clawd 808 drums** engine: synthesized drums, one sound a key. |
-| [`drums909/`](drums909) | The **clawd 909 drums** engine: synthesized drums, one drum a key. |
+| [`drums808/`](drums808) | The **clawd 808 drums** engine: synthesized drums, one sound a key, in five kits. |
+| [`drums909/`](drums909) | The **clawd 909 drums** engine: synthesized drums, one drum a key, in five kits. |
 | [`seq/`](seq) | The **clawd acid seq** sequencer: 303-style lines of up to 64 steps, with a pattern on every key. |
+| [`presets/`](presets) | The five kits of each drum engine as drum sounds, to copy into the unit's `drum` folder. |
 
-`common/` holds what their pages share: `clawd.h` draws and moves Clawd, `screen.h` the text and shapes. Install steps
+`common/` holds what their pages share: `clawd.h` draws and moves Clawd, `screen.h` the text and shapes, `drumpanel.h`
+the drum kits' knobs and presets. Install steps
 are in the [main README](../../README.md#op-1-field).
 
 ## Build

@@ -87,7 +87,7 @@ int main(int argc, char** argv) {
         for (int e = 0; e < 3; ++e) {
             for (int i = 0; i < 4; ++i) host_values[0][i] = ends[e][i];
             Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_delay, 0, (void*)1};
-            host_check_page(syncdelay_frame, fr, 200, 300, e == 0 ? "sync delay, short and many" : e == 1 ? "sync delay, long" : "sync delay, all at 0");
+            host_check_page(syncdelay_frame, fr, 200, 600, e == 0 ? "sync delay, short and many" : e == 1 ? "sync delay, long" : "sync delay, all at 0");
         }
         syncdelay_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
         host_paint_file = fopen((dir + "/syncdelay_off.page").c_str(), "w");

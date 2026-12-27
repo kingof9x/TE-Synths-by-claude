@@ -20,7 +20,7 @@ op1f_card_clawd_acid_seq_level:
 .global op1f_card_clawd_acid_seq
 .type op1f_card_clawd_acid_seq, STT_OBJECT
 op1f_card_clawd_acid_seq:
-    .long 0x44524143, 64, 5, 3
+    .long 0x44524143, 64, 5, 5
     .ascii "clawd acid seq"
     .fill 2, 1, 0
     .long acid_frame

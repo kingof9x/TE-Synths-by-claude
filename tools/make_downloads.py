@@ -21,8 +21,8 @@ THINGS = {
     "macroosc": ("clawd braids", f"{FIELD}/packs/clawd braids.pack", f"{FIELD}/macroosc", "clawd_braids", "clawd braids", "macroosc"),
     "timestretch": ("clawd stretch", f"{FIELD}/packs/clawd stretch.pack", f"{FIELD}/timestretch", "clawd_stretch", "clawd stretch", "stretch"),
     "bass808": ("clawd 808 bass", f"{KITS}/bass808/clawd 808 bass.pack", f"{KITS}/bass808", "clawd_808_bass", "clawd 808 bass", "bass808"),
-    "drums808": ("clawd 808 drums", f"{KITS}/drums808/clawd 808 drums.pack", f"{KITS}/drums808", "clawd_808_drums", None, "drums808"),
-    "drums909": ("clawd 909 drums", f"{KITS}/drums909/clawd 909 drums.pack", f"{KITS}/drums909", "clawd_909_drums", None, "drums909"),
+    "drums808": ("clawd 808 drums", f"{KITS}/drums808/clawd 808 drums.pack", f"{KITS}/drums808", "clawd_808_drums", "clawd 808 drums", "drums808"),
+    "drums909": ("clawd 909 drums", f"{KITS}/drums909/clawd 909 drums.pack", f"{KITS}/drums909", "clawd_909_drums", "clawd 909 drums", "drums909"),
     "acidseq": ("clawd acid seq", f"{KITS}/seq/clawd acid seq.pack", f"{KITS}/seq", "clawd_acid_seq", None, "acidseq"),
     "syncdelay": ("clawd delay", f"{FIELD}/packs/clawd delay.pack", f"{FIELD}/syncdelay", "clawd_delay", None, "syncdelay"),
     "tapeecho": ("clawd tape echo", f"{FIELD}/packs/clawd tape echo.pack", f"{FIELD}/tapeecho", "clawd_tape_echo", None, "tapeecho"),
@@ -45,8 +45,11 @@ keep its steps for going back to the stock firmware at hand.
 5. Every name starts with clawd. Older packs without it (acidrain.pack and so
    on) are other packs to the unit: delete them from packs/ in disk mode.
    Sounds saved with them stay tied to the old names.
+6. The drum kits' presets: hold shift and turn the blue knob on the kit's page.
+   They are also drum sounds here: in disk mode, copy the folders in presets/
+   into the unit's drum folder.
 The effects' track sends need open-field base 71 or later, the drum kits base
-63, timestretch base 39.
+65, timestretch base 39.
 """,
     "og": """For the original OP-1 running the op1r custom firmware (built against op1r 84).
 
@@ -97,7 +100,8 @@ def legal(folder, into):
 def files(device, thing):
     name, pack, notes, plugin, sounds, machine = THINGS[thing]
     if device == "field":
-        return [(ROOT / pack, pathlib.Path(pack).name)] + legal(notes, f"licences/{thing}")
+        have = [(ROOT / pack, pathlib.Path(pack).name)] + legal(notes, f"licences/{thing}")
+        return have + (tree(f"{KITS}/presets/{name}", f"presets/{name}") if thing.startswith("drums") else [])
     if device == "og":
         have = [(ROOT / OG / "dist" / f"{plugin}.op1p", f"{plugin}.op1p"),
                 (ROOT / OG / "LICENSE", "LICENSE"), (ROOT / OG / "NOTICE", "NOTICE")]

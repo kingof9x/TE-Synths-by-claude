@@ -19,6 +19,10 @@
 //
 // Every value lives in State and is saved with the project: the encoders are read as turns, not as
 // control words, because the first four belong to whichever key is chosen.
+//
+// The encoders' clicks, as on our other two devices: 1 undoes the last change (a whole turn or a
+// click, five of them kept), 2 turns the page, 3 brings back the chosen key's previous line and 4
+// makes it a new one. The SDK would switch pages with any click, so the player keeps its own page.
 #include <opxy/player.hpp>
 #include "core.h"
 
@@ -59,6 +63,16 @@ enum { roots_most = 8, record_most = 7, queue_most = 4 };
 struct Root { u8 note, held, drop, spare; u32 age; };      // a key or track note the firmware holds for us
 struct Emit { u8 root, add, sounds, pitch, velocity; };     // one change to a root's tones
 
+// The lines keys had before the ones they have, oldest first. One made in every key at once keeps no
+// copies: its seeds were mixed with one number, `was.seed`, which takes them back, and `keys` has a
+// bit for each key that still can go back.
+struct Past { Key was; u32 keys; u8 key, tag; };
+enum { every_key = 0xff, past_most = 20 };
+// The last changes, for undo, oldest first.
+enum ChangeKind { change_global, change_key_value, change_step_edit, change_new, change_every, change_back };
+struct Change { Key was; u16 word; u8 kind, key, at, tag, past_tag, had; };
+enum { undo_most = 5, tag_shift = 10, tags = 63 };      // an edit's word has 10 bits of step; a tag above them hides it
+
 struct State {
     Key keys[key_count];
     Edit edits[edits_most];            // steps written by hand, in no order
@@ -67,7 +81,7 @@ struct State {
     u8 last_minus, last_plus, root_count, queued;
     u16 edit_count;
     u16 odd;                           // the next step is the second of a pair, the one swing moves
-    i32 shift_seen[8];
+    i32 shift_seen[4];
     Root roots[roots_most];            // oldest first: the last one's pattern plays
     Emit queue[queue_most];
     u32 running, clock, due;
@@ -80,6 +94,13 @@ struct State {
     u32 played, loop_step, rng, entropy;
     i32 shown;                         // for the page: the step last played, -1 when stopped
     u32 step_serial;
+    u8 page;                           // the page the encoders are on: 0 make, 1 play
+    u8 clicks[4];                      // the click counts seen last
+    u8 undo_count, past_count, tag;
+    u8 turning;                        // the value under way (its place + 1): its whole turn is one change
+    u32 turned_at;
+    Change undo[undo_most];
+    Past past[past_most];
 };
 
 // ------------------------------------------------------------------ values
@@ -114,35 +135,186 @@ static inline u32 pattern_of(u32 note) {
     return k;
 }
 
-static inline void drop_edits(State& s, u32 key) {
+// A step written by hand whose line is gone is hidden, not lost: the tag of the change that took the
+// line stands above its ten bits, and the line coming back brings its steps back. Hidden steps give
+// way when the list is full or their tag comes round again.
+static inline bool hidden(const Edit& e) { return e.word >> tag_shift != 0; }
+
+static inline void forget_hidden(State& s, u32 tag) {      // tag 0: every hidden step
     u32 kept = 0;
-    for (u32 i = 0; i < s.edit_count; ++i) if (s.edits[i].key != key) s.edits[kept++] = s.edits[i];
+    for (u32 i = 0; i < s.edit_count; ++i) {
+        const u32 its = static_cast<u32>(s.edits[i].word) >> tag_shift;
+        if (!its || (tag && its != tag)) s.edits[kept++] = s.edits[i];
+    }
     s.edit_count = static_cast<u16>(kept);
+}
+static inline void hide_edits(State& s, u32 key, u32 tag) {
+    for (u32 i = 0; i < s.edit_count; ++i)
+        if (s.edits[i].key == key && !hidden(s.edits[i])) s.edits[i].word = static_cast<u16>(s.edits[i].word | tag << tag_shift);
+}
+static inline void show_edits(State& s, u32 key, u32 tag) {
+    for (u32 i = 0; i < s.edit_count; ++i)
+        if (s.edits[i].key == key && static_cast<u32>(s.edits[i].word) >> tag_shift == tag) s.edits[i].word &= (1u << tag_shift) - 1u;
+}
+static inline u8 next_tag(State& s) {
+    s.tag = static_cast<u8>(s.tag >= tags ? 1 : s.tag + 1);
+    forget_hidden(s, s.tag);
+    return s.tag;
 }
 
 // A key's pattern as it plays: generated, with the steps written by hand over it.
 static inline void pattern_for(Pattern& p, const State& s, u32 key) {
     build(p, s.keys[key], get(s, p_accent), get(s, p_slide));
     for (u32 i = 0; i < s.edit_count; ++i)
-        if (s.edits[i].key == key && s.edits[i].step < steps_most) p.step[s.edits[i].step] = unpack(s.edits[i].word);
+        if (s.edits[i].key == key && !hidden(s.edits[i]) && s.edits[i].step < steps_most) p.step[s.edits[i].step] = unpack(s.edits[i].word);
+}
+
+// Where a key's step stands in the list of those written by hand; the list's end when it doesn't.
+static inline u32 find_edit(const State& s, u32 key, u32 step) {
+    u32 i = 0;
+    while (i < s.edit_count && (s.edits[i].key != key || s.edits[i].step != step || hidden(s.edits[i]))) ++i;
+    return i;
 }
 
 // Writes a step by hand. With the list full only steps already in it can change.
 static inline void write_step(State& s, u32 key, u32 step, u16 word) {
-    u32 i = 0;
-    while (i < s.edit_count && (s.edits[i].key != key || s.edits[i].step != step)) ++i;
+    u32 i = find_edit(s, key, step);
+    if (i >= edits_most) { forget_hidden(s, 0); i = s.edit_count; }
     if (i >= edits_most) return;
     if (i == s.edit_count) ++s.edit_count;
     s.edits[i].key = static_cast<u8>(key); s.edits[i].step = static_cast<u8>(step); s.edits[i].word = word;
 }
+static inline void remove_step(State& s, u32 key, u32 step) {
+    const u32 i = find_edit(s, key, step);
+    if (i < s.edit_count) s.edits[i] = s.edits[--s.edit_count];
+}
+
+// ------------------------------------------------------------------ changes, undone and brought back
+
+static inline Change& remember(State& s, u32 kind, u32 key) {
+    if (s.undo_count == undo_most) {
+        for (u32 i = 0; i + 1 < undo_most; ++i) s.undo[i] = s.undo[i + 1];
+        --s.undo_count;
+    }
+    Change& c = s.undo[s.undo_count++];
+    c = Change();
+    c.kind = static_cast<u8>(kind); c.key = static_cast<u8>(key);
+    if (key < key_count) c.was = s.keys[key];
+    return c;
+}
+
+static inline void keep_past(State& s, const Past& past) {
+    if (s.past_count == past_most) {
+        for (u32 i = 0; i + 1 < past_most; ++i) s.past[i] = s.past[i + 1];
+        --s.past_count;
+    }
+    s.past[s.past_count++] = past;
+}
+static inline void drop_past(State& s, u32 at) {
+    for (u32 i = at; i + 1 < s.past_count; ++i) s.past[i] = s.past[i + 1];
+    --s.past_count;
+}
+// The newest line a key can go back to; the list's end for none.
+static inline u32 find_past(const State& s, u32 key) {
+    for (u32 i = s.past_count; i-- > 0;)
+        if (s.past[i].key == key || (s.past[i].key == every_key && (s.past[i].keys >> key & 1u))) return i;
+    return s.past_count;
+}
+// What a new line in every key mixes into one key's seed; the same again takes it out.
+static inline u32 mixed_in(u32 entropy, u32 key) { return mix(entropy + key * 0x101u) | 1u; }
+
+static inline u32 next_entropy(State& s) { return s.entropy = mix(s.entropy + s.clock * 0x9e3779b9u + 0x7f4a7c15u); }
 
 static inline void new_line(State& s) {
-    s.entropy = mix(s.entropy + s.clock * 0x9e3779b9u + 0x7f4a7c15u);
-    for (u32 k = 0; k < key_count; ++k) {
-        if (!get(s, p_fill) && k != s.chosen) continue;
-        s.keys[k].seed = mix(s.entropy + k * 0x101u);
-        drop_edits(s, k);
+    const u32 k = s.chosen < key_count ? s.chosen : 0, entropy = next_entropy(s);
+    Change& c = remember(s, change_new, k);
+    c.tag = next_tag(s);
+    Past past = {s.keys[k], 0, static_cast<u8>(k), c.tag};
+    keep_past(s, past);
+    s.keys[k].seed ^= mixed_in(entropy, k);
+    hide_edits(s, k, c.tag);
+}
+static inline void new_line_everywhere(State& s) {
+    const u32 entropy = next_entropy(s);
+    Change& c = remember(s, change_every, every_key);
+    c.was.seed = entropy;
+    c.tag = next_tag(s);
+    Past past = {c.was, (1u << key_count) - 1u, every_key, c.tag};
+    keep_past(s, past);
+    for (u32 k = 0; k < key_count; ++k) { s.keys[k].seed ^= mixed_in(entropy, k); hide_edits(s, k, c.tag); }
+}
+
+// The chosen key's line before this one, with the steps written into it by hand.
+static inline void previous_line(State& s) {
+    const u32 k = s.chosen < key_count ? s.chosen : 0, at = find_past(s, k);
+    if (at >= s.past_count) return;
+    Change& c = remember(s, change_back, k);
+    c.tag = next_tag(s);
+    c.past_tag = s.past[at].tag;
+    hide_edits(s, k, c.tag);
+    show_edits(s, k, c.past_tag);
+    if (s.past[at].key == every_key) {
+        s.keys[k].seed ^= mixed_in(s.past[at].was.seed, k);
+        s.past[at].keys &= ~(1u << k);
+        if (!s.past[at].keys) drop_past(s, at);
+    } else {
+        s.keys[k] = s.past[at].was;
+        drop_past(s, at);
     }
+}
+
+static inline void undo(State& s) {
+    if (!s.undo_count) return;
+    const Change c = s.undo[--s.undo_count];
+    const u32 k = c.key;
+    switch (c.kind) {
+    case change_global: s.global[c.at] = static_cast<i16>(c.word); break;
+    case change_key_value: s.keys[k] = c.was; break;
+    case change_step_edit:
+        if (c.had) write_step(s, k, c.at, c.word);
+        else remove_step(s, k, c.at);
+        break;
+    case change_new:
+        s.keys[k] = c.was;
+        for (u32 i = 0; i < s.edit_count;) if (s.edits[i].key == k && !hidden(s.edits[i])) s.edits[i] = s.edits[--s.edit_count]; else ++i;
+        show_edits(s, k, c.tag);
+        for (u32 i = 0; i < s.past_count; ++i) if (s.past[i].tag == c.tag) { drop_past(s, i); break; }
+        break;
+    case change_every:
+        for (u32 i = 0; i < key_count; ++i) { s.keys[i].seed ^= mixed_in(c.was.seed, i); show_edits(s, i, c.tag); }
+        for (u32 i = 0; i < s.past_count; ++i) if (s.past[i].tag == c.tag) { drop_past(s, i); break; }
+        break;
+    default: {                                             // a line brought back: it goes back among the ones before
+        Past past = {s.keys[k], 0, static_cast<u8>(k), c.past_tag};
+        keep_past(s, past);
+        s.keys[k] = c.was;
+        hide_edits(s, k, c.past_tag);
+        show_edits(s, k, c.tag);
+    }
+    }
+}
+
+// A value turned. The turn of one knob, however long, is one change; a second's rest while a line
+// plays, or anything else done, ends it.
+enum { turn_rest = 480 };
+static inline bool still_turning(State& s, u32 place) {
+    const bool same = s.turning == place + 1 && s.clock - s.turned_at < turn_rest;
+    s.turning = static_cast<u8>(place + 1);
+    s.turned_at = s.clock;
+    return same;
+}
+static inline void turn(State& s, u32 param, i32 value) {
+    value = clamp(value, limits[param].low, limits[param].high);
+    if (value == get(s, param)) return;
+    if (!still_turning(s, param)) {
+        if (param < key_params) remember(s, change_key_value, s.chosen < key_count ? s.chosen : 0);
+        else {
+            Change& c = remember(s, change_global, every_key);
+            c.at = static_cast<u8>(param - key_params);
+            c.word = static_cast<u16>(s.global[param - key_params]);
+        }
+    }
+    set(s, param, value);
 }
 
 // The edit view: encoder 1 walks the steps, 2 moves the step up and down the scale, 3 sets its
@@ -172,29 +344,48 @@ static inline void edit_turn(State& s, u32 encoder, i32 detents) {
     } else {
         step.accent = detents > 0 ? 1 : 0;
     }
+    if (!still_turning(s, param_count + encoder) || s.undo[s.undo_count - 1].at != at) {
+        const u32 has = find_edit(s, key, at);
+        Change& c = remember(s, change_step_edit, key);
+        c.at = static_cast<u8>(at);
+        c.had = has < s.edit_count;
+        c.word = c.had ? s.edits[has].word : 0;
+    }
     write_step(s, key, at, pack(step));
 }
 
-// Reads what the hands did since the last look: Shift + minus (a new line), Shift + plus (the edit
-// view), turns with Shift (the Shift rows) and turns without (the page shown, or the edit view).
+// Reads what the hands did since the last look: the encoders' clicks, Shift + minus (a new line, in
+// every key if asked), Shift + plus (the edit view), turns with Shift (the Shift row of the page) and
+// turns without (the page, or the edit view).
 static inline void take_controls(State& s, const Controls& c) {
     if (!s.ready) first_values(s);
+    for (u32 i = 0; i < 4; ++i) {
+        if (c.clicks[i] == s.clicks[i]) continue;
+        s.clicks[i] = c.clicks[i];
+        s.turning = 0;
+        if (i == 0) undo(s);
+        else if (i == 1) s.page ^= 1;
+        else if (i == 2) previous_line(s);
+        else new_line(s);
+    }
     if (opxy::player::hasShiftButtons()) {
         const u8 minus = c.shift_presses[opxy::player::minus_button], plus = c.shift_presses[opxy::player::plus_button];
-        if (minus != s.last_minus) { s.last_minus = minus; new_line(s); }
-        if (plus != s.last_plus) { s.last_plus = plus; s.edit ^= 1; }
+        if (minus != s.last_minus) { s.last_minus = minus; s.turning = 0; if (get(s, p_fill)) new_line_everywhere(s); else new_line(s); }
+        if (plus != s.last_plus) { s.last_plus = plus; s.edit ^= 1; s.turning = 0; }
     }
-    for (u32 i = 0; i < 8; ++i) {
+    const u32 row = s.page ? 4u : 0u;
+    for (u32 i = 0; i < 4; ++i) {
         const i32 moved = c.shift_turns[i] - s.shift_seen[i];
         s.shift_seen[i] = c.shift_turns[i];
-        if (moved) set(s, p_root + i, get(s, p_root + i) + clamp(moved, -64, 64) * limits[p_root + i].detent);
+        const u32 param = p_root + row + i;
+        if (moved) turn(s, param, get(s, param) + clamp(moved, -64, 64) * limits[param].detent);
     }
     if (opxy::player::hasEncoderTurns()) {
-        for (u32 i = 0; i < 8; ++i) {
+        for (u32 i = 0; i < 4; ++i) {
             const i32 moved = clamp(c.turned[i], -64, 64);
             if (!moved) continue;
-            if (s.edit) edit_turn(s, i & 3u, moved);
-            else set(s, i, get(s, i) + moved * limits[i].detent);
+            if (s.edit) edit_turn(s, i, moved);
+            else turn(s, row + i, get(s, row + i) + moved * limits[row + i].detent);
         }
     }
     const i32 last = clamp(s.keys[s.chosen < key_count ? s.chosen : 0].length, 1, steps_most) - 1;
@@ -373,6 +564,7 @@ inline bool press(State& s, const Controls& c, u32 note, u32, Plan& plan) {
     note &= 127u;
     const bool live = !opxy::player::hasNoteSource() || c.note_source != opxy::player::NoteSource::SequencedNote;
     if (live) {
+        if (s.chosen != pattern_of(note)) s.turning = 0;
         s.chosen = static_cast<u8>(pattern_of(note));
         if (c.isShiftHeld()) return true;                 // Shift + key: choose it for the knobs, play nothing
     }
@@ -441,7 +633,7 @@ inline void reset(State& s) {
 }
 
 // Every encoder is read as turns: none edits its control word.
-inline u32 turns_only(const State&) { return 0xffu; }
+inline u32 turns_only(const State&) { return 0xfu; }
 
 // ------------------------------------------------------------------ the project's bytes
 
@@ -463,12 +655,18 @@ inline u32 save(const State& s, u8* out, u32 capacity) {
         for (u32 b = 0; b < 4; ++b) *at++ = static_cast<u8>(key.seed >> (8 * b));
         *at++ = key.type; *at++ = key.density; *at++ = key.length; *at++ = key.range;
     }
-    *at++ = static_cast<u8>(s.edit_count); *at++ = static_cast<u8>(s.edit_count >> 8);
-    for (u32 i = 0; i < edits_most; ++i) {
+    u8* const total = at;
+    at += 2;
+    u32 count = 0;
+    for (u32 i = 0; i < s.edit_count; ++i) {
         const Edit& e = s.edits[i];
-        const u32 word = i < s.edit_count ? e.key | static_cast<u32>(e.step) << 5 | static_cast<u32>(e.word) << 11 : 0;
+        if (hidden(e)) continue;                           // undo and the lines before are not saved
+        const u32 word = e.key | static_cast<u32>(e.step) << 5 | static_cast<u32>(e.word) << 11;
         for (u32 b = 0; b < 3; ++b) *at++ = static_cast<u8>(word >> (8 * b));
+        ++count;
     }
+    while (at < out + save_bytes) *at++ = 0;
+    total[0] = static_cast<u8>(count); total[1] = static_cast<u8>(count >> 8);
     return save_bytes;
 }
 

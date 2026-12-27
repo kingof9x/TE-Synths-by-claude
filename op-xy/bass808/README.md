@@ -2,7 +2,8 @@
 
 A sine bass in the manner of a long 808 kick played as a note, for custom OP-XY firmware built with the
 [Open-XY SDK](https://github.com/etcetc000/open-xy). The pitch starts above the note and drops onto it, the level
-decays like a drum, and a soft clip and a filter shape the tone. Up to eight notes at once.
+decays like a drum, and a soft clip and a filter shape the tone. Up to eight notes at once. It plays two octaves under the keys, so the whole
+keyboard is bass.
 
 Ported from our 808 bass for the OP-1 ([plugins/bass808](../../op-1/plugins/bass808)): the same sound code, at the
 OP-XY's sample rate.
@@ -12,7 +13,7 @@ OP-XY's sample rate.
 | 1 | **punch**: how far above the note the pitch starts, up to two octaves | **tone**: dark to open |
 | 2 | **time ms**: how long the pitch takes to drop, 6 to 120 ms | **click**: a burst of noise at the start |
 | 3 | **decay**: 0.15 to 20 s to silence | **sub**: a sine an octave down |
-| 4 | **drive**: 1x to 8x into a soft clip | **hold**: the level a held note settles at, instead of dying away |
+| 4 | **drive**: 1.5x to 10x into a soft clip | **hold**: the level a held note settles at, instead of dying away |
 
 The track's own envelope comes after the engine. The init sound gives it a long release so a short key press
 lets the note ring out; shorten the release on M2 to cut notes at key up. Slides are the OP-XY's own portamento.

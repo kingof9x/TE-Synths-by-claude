@@ -48,34 +48,28 @@
       "display": "duration"
     },
     {
-      "id": "accent",
-      "label": "accent",
+      "id": "wave",
+      "label": "wave",
       "control": 0,
       "default": 0,
       "mapping": {
-        "kind": "enum",
-        "labels": [
-          "off",
-          "on",
-          "auto"
-        ]
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
       },
-      "display": "enum"
+      "display": "percent"
     },
     {
-      "id": "slide",
-      "label": "slide",
+      "id": "sub",
+      "label": "sub",
       "control": 1,
       "default": 0,
       "mapping": {
-        "kind": "enum",
-        "labels": [
-          "off",
-          "on",
-          "auto"
-        ]
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
       },
-      "display": "enum"
+      "display": "percent"
     },
     {
       "id": "ph",
@@ -90,10 +84,10 @@
       "display": "ratio"
     },
     {
-      "id": "dew",
-      "label": "dew",
+      "id": "drive",
+      "label": "drive",
       "control": 3,
-      "default": 0,
+      "default": 0.25,
       "mapping": {
         "kind": "linear",
         "minimum": 0,
@@ -108,80 +102,81 @@
       "reso": 0.4,
       "envmod": 0.5,
       "decay": 0.30103,
-      "accent": 0.0,
-      "slide": 0.0,
+      "wave": 0,
+      "sub": 0,
       "ph": 1.0,
-      "dew": 0
+      "drive": 0.25
     },
     "Squelch": {
       "cutoff": 0.254,
       "reso": 0.85,
       "envmod": 0.75,
       "decay": 0.176,
-      "accent": 1.0,
-      "slide": 1.0,
+      "wave": 0,
+      "sub": 0.2,
       "ph": 0.7,
-      "dew": 0.45
+      "drive": 0.2
     },
-    "Drizzle": {
+    "Shower": {
       "cutoff": 0.435,
       "reso": 0.6,
       "envmod": 0.45,
       "decay": 0.398,
-      "accent": 1.0,
-      "slide": 1.0,
+      "wave": 0,
+      "sub": 0.3,
       "ph": 0.9,
-      "dew": 0.3
+      "drive": 0.25
     },
     "Downpour": {
       "cutoff": 0.185,
       "reso": 0.95,
       "envmod": 0.9,
       "decay": 0.097,
-      "accent": 1.0,
-      "slide": 1.0,
+      "wave": 1,
+      "sub": 0,
       "ph": 0.2,
-      "dew": 0.85
+      "drive": 0.35
     },
     "Corroded": {
       "cutoff": 0.358,
       "reso": 0.7,
       "envmod": 0.6,
       "decay": 0.301,
-      "accent": 0.5,
-      "slide": 1.0,
+      "wave": 0.5,
+      "sub": 0.3,
       "ph": 0.0,
-      "dew": 0.6
+      "drive": 0.4
     },
     "Glider": {
       "cutoff": 0.524,
       "reso": 0.5,
       "envmod": 0.4,
       "decay": 0.602,
-      "accent": 0.0,
-      "slide": 0.5,
+      "wave": 1,
+      "sub": 0.4,
       "ph": 1.0,
-      "dew": 0
+      "drive": 0.25
     },
     "Monsoon": {
       "cutoff": 0.096,
       "reso": 0.9,
       "envmod": 1.0,
       "decay": 0.778,
-      "accent": 1.0,
-      "slide": 1.0,
+      "wave": 0,
+      "sub": 0.6,
       "ph": 0.4,
-      "dew": 1.0
+      "drive": 0.6
     }
   },
   "resources": {
-    "voiceBytes": 104,
+    "voiceBytes": 92,
     "voiceAlignment": 4,
     "voiceCapacity": 8,
-    "sharedBytes": 56,
+    "sharedBytes": 24,
     "outputPeakQ31": 1073741824,
+    "outputGainDb": 9,
     "display": {
-      "stateBytes": 236,
+      "stateBytes": 212,
       "stateAlignment": 4,
       "paths": 0,
       "points": 0,

@@ -1,4 +1,4 @@
-/* "timestretch" for the original OP-1 (op1r plugin): plays the slot's sampler recording (up to 6 s) as a loop that
+/* "clawd stretch" for the original OP-1 (op1r plugin): plays the slot's sampler recording (up to 6 s) as a loop that
  * follows the OP-1's tempo, either like a tape (faster is higher) or timestretched (the tempo changes the speed, the
  * key changes the pitch, each on its own).
  *   blue   start of the loop in the recording            Shift + turn: play   loop / once
@@ -87,6 +87,18 @@ static inline int32_t ts_read(const int16_t *d, int32_t i, uint32_t f, int32_t l
     return d[i] + ((((int32_t)d[i + 1] - d[i]) * (int32_t)(f >> 1)) >> 15);
 }
 
+/* three times the recording's level (9.5 dB): straight to 0.6 of full scale, then a soft bend to 0.96 */
+static inline int32_t ts_louder(int32_t x)
+{
+    x *= 3;
+    int32_t m = x < 0 ? -x : x;
+    if (m <= 19661) return x;
+    int32_t d = m - 19661;
+    if (d > 22937) d = 22937;
+    m = 19661 + d - ((d * d) >> 16) - ((d * d) >> 18) - ((d * d) >> 19);
+    return x < 0 ? -m : m;
+}
+
 static void ts_render(void *self, int16_t *out, const int16_t *params)
 {
     ts_voice *v = (ts_voice *)self;
@@ -152,7 +164,7 @@ static void ts_render(void *self, int16_t *out, const int16_t *params)
             if (rev) { g0 -= (int32_t)(f0 >> 16); g1 -= (int32_t)(f1 >> 16); }
             else     { g0 += (int32_t)(f0 >> 16); g1 += (int32_t)(f1 >> 16); }
             f0 &= 0xFFFFu; f1 &= 0xFFFFu;
-            out[n] = op1_sat16((x * gain) >> 15);
+            out[n] = (int16_t)ts_louder((x * gain) >> 15);
         }
         s->gi[0] = g0; s->gi[1] = g1; s->gf[0] = f0; s->gf[1] = f1; s->wph = wph;
         if (s->ending && s->done0 && s->done1) s->on = 0;
@@ -165,7 +177,7 @@ static void ts_render(void *self, int16_t *out, const int16_t *params)
             if (rev) { pi -= (int32_t)(pf >> 16); if (pi < a) { if (once) s->ending = 1; else pi += b - a; } }
             else     { pi += (int32_t)(pf >> 16); if (pi >= b) { if (once) s->ending = 1; else pi -= b - a; } }
             pf &= 0xFFFFu;
-            out[n] = op1_sat16((x * gain) >> 15);
+            out[n] = (int16_t)ts_louder((x * gain) >> 15);
         }
         if (s->ending) s->on = 0;
     }

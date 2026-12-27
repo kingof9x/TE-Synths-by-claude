@@ -1,11 +1,19 @@
 {
   "changes": [
     {
-      "version": 5,
+      "version": 6,
       "date": "2026-12-27",
       "items": [
         "New name: clawd acid rain.",
         "Five sounds in its folder: drizzle, bubble, glide, storm, sub drip."
+      ]
+    },
+    {
+      "version": 5,
+      "date": "2026-12-27",
+      "items": [
+        "Louder.",
+        "Shift is now wave, sub, pH and drive. Accent, slide and dew are gone: play a note hard for an accent, and start one while the last still sounds for a slide. Any sequencer can do both."
       ]
     },
     {

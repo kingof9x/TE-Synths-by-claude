@@ -135,6 +135,7 @@
   },
   "resources": {
     "voiceCapacity": 64,
+    "outputGainDb": 9,
     "stereoOutput": 1,
     "stockShift": [
       "",

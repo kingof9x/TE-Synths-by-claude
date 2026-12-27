@@ -29,30 +29,30 @@ other material from if-tah's devices was used or opened. The generator and playe
   to a 32nd at 0 and 100. It keeps to the unit's own 16ths, whichever one the key was pressed on.
 - One pattern plays at a time: a 303 line has one voice, so the finger sequencer's second hand has no part here.
 
-How it talks to clawd acid rain (with clawd acid rain's accent and slide set to *auto*):
+How it talks to clawd acid rain, which needs no setting for it:
 
-- **Accent**: accented steps are sent at velocity 100 or more, the others below 100.
+- **Accent**: accented steps are sent at velocity 100 or more, the others below 100, and clawd acid rain accents any note at 100 or more.
 - **Slide**: a note whose length runs into the next step overlaps it, and clawd acid rain glides into the next note.
   A slide into the same pitch is a **tie**: the note goes on with no new attack.
 
 ## The page and the knobs
 
-Along the top are the 24 keys, laid out as the keyboard is (it begins at F). The key the knobs are on is orange,
-the key playing is white with a red foot, and a key waiting for the loop's end blinks. Under them the chosen key's
-pattern is drawn as rooftops: each step's height is its pitch (spread over the pattern's own range), its width
-the note length, red steps are accented, a slope joins a slide to the next note, water is a rest and dim steps are
-outside the loop. Clawd runs along the step playing. Sixteen steps show at a time: in a longer pattern the page follows
-the ones playing, and the top right says which they are (`17-32`). Turning **steps** shows the loop's end for a moment.
+Along the top is a map of the chosen key's whole pattern, all of its steps up to 64, with a line every 16. The steps in
+the picture below are lighter, and the one playing has an orange foot. The picture shows the pattern close up, as
+rooftops that go past Clawd while Clawd hops from step to step: each step's height is its pitch (spread over the
+pattern's own range), its width the note length, red steps are accented, a slope joins a slide to the next note and
+water is a rest. The loop's end is joined to its start, where a dashed post stands. With direction on `rand` Clawd leaps
+about the steps in sight, and the picture moves only when a leap goes out of it. The top right names the chosen key,
+and the key playing when it is another one (`key g1  plays b1`).
 
 ![The clawd acid seq page](../docs/screens/seq.gif)
 
-| Press | Does |
-|---|---|
-| **Blue** | **Generate** a new pattern into the chosen key (every part that is not locked) |
-| **Shift + blue** | Generate a new pattern into **every** key |
-| **Second** | Next page (with shift: the page before) |
-| **Third** | New **notes** only (notes and octaves) |
-| **Red** | New **rhythm** only (note lengths, rests and accents) |
+| Press | Does | With shift |
+|---|---|---|
+| **Blue** | **Undo** your last change to the patterns, up to five back | New patterns in **every** key |
+| **Second** | Next page | The page before |
+| **Third** | **Previous pattern**: brings back the pattern this key had before, up to five back | New **notes** only (notes and octaves) |
+| **Red** | **New pattern** in the chosen key (every part that is not locked) | New **rhythm** only (note lengths, rests and accents) |
 
 | Page | Blue | Second | Third | Red |
 |---|---|---|---|---|
@@ -96,6 +96,9 @@ only adds notes; it never moves the ones already there. Type, density, steps and
 one key can hold a busy 64-step line and the next a sparse 4-step one. Everything (the knob values and the 24 keys'
 patterns) is saved in `acid.bin` in the pack's own hidden folder about a second after you stop turning. Patterns
 made by **auto** are kept for the session and saved with the next change you make by hand.
+
+Changed in version 4: the knob presses above. Before, blue made a new pattern and the third and red knobs new notes and
+a new rhythm.
 
 Changed in version 2: up to 64 steps, 64 types, density as a percentage and swing around 50. An `acid.bin` from the
 version before is read: every key keeps its pattern, density 12 of 16 becomes 75%, and swing 40 becomes 30 (as late as it
@@ -149,13 +152,13 @@ Blackfin toolchain. `run.sh` needs a 32-bit capable `g++` (Debian/Ubuntu: `g++-m
 
 | What | Result |
 |---|---|
-| Builds with open-field's `build3` for OS 1.7.3 | ✅ 24,940 bytes (built with the pinned Windows toolchain under Wine, which also rebuilt the pack before this one byte for byte) |
+| Builds with open-field's `build3` for OS 1.7.3 | ✅ 28,368 bytes (built with the pinned Windows toolchain under Wine, which also rebuilt the pack before this one byte for byte) |
 | Links only the base's helpers (no runtime calls such as memset or division) | ✅ |
 | open-field's firmware-leakage check (`publish_check --forms-only`) | ✅ nothing found |
 | Generator: same seeds give the same pattern; density only adds notes; locks keep their parts; values stay in range; the 64 types all differ, and 1 to 16 are as they were | ✅ on a computer |
 | Player: no note started twice; every note ended; accents ≥ 100; slides overlap; loop length up to 64, directions, swing both ways and with no drift, auto timing; jitter and random direction run 32 bars cleanly | ✅ on a computer |
 | Keys: 24 different patterns at first; a second key changes the pattern and letting it go brings the first back; change step, bar and start; a shorter pattern joined past its end; root key and fixed root | ✅ on a computer |
-| Pack callbacks: hold and latch, shift + key choosing without playing, each key's own values, the knobs and pages, generate into one key and into all, locks, `acid.bin` saved and read back, a damaged file ignored, the version before's file read, switching off | ✅ on a computer, with the base's helpers stood in |
+| Pack callbacks: hold and latch, shift + key choosing without playing, each key's own values, the knobs and pages, generate into one key and into all, undo and previous pattern five deep, locks, `acid.bin` saved and read back, a damaged file ignored, the version before's file read, switching off | ✅ on a computer, with the base's helpers stood in |
 | MIDI files of generated lines | ✅ written; listen to judge |
 | **On the OP-1 Field itself** | ❌ **Not tested**: the sound, the timing, the page, the knobs, how the firmware hands keys and the clock to a pack sequencer |
 | Accent and slide reaching clawd acid rain on the unit | ❌ **Not tested** |

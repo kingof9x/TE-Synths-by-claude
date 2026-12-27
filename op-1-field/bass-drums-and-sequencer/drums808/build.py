@@ -25,7 +25,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCES = ["drums808.cpp", "recipe.json", "../common/screen.h", "../common/clawd.h"]
+SOURCES = ["drums808.cpp", "recipe.json", "../common/screen.h", "../common/clawd.h", "../common/drumpanel.h"]
 PACK = "clawd 808 drums.pack"
 
 

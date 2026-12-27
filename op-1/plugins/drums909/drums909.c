@@ -1,4 +1,4 @@
-/* "909 drums" for the original OP-1 (op1r plugin): a synthesized drum kit in the 909's manner, one drum per key,
+/* "clawd 909 drums" for the original OP-1 (op1r plugin): a synthesized drum kit in the 909's manner, one drum per key,
  * played from synth mode. The engine is common/drumkit.h; this file is the kit's 24 sounds and its screen. Against
  * the 808 kit: kicks with a deep fast pitch sweep and a click, snares with more noise, hats and cymbals that are
  * mostly noise, toms that sweep.

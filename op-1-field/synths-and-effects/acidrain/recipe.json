@@ -1,7 +1,7 @@
 {
-  "about": "Acid Rain (frankoooooooo/acid-rain at 346a0de, with v1.0.2's note-start fix, MIT) for the OP-1 Field: a TB-303 voice from Robin Schmidt's Open303, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: cutoff, reso, env mod, decay on the knobs; accent, slide, ph, dew with shift. Its page is a smiley under water. Needs the base.",
+  "about": "Acid Rain (frankoooooooo/acid-rain at 346a0de, with v1.0.2's note-start fix, MIT) for the OP-1 Field: a TB-303 voice from Robin Schmidt's Open303, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: cutoff, reso, env mod, decay on the knobs; wave, sub, ph, drive with shift. Its page is a smiley under water. Needs the base.",
   "name": "clawd acid rain",
-  "version": 5,
+  "version": 6,
   "interface": 1,
   "build": "build_acidrain",
   "sources": [
@@ -24,7 +24,7 @@
         "kind": "engine",
         "name": "clawd acid rain",
         "stereo": false,
-        "cycles": 30000,
+        "cycles": 36000,
         "voice_bytes": 512,
         "voice_align": 4,
         "render": "acidrain_render",
@@ -56,15 +56,15 @@
             "start": 9864
           },
           {
-            "name": "accent",
+            "name": "wave",
             "low": 0,
-            "high": 2,
+            "high": 32767,
             "start": 0
           },
           {
-            "name": "slide",
+            "name": "sub",
             "low": 0,
-            "high": 2,
+            "high": 32767,
             "start": 0
           },
           {
@@ -74,10 +74,10 @@
             "start": 32767
           },
           {
-            "name": "dew",
+            "name": "drive",
             "low": 0,
             "high": 32767,
-            "start": 0
+            "start": 8192
           }
         ],
         "sounds": [

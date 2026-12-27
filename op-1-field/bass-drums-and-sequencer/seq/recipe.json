@@ -1,7 +1,7 @@
 {
-  "about": "clawd acid seq: a sequencer of level 5 (docs/level-5.md), after examples/echo, that writes and plays 303-style bass lines for the synth. Hold a key (or latch it) and a pattern of up to 64 steps plays from that root: notes in a scale, octaves, accents (velocity 100 and over) and gates, with slides as overlapping notes. Four pages of four knob values (make, feel, play, keys); the blue knob's press generates a new pattern. A pattern for each of 24 keys kept in acid.bin, in a folder the computer does not see. It changes no place of the firmware and needs the base. Build it from open-field's root with this folder copied there as acid-seq/.",
+  "about": "clawd acid seq: a sequencer of level 5 (docs/level-5.md), after examples/echo, that writes and plays 303-style bass lines for the synth. Hold a key (or latch it) and a pattern of up to 64 steps plays from that root: notes in a scale, octaves, accents (velocity 100 and over) and gates, with slides as overlapping notes. Four pages of four knob values (make, feel, play, keys); the red knob's press generates a new pattern, the grey one's brings the last five back and the blue one's undoes the last five changes. A pattern for each of 24 keys kept in acid.bin, in a folder the computer does not see. It changes no place of the firmware and needs the base. Build it from open-field's root with this folder copied there as acid-seq/.",
   "name": "clawd acid seq",
-  "version": 3,
+  "version": 5,
   "interface": 1,
   "build": "build_acid_seq",
   "sources": [

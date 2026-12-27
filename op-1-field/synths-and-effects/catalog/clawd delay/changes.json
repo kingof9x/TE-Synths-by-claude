@@ -1,10 +1,17 @@
 {
   "changes": [
     {
-      "version": 3,
+      "version": 4,
       "date": "2026-12-27",
       "items": [
         "New name: clawd delay."
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "A new page: Clawd shouts across a canyon, and the walls light up as the repeats sound."
       ]
     },
     {

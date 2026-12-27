@@ -42,7 +42,7 @@ Source, manuals and notes: https://github.com/kingof9x/TE-Synths-by-claude/tree/
 
 ## How to test
 
-Each pack's manual says where it is on the unit and what its knobs do. The effects' track sends need base 71 or later.
+Each pack's manual says where it is on the unit and what its knobs do. The drum kits need base 65 or later and the effects' track sends base 71.
 
 ## Hardware testing
 

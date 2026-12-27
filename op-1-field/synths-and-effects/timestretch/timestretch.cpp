@@ -111,6 +111,18 @@ struct Source {
     u32 low, frames, stereo, reverse;
 };
 
+// Three times the clip's level (9.5 dB), as tape is recorded with room to spare: straight up to 0.6 of full scale, then
+// a soft bend to 0.96, so a clip that was already loud stays clean of hard clipping.
+static inline i32 louder(i32 x) {
+    x *= 3;
+    i32 m = x < 0 ? -x : x;
+    if (m <= 19661) return x;
+    i32 d = m - 19661;
+    if (d > 22937) d = 22937;
+    m = 19661 + d - ((d * d) >> 16) - ((d * d) >> 18) - ((d * d) >> 19);
+    return x < 0 ? -m : m;
+}
+
 // The clip's sound at a playhead, 16-bit, linear between frames (a stereo clip is read as mono).
 static inline i32 read(const Source& s, const Head& h) {
     const u32 next = h.frame + 1u < s.frames ? h.frame + 1u : 0u;
@@ -283,7 +295,7 @@ extern "C" void timestretch_render(const Op1fVoiceBlock* now) {
                 if (once && m->ideal.lap) m->finished = 1;
             }
         }
-        out[k] = ((x * level) >> 15) * volume * 2;     // 16-bit x Q15 x Q15, to Q31
+        out[k] = louder((x * level) >> 15) * volume * 2;   // 16-bit x Q15 x Q15, to Q31
     }
     m->level = level;
     playhead[place] = low + (s.reverse ? region - 1u - m->actual.frame : m->actual.frame);
@@ -595,9 +607,9 @@ extern "C" void timestretch_frame(const Op1fFrame* now) {
             op1f_log(2, "../src/main/timestretch.cpp", 1, "timestretch: the base did not take its page");
         }
     }
-    if (!page.mark_said) {                                          // the base-39 mark, so an older base names it
+    if (!page.mark_said) {                                          // the base-39 mark, so an older base names it; quiet: only in the log
         page.mark_said = 1;
-        op1f_log(0, "../src/main/timestretch.cpp", 1, "timestretch: sample drop %u", op1f_sample_1);
+        op1f_log(3, "../src/main/timestretch.cpp", 1, "timestretch: sample drop %u", op1f_sample_1);
     }
     if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_stretch, "clawd stretch") ? 1u : 0u;
     follow_clips();

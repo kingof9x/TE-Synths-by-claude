@@ -68,7 +68,7 @@ int main(int argc, char** argv) {
         for (int e = 0; e < 3; ++e) {
             for (int i = 0; i < 4; ++i) host_values[0][i] = ends[e][i];
             Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_tape_echo, 0, (void*)1};
-            host_check_page(tapeecho_frame, fr, 200, 400, e == 0 ? "tape echo, knobs low" : e == 1 ? "tape echo, knobs high" : "tape echo, mixed");
+            host_check_page(tapeecho_frame, fr, 200, 900, e == 0 ? "tape echo, knobs low" : e == 1 ? "tape echo, knobs high" : "tape echo, mixed");
         }
         tapeecho_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
         host_paint_file = fopen((dir + "/tapeecho_off.page").c_str(), "w");

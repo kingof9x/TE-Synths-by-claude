@@ -2,5 +2,6 @@
   "schema": 1,
   "sdk": "^2.0",
   "kind": "drum",
-  "description": "A synthesized drum kit in the 808's manner: 24 sounds on 24 keys, each with its own tune, decay, tone and snap. Clawd plays the kit."
+  "description": "A synthesized drum kit in the 808's manner: 24 sounds on 24 keys, each with its own tune, decay, tone and snap. Clawd plays the kit.",
+  "presets": "presets"
 }

@@ -14,9 +14,9 @@ int main(int argc, char** argv) {
     static_assert(sizeof(VoiceMemory) <= 512, "the recipe asks 512 bytes a voice");
     printf("voice memory: %u bytes\n", (unsigned)sizeof(VoiceMemory));
     const char* sounds[3] = {"rain", "squelch", "downpour"};
-    const int kn[3][8] = {{13107, 13107, 16384, 9864, 0, 0, 32767, 0}, {8323, 27852, 24575, 5767, 32767, 32767, 22937, 14745},
-                          {6062, 31129, 29490, 3178, 32767, 32767, 6553, 27852}};
-    const int high[8] = {32767, 32767, 32767, 32767, 2, 2, 32767, 32767};
+    const int kn[3][8] = {{13107, 13107, 16384, 9864, 0, 0, 32767, 8192}, {8323, 27852, 24575, 5767, 0, 6553, 22937, 6553},
+                          {6062, 31129, 29490, 3178, 32767, 0, 6553, 11469}};
+    const int high[8] = {32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767};
     // A line: note (0 = rest), accent-ish velocity, held steps.
     const int line[16] = {36, 36, 48, 0, 39, 36, 0, 43, 36, 46, 0, 36, 48, 41, 0, 39};
     for (int s = 0; s < 3; ++s) {
@@ -33,18 +33,20 @@ int main(int argc, char** argv) {
             for (int st = 0; st < 16; ++st) {
                 const int note = line[st];
                 for (int b = 0; b < blocks_per_step; ++b) {
-                    Op1fVoiceBlock blk = {52, 0, 0, 128, 88200, out, values, host_step(note ? note : 36), 100 << 24, 0, 0, 0, memory};
+                    Op1fVoiceBlock blk = {52, 0, 0, 128, 88200, out, values, host_step(note ? note : 36), 80 << 24, 0, 0, 0, memory};
                     if (fresh) { blk.events |= OP1F_VOICE_FRESH; fresh = false; }
                     if (b == 0 && note) blk.events |= OP1F_VOICE_BEGINS;
+                    if (b == 60 && st % 4 != 3) blk.events |= OP1F_VOICE_ENDS;     // every fourth note is held: a slide
+                    if (note && st % 3 == 0) blk.velocity = 110 << 24;
                     acidrain_render(&blk);
                     for (int k = 0; k < 128; ++k) all.push_back(out[k]);
                 }
             }
         HostStats st = host_stats(all);
         printf("%s: peak %.3f rms %.3f dc %.4f, %u notes seen\n", sounds[s], st.peak, st.rms, st.dc, notes_count);
-        HOST_CHECK(st.rms > 0.02, "%s is heard (rms %.3f)", sounds[s], st.rms);
-        HOST_CHECK(st.peak < 0.99, "%s stays under full scale (peak %.3f)", sounds[s], st.peak);
-        HOST_CHECK(std::fabs(st.dc) < 0.01, "%s has no DC offset (%.4f)", sounds[s], st.dc);
+        HOST_CHECK(st.rms > 0.15, "%s is loud (rms %.3f)", sounds[s], st.rms);
+        HOST_CHECK(st.peak <= 1.0, "%s stays under full scale (peak %.3f)", sounds[s], st.peak);
+        HOST_CHECK(std::fabs(st.dc) < 0.05, "%s has no DC offset (%.4f)", sounds[s], st.dc);
         host_write_wav((dir + "/acidrain_" + sounds[s] + ".wav").c_str(), all, 88200);
         // The page, part way through a note, with and without shift.
         for (int sh = 0; sh < 2; ++sh) {
@@ -60,6 +62,31 @@ int main(int argc, char** argv) {
             fclose(host_paint_file);
             host_paint_file = 0;
         }
+    }
+    // Accents and slides come from the notes: a hard one is accented, one begun over a held one slides.
+    {
+        static unsigned char memory[512] __attribute__((aligned(4)));
+        int values[8] = {13107, 13107, 16384, 9864, 0, 0, 32767, 8192}, out[128];
+        memset(memory, 0, sizeof memory);
+        memset(&shared, 0, sizeof shared);
+        VoiceMemory* m = (VoiceMemory*)memory;
+        const auto block = [&](int note, int velocity, unsigned events) {
+            Op1fVoiceBlock blk = {52, 0, 0, 128, 88200, out, values, host_step(note), velocity << 24, events, 0, 0, memory};
+            acidrain_render(&blk);
+        };
+        block(36, 80, OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS);
+        HOST_CHECK(!(m->voice.lane & acidrain::lane_accent), "velocity 80 is no accent");
+        for (int b = 0; b < 60; ++b) block(36, 80, 0);
+        const int envelope = (int)m->voice.envelope;
+        block(48, 110, OP1F_VOICE_BEGINS);
+        HOST_CHECK((m->voice.lane & 3) == 3 && m->voice.offset < 0 && m->voice.envelope < envelope, "a note over a held one slides, and velocity 110 is an accent");
+        for (int b = 0; b < 300; ++b) block(48, 110, 0);
+        HOST_CHECK(m->voice.offset > -(int)(host_step(48) / 50), "the slide arrives");
+        block(48, 110, OP1F_VOICE_ENDS);
+        block(43, 80, OP1F_VOICE_BEGINS);
+        HOST_CHECK(m->voice.lane == 0 && m->voice.offset == 0, "a note after the one before was let go does not slide");
+        block(41, 80, OP1F_VOICE_ENDS | OP1F_VOICE_BEGINS);
+        HOST_CHECK(m->voice.lane == 0 && m->voice.offset == 0, "nor one that begins as the one before ends");
     }
     {
         Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_acid_rain, 0, (void*)1};

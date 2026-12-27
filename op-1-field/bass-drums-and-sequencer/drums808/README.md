@@ -9,11 +9,12 @@ It's an add-on ("pack") for [open-field](https://github.com/LaP0573/open-field),
 ## What you get
 
 - An engine called **clawd 808 drums** in the drum engine list, next to the drum sampler and dbox.
-- 24 sounds, one per key (table below), including long, normal, short and punchy kicks, three snares and two claps.
-- Each key's own knobs shape its sound: **tune**, **decay**, **tone**, and **snappy** (snares and claps) or **attack** (everything else). Gain and pan work as usual.
+- 24 sounds, one per key (table below), including three kicks, two snares, two claps, four toms, three congas and the cowbell.
+- Five kits built in: classic, boom, tight, electro and dusty.
+- Each drum has its own **pitch**, **decay** and **tone**, and each kind of drum its own **snap**. Gain and pan work as usual.
 - **Velocity is the accent.** Harder hits are louder, the way the accent works on the original machine. With velocity off, every hit is full accent.
 - **A closed hat cuts off a ringing open hat** on the same drum sound, like on the original.
-- A T1 page that shows the sound you last played and its four settings.
+- A T1 page where Clawd plays the drum you play, with its four settings.
 
 ## The key map
 
@@ -21,30 +22,32 @@ Key 1 is the leftmost key on the OP-1 keyboard (F); key 24 is the rightmost (E).
 
 | Key | Note | Sound | What it is |
 | --- | --- | --- | --- |
-| 1 | F | kick long | Deep kick with a long boom (about 1.5 s) |
-| 2 | F# | kick | The classic kick (about 0.6 s) |
-| 3 | G | kick short | Tight kick (about 0.2 s) |
-| 4 | G# | kick punch | Higher kick with a stronger pitch drop and click |
-| 5 | A | snare | The classic snare: two tones under bright noise |
-| 6 | A# | snare low | Lower, fatter snare |
-| 7 | B | snare snap | Higher snare with more noise ("snappy") |
-| 8 | C | rimshot | Short, knocky ping |
-| 9 | C# | clap | Clap: a few quick bursts, then a short room-like tail |
-| 10 | D | clap dry | Clap with a shorter tail |
-| 11 | D# | claves | Short, high wooden click |
-| 12 | E | maracas | Short shaker |
-| 13 | F | tom low | Low tom |
-| 14 | F# | tom mid | Mid tom |
-| 15 | G | tom high | High tom |
-| 16 | G# | conga low | Low conga |
-| 17 | A | conga mid | Mid conga |
-| 18 | A# | conga high | High conga |
-| 19 | B | cowbell | The classic two-tone cowbell |
-| 20 | C | closed hat | Closed hi-hat (cuts the open hat) |
-| 21 | C# | pedal hat | Slightly longer closed hat (also cuts the open hat) |
-| 22 | D | open hat | Open hi-hat (cut by keys 20 and 21) |
-| 23 | D# | cymbal | Long cymbal |
-| 24 | E | cymbal short | Shorter, brighter cymbal |
+| 1 | F | kick | The classic kick (about 0.6 s) |
+| 2 | F# | long kick | Deep kick with a long boom |
+| 3 | G | snare | The classic snare: two tones under bright noise |
+| 4 | G# | rim shot | Short, knocky ping |
+| 5 | A | tight snare | Higher snare with more noise |
+| 6 | A# | clap | A few quick bursts, then a short room-like tail |
+| 7 | B | low tom | Low tom |
+| 8 | C | closed hat | Closed hi-hat (cuts the open hats) |
+| 9 | C# | mid tom | Mid tom |
+| 10 | D | open hat | Open hi-hat (cut by keys 8 and 20) |
+| 11 | D# | high tom | High tom |
+| 12 | E | cymbal | Long cymbal |
+| 13 | F | low conga | Low conga |
+| 14 | F# | cowbell | The classic two-tone cowbell |
+| 15 | G | mid conga | Mid conga |
+| 16 | G# | claves | Short, high wooden click |
+| 17 | A | high conga | High conga |
+| 18 | A# | maracas | Short shaker |
+| 19 | B | hard kick | Higher kick with a stronger pitch drop and click |
+| 20 | C | pedal hat | Slightly longer closed hat (also cuts the open hats) |
+| 21 | C# | floor tom | A tom under the low tom |
+| 22 | D | long open hat | A longer open hat (cut by keys 8 and 20) |
+| 23 | D# | short clap | Clap with a shorter tail |
+| 24 | E | short cymbal | Shorter, brighter cymbal |
+
+The same drum sits on the same key on the original OP-1 and the OP-XY.
 
 ## How to use it
 
@@ -56,20 +59,31 @@ The drum sound keeps its kit underneath, unheard while clawd 808 drums plays it.
 
 ### The knobs
 
-clawd 808 drums doesn't add knobs of its own. It reuses each key's own settings, the ones the drum sampler's page sets for the key you last pressed, and gives them new jobs:
+With the page up:
 
-| Drum sampler setting | In clawd 808 drums | Middle of the knob (shows 50 on the page) |
+| Knob | Turn | Shift + turn |
 | --- | --- | --- |
-| pitch | **tune**: up to 2 octaves down or up (the page shows semitones) | No change |
-| start | **decay**: from about a sixth as long to about six times as long | The classic length |
-| end | **tone**: brighter or darker. On kicks and toms this is how far the pitch drops; on snares, hats, cymbal, clap, cowbell and maracas it moves the filter; on the rimshot it balances its two tones | The classic tone |
-| fade | **snappy** on snares (noise level) and claps (tail level); **attack** on the rest (the click at the start, or how quickly maracas fade in) | The classic amount |
-| gain | volume (middle = normal, full = twice as loud) | Normal |
-| pan | left/right | Centre |
+| blue | pitch of the drum, up to two octaves each way (the drum sampler's own knob) | **kit**: one of the five |
+| ochre | **decay** of the drum | **kit tune**, 12 semitones each way |
+| grey | **tone** of the drum | |
+| red | **snap** of its kind of drum (all kicks, all snares, all hats and so on) | |
 
-**Important: settings start wherever your kit left them.** "Start" and "end" are a kit's slice points, so each key begins with whatever decay and tone its slice gave it. For the classic sound, turn each key's start and end to the middle (the page shows **50**). Once you save the sound, your settings are kept.
+The knobs set the drum you struck last, and the middle of each (50) is the designed sound. Tone is brightness, on kicks and toms how far the
+pitch drops, and on the rim shot the balance of its two tones. Snap is the noise of snares, the tail of claps, the fade-in
+of maracas and the click of the rest.
 
-The page shows Clawd at a drum kit: the piece you strike lights up, and a strip marks which of the 24 keys it was. Below are tune, decay, tone and snappy/attack. The values update while a key is sounding.
+The five kits are classic, boom, tight, electro and dusty. Choosing one sets every decay, tone and snap and the kit tune.
+Everything is saved with the drum sound. Gain and pan are the drum sampler's own, per key.
+
+The kits are also ordinary drum sounds, in [`presets/clawd 808 drums`](<../presets/clawd 808 drums>), so that you can find
+them in the sound browser: in disk mode, copy the folder into the unit's `drum` folder. Each picks this engine by itself, and
+without the pack it plays as a normal kit, from a recording of the same preset. A pack can't add drum sounds by itself.
+
+Changed in version 2: version 1 took decay, tone and snap from the drum sampler's start, end and fade. Those are the slices of
+the kit underneath, so many drums came out too short or too dull to notice. They are the engine's own values now
+(open-field's "more values"), which need base 65. The drums also moved to new keys.
+
+The page shows Clawd at a drum kit: kick, snare, rim, clap, hat, three toms, three congas, cowbell, claves, maracas and cymbal. Clawd dashes to the piece you strike and the stick lands on it. A strip marks which of the 24 keys it was, and below are its name, pitch, decay, tone and snap.
 
 ![The clawd 808 drums page](../docs/screens/drums808.gif)
 
@@ -81,7 +95,7 @@ All sounds play out fully once struck (like "one shot"), whatever the key's play
 
 Do this yourself. The pack is untested on hardware, so it might be silent, show "switched off", or be skipped. open-field's base switches off a misbehaving engine instead of crashing, but untested code always carries some risk. Keep your firmware backup.
 
-1. You need open-field installed, with base **63 or later**.
+1. You need open-field installed, with base **65 or later**.
 2. Put the OP-1 Field in disk mode, copy **`clawd 808 drums.pack`** into the `packs` folder, leave disk mode and restart.
 3. Follow [How to use it](#how-to-use-it).
 4. To remove it, delete `clawd 808 drums.pack` from `packs` in disk mode and restart. A sound saved with clawd 808 drums then plays its kit again. Nothing is lost, and putting the pack back brings clawd 808 drums back.
@@ -90,25 +104,25 @@ Please report what happened: whether it appeared in the list, how it sounded, an
 
 ## What was tested
 
-**On a computer only.** `tests/host_test.cpp` runs the exact sound code the pack runs, fed the way open-field feeds it. All 539 checks pass:
+**On a computer only.** `tests/host_test.cpp` runs the exact sound code the pack runs, fed the way open-field feeds it. All 573 checks pass:
 
 | Check | Result |
 | --- | --- |
-| Every key, soft and hard velocity: makes sound | All 48 pass. Hard hits peak between -12.3 and -5.8 dBFS; soft hits are 5 to 11 dB quieter |
+| Every key, soft and hard velocity: makes sound | All 48 pass. Hard hits peak between -13.4 and -5.9 dBFS; soft hits are 5 to 12 dB quieter |
 | Every key, soft and hard: no clipping | All 48 pass (no sample reaches full scale) |
-| Every key ends by itself (the engine says "done") | All pass, from 0.02 s (rimshot) to 1.76 s (long kick) with the knobs in the middle |
-| Every key with decay, tone, fade and tune at their extremes (8 combinations) | All 192 end within 15 s, make sound and don't clip |
+| Every key ends by itself (the engine says "done") | All pass, with the knobs in the middle |
+| Every key with decay, tone, snap and tune at their extremes (8 combinations) | All 192 end within 15 s, make sound and don't clip |
 | Cowbell has both tones | 540 Hz and 800 Hz stand about 58 to 64 dB above the frequencies between and around them |
 | Open hat cut by closed hat / pedal hat | Ends 2.9 ms after the closed hat (rings 498 ms when alone) |
 | Open hat not cut by a closed hat on a different drum sound | Rings on |
 | Open hat cut by the unit's own choke ("group" play mode) | Ends 2.9 ms later |
 | A voice handed over without a note | Silent |
-| The page | Shows the struck key's name, its tune and the right label |
+| The page | Shows the struck key's name and values, at most 236 of the 900 paint calls allowed |
 | Pan full left | All sound on the left |
 
 The test also writes a short demo beat (`out/beat.wav`, 2 bars at 120 BPM, 88.2 kHz stereo). `out/` isn't committed.
 
-A separate stress run (30 hits of every combination of the knob ends and middles, not part of the test file) peaked at -0.4 dBFS at worst, on the clap and open hat with snappy/attack turned fully up. Gain turned past the middle on the loudest sounds can reach full scale and clip, like any loud sample would.
+A separate stress run (30 hits of every combination of the knob ends and middles, not part of the test file) peaked at -0.4 dBFS at worst, on the clap and open hat with snap turned fully up. Gain turned past the middle on the loudest sounds can reach full scale and clip, like any loud sample would.
 
 ## What is not tested
 
@@ -117,7 +131,7 @@ Nothing has run on an OP-1 Field. Unknowns:
 - Whether the engine shows up in the list, sounds, and survives saving and reloading a sound.
 - **Processor cost** (see below). If the unit runs out of time, the base switches the engine off until the next restart, and the page shows "switched off".
 - Whether the page looks right on the screen (position, size, colours).
-- Whether the drum sampler's knob values reach the engine as described in open-field's documentation (pitch, start, end, fade, gain, pan), and what the drum sampler does if end is turned below start.
+- Whether the engine's own values, the drum sampler's pitch, gain and pan, and the knobs behave as described in open-field's documentation, and whether the preset files load.
 - How the velocity reads with velocity switched off on the unit. The engine treats "no velocity" as full accent, as open-field's own drum engine example does.
 
 ## Processor cost (the declared cycles)
@@ -150,11 +164,12 @@ All the maths is whole-number arithmetic, as open-field requires for the audio t
 | File | What it is |
 | --- | --- |
 | `clawd 808 drums.pack` | The built pack: copy this onto the OP-1 Field |
-| `drums808.cpp` | The engine and its page (the only source code) |
+| `drums808.cpp` | The engine and its page (with `../common/`, the only source code) |
 | `recipe.json` | The pack's description for open-field's build tool (name, engine, declared cycles, memory) |
 | `drums808_card.s` | Generated from `recipe.json` by open-field's tool. Don't edit it by hand |
 | `build.py` | Builds the pack with open-field's tools (see below) |
 | `tests/host_test.cpp` | The computer test |
+| `../common/drumpanel.h` | The knobs, values and kits, shared with 909 drums |
 | `NOTICE` | License and credits |
 
 ## Building it yourself
@@ -167,18 +182,18 @@ python -I drums808/build.py --open-field <path to your open-field folder>
 
 open-field's tool only builds from inside its own folder, so `build.py` makes a temporary copy of your open-field folder, builds there, and deletes the copy. Your open-field folder isn't changed. It writes `clawd 808 drums.pack` and `drums808_card.s` here, and checks that the render calls nothing.
 
-The build is repeatable: the same sources and toolchain give the same file. The pack in this folder was built against open-field `479225b` with open-xy's toolchain at `f10f6bd`. It is 15,460 bytes, SHA-256 `8e1ee75a5dea2c49381dd13d045759316f88841840e1be1727191dd637bacfcd`.
+The build is repeatable: the same sources and toolchain give the same file. The pack in this folder was built against open-field `479225b` with open-xy's toolchain at `f10f6bd`. It is 24,420 bytes, SHA-256 `f474f198cc6d51a6b51d17b77e7a5341c57b09aa174f971ef68ded7ff67b2761`.
 
 ## Running the computer test
 
 Any 32-bit C++ compiler works (open-field's header expects 32-bit pointers). With [zig](https://ziglang.org/), from this folder:
 
 ```bash
-zig c++ -target x86-windows-gnu -std=c++11 -O2 -DOP1F_HOST -I <open-field>/module -o tests/host_test.exe tests/host_test.cpp
+zig c++ -target x86-windows-gnu -std=c++11 -O2 -DOP1F_HOST -I <open-field>/module -I ../common -o tests/host_test.exe tests/host_test.cpp
 tests/host_test.exe out/beat.wav
 ```
 
-On Linux, `g++ -m32 -std=c++11 -O2 -DOP1F_HOST -I <open-field>/module -o tests/host_test tests/host_test.cpp` works the same way. Make the `out` folder first. The test prints a table of every key and ends with `539 of 539 checks passed`.
+On Linux, `g++ -m32 -std=c++11 -O2 -DOP1F_HOST -I <open-field>/module -I ../common -o tests/host_test tests/host_test.cpp` works the same way. Make the `out` folder first. The test prints a table of every key and ends with `573 of 573 checks passed`.
 
 ## License
 

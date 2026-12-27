@@ -1,7 +1,7 @@
 {
-  "about": "clawd tape echo: an effect in the unit's own lists of effects (a sound's, shift and T3, and the master's): a tape echo in time with the tempo. Its repeats pass a tone filter and a soft clip each time round, its pitch wanders a little, and a new time is slid to as a tape machine slides. Time, feedback, tone and mix on the four knobs. It stands on the unit's delay; switched off, its repeats ring out. 256 KiB of working memory a place. Its page shows Clawd at a tape machine. Shift and the knobs set how much of each tape track 1 to 4 goes into it on the master. It changes no place of the firmware and needs the base.",
+  "about": "clawd tape echo: an effect in the unit's own lists of effects (a sound's, shift and T3, and the master's): a tape echo in time with the tempo. Its repeats pass a tone filter and a soft clip each time round, its pitch wanders a little, and a new time is slid to as a tape machine slides. Time, feedback, tone and mix on the four knobs. It stands on the unit's delay; switched off, its repeats ring out. 256 KiB of working memory a place. Its page shows Clawd on a spill of tape that every sound runs through. Shift and the knobs set how much of each tape track 1 to 4 goes into it on the master. It changes no place of the firmware and needs the base.",
   "name": "clawd tape echo",
-  "version": 3,
+  "version": 4,
   "interface": 1,
   "build": "build_tapeecho",
   "sources": [

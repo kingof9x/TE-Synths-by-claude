@@ -129,8 +129,11 @@ struct Rig {
         while (!records.empty()) end(records.back().root);
         acidseq::reset(state);
     }
-    void turn(u32 slot, int detents) { controls.turned[slot] = detents; controls.turns[slot] += detents; drain(); }
-    void shift_turn(u32 slot, int detents) { controls.shift_turns[slot] += detents; drain(); }
+    // An encoder's click; and a turn of one of the eight values, on the page it is on.
+    void click(u32 encoder) { ++controls.clicks[encoder]; drain(); }
+    void to_page(u32 slot) { if (!state.edit && (slot >= 4) != (state.page != 0)) click(1); }
+    void turn(u32 slot, int detents) { to_page(slot); slot &= 3; controls.turned[slot] = detents; controls.turns[slot] += detents; drain(); }
+    void shift_turn(u32 slot, int detents) { to_page(slot); controls.shift_turns[slot & 3] += detents; drain(); }
     void shift_minus() { ++controls.shift_presses[opxy::player::minus_button]; drain(); }
     void shift_plus() { ++controls.shift_presses[opxy::player::plus_button]; drain(); }
     u32 sounding() const { u32 n = 0; for (bool d : down) n += d; return n; }

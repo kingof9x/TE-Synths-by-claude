@@ -1,4 +1,4 @@
-/* "spew" for the original OP-1 (op1r plugin): a glitch delay that jumps on the beat, after the punch-in effect of
+/* "clawd spew" for the original OP-1 (op1r plugin): a glitch delay that jumps on the beat, after the punch-in effect of
  * the same name in Callum's ACD-TRP app.
  * A short feedback delay, soft-clipped inside its loop. On every step of the OP-1's beat clock its time jumps, with
  * no fade, to one drawn at random: a few milliseconds (a metallic ring) or a 32nd or 16th note (a stutter in time).

@@ -22,6 +22,6 @@ Hold **shift** and the four knobs become sends for tape tracks 1 to 4: how much 
 
 **T3** on its page switches it off: the repeats ring out and nothing new goes in.
 
-The page: Clawd claps when a sound comes in, and each small Clawd hops when its repeat sounds. They stand as far apart as the time is long, dimmer by the feedback, left repeats above and right ones below.
+The page: Clawd stands on a pillar of rock in a canyon at night. When a sound comes in, Clawd shouts, the shout crosses to the left wall, and the wall lights up and answers when the repeat sounds; the next repeat goes to the right wall, each dimmer by the feedback. The walls stand as far apart as the spread. Switched off, Clawd shuts both eyes and keeps quiet.
 
 Notes: the repeats are kept at 16 bits (the dry sound stays at full depth). 512 KiB of working memory a place, 2.97 s a side; a time longer than that (a half note under 41 bpm) is halved so it stays in time. Stands on the unit's `delay`: without the pack a sound saved with it plays dry. The CPU figure in `recipe.json` (70,000 cycles a block) is an estimate from the compiled code, not a measurement.

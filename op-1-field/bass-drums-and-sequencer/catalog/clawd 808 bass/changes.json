@@ -1,11 +1,19 @@
 {
   "changes": [
     {
-      "version": 2,
+      "version": 3,
       "date": "2026-12-27",
       "items": [
         "New name: clawd 808 bass.",
         "Five sounds in its folder: short thump, dirty, sub only, kick bass, endless."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-27",
+      "items": [
+        "Louder and harder: more punch, drive and click to begin with.",
+        "Plays two octaves lower: the lowest F at octave 0 is 44 Hz."
       ]
     },
     {

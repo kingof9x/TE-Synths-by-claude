@@ -23,19 +23,21 @@ On a synth sound, choose **clawd acid rain** in the engine list. After the next 
 
 hold `shift`, turn `blue`
 
-- `blue`: accent: off, on or auto
-- `ochre`: slide: off, on or auto
+- `blue`: wave, from saw to square
+- `ochre`: sub, an octave under the note
 - `grey`: pH: 7.0 is clean, lower is more acid
-- `orange`: dew: how often it rains
+- `orange`: drive
 
-> Auto hands accents and slides to the rain: it listens to when notes start, and pH and dew set how often it acts.
+## Accent and slide
+
+Play a note hard for an accent. Start a note while the last is still held for a slide. The clawd acid seq sequencer does both by itself.
 
 ## Play it mono
 
-Its sounds use mono play mode with no portamento, because acid rain slides by itself. Accent, slide and the rain are shared by every sound that plays acid rain, so play it on one sound at a time.
+Its sounds use mono play mode with no portamento, because acid rain slides by itself.
 
 ## The page
 
 `T1`
 
-Each note makes Clawd hop and sends a ring over the water. Cutoff sets the rings' spacing, reso how many, decay how long they last. Dew thickens the rain, env mod slants it, and an accent strikes lightning.
+Each note makes Clawd hop and sends a ring over the water. Cutoff sets the rings' spacing, reso how many, decay how long they last. Drive thickens the rain, env mod slants it, and an accent strikes lightning.

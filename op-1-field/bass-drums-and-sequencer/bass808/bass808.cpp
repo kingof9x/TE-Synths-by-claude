@@ -1,10 +1,10 @@
 // 808 bass: a melodic, boomy sine bass engine for the OP-1 Field, built on open-field's level 9 and 10 engine API.
 // MIT License, see NOTICE. Written from scratch; no samples, no code or assets from any hardware maker.
 //
-// It plays like any synth engine: every key plays the bass at that key's pitch. One voice, per block of 128 frames
+// It plays like any synth engine: every key plays the bass, two octaves under that key's pitch. One voice, per block of 128 frames
 // at 88,200 Hz:
 //
-//   sine at the note's pitch  (+ "sub": a sine one octave lower, blended in)
+//   sine two octaves under the key, so the lowest F at octave 0 is 44 Hz  (+ "sub": one octave lower still)
 //     pitch starts higher and falls to the note at note start ("punch", over "punch time")
 //   x the engine's own level, falling away over "decay" (independent of the OP-1's envelope)
 //   -> "drive": gain into a smooth soft clipper (straight below half scale, so drive 0 stays clean)
@@ -12,6 +12,7 @@
 //   -> "tone": a two-pole low-pass, so heavy drive stays round (its corner follows notes above C2)
 //   + "click": a short filtered noise tick at note start
 //   -> a gentle high-pass near 7 Hz that removes any DC offset
+//   -> a last soft clip, so the whole thing can run hot: it leans on full scale and never wraps
 //
 // Velocity adds a little punch depth and a little drive. The firmware applies the amp envelope (ADSR), velocity
 // loudness, glide/portamento, pitch bend and the mono/legato play modes itself, so none of those are done here: the
@@ -50,8 +51,10 @@ static const u32 STEP_A5 = 42852282u;        // 880 Hz: above this, drive eases 
 static const u32 STEP_C2 = 3196104u;         // 65.4 Hz: above this, the tone's corner rises with the note
 static const int TONE_MOST = 2786;           // the tone's widest coefficient (16 kHz), Q12
 static const int OUT_MOST = (1 << 20) - 1;   // the chain after the clipper runs at 2^20 = full scale
+static const int KNEE = 629146;              // 0.6 of full scale: where the last soft clip starts
 static const int CLICK_FALL = 32397;         // the click's level per frame, Q15: falls by e in about 1 ms
 static const int CLICK_COLOUR = 9830;        // the click noise's low-pass, Q15 (a corner near 5 kHz)
+enum { LOWER = 2 };                          // octaves between the key and the note
 enum { SEGMENT = 8, SEGMENTS = FRAMES / SEGMENT };   // pitch and level move every 8 frames (0.09 ms)
 
 // One voice's memory, 64 bytes, zeroed by the base when given.
@@ -111,7 +114,7 @@ extern "C" void bass808_render(const Op1fVoiceBlock* now) {
         }                                                // else (a new note over a sounding one): no jump in the
         v->level = FULL;                                 // wave, the level climbs back to full over this block
         v->punch = FULL;
-        v->click = (knob(value[CLICK]) * 200 * (16384 + (velocity >> 1))) >> 15;   // Q15, up to about 0.6
+        v->click = (knob(value[CLICK]) * 320 * (16384 + (velocity >> 1))) >> 15;   // Q15, up to about 0.97
         v->sounding = 1;
         newest = v;
         begun = begun + 1u;
@@ -122,7 +125,8 @@ extern "C" void bass808_render(const Op1fVoiceBlock* now) {
     }
 
     // This block's settings.
-    u32 step = now->step < STEP_MOST ? now->step : STEP_MOST;
+    u32 step = now->step >> LOWER;                       // the keyboard starts where an 808 lives
+    if (step > STEP_MOST) step = STEP_MOST;
     int drive = knob(value[DRIVE]);
     int depth = knob(value[PUNCH]) * 123;                // up to 3 x the note's frequency added, Q12
     depth = (depth * (3072 + (velocity >> 4))) >> 12;    // velocity: 0.75 to 1.25 of it
@@ -184,7 +188,14 @@ extern "C" void bass808_render(const Op1fVoiceBlock* now) {
             // DC blocker: take away a slow average of the signal (a gentle high-pass near 7 Hz).
             dc += ((z << 8) - dc) >> 11;
             int o = z - (dc >> 8);
-            o = o > OUT_MOST ? OUT_MOST : o < -OUT_MOST ? -OUT_MOST : o;
+            // The last soft clip: straight to 0.6 of full scale, then bending to 0.95 at 1.3.
+            int m = o < 0 ? -o : o;
+            if (m > KNEE) {
+                int d = (m - KNEE) >> 5;                 // 0 to 22938 at the bend's end
+                if (d > 22937) d = 22937;
+                m = KNEE + ((d - (M16(d, d) >> 16) - (M16(d, d) >> 18) - (M16(d, d) >> 19)) << 5);
+                o = o < 0 ? -m : m;
+            }
             *out++ = (int)((u32)o << 11);
         }
     }

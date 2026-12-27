@@ -276,7 +276,7 @@ int main(int argc, char** argv) {
     }
     {
         Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_stretch, 0, (void*)1};
-        host_check_page(timestretch_frame, fr, 400, 900, "timestretch");
+        host_check_page(timestretch_frame, fr, 400, 900, "clawd stretch");
     }
     printf(host_failures ? "%d checks failed\n" : "all checks passed\n", host_failures);
     return host_failures ? 1 : 0;

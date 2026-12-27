@@ -34,8 +34,10 @@ The [web page](https://kingof9x.github.io/TE-Synths-by-claude/) also has a zip f
 Every name starts with **clawd**. Packs from before the new names (`acidrain.pack`, `808 bass.pack` and so on) are other
 packs to the unit: delete them from `packs/` in disk mode, or both versions show. Sounds and acid seq patterns saved with
 the old packs stay tied to the old names.
+5. The drum kits' presets: hold **shift** and turn the blue knob on the kit's page. They are also drum sounds: in disk
+   mode, copy the folders from `presets` into the OP-1 Field's `drum` folder.
 
-The effects' track sends need open-field base 71 or later, the drum kits base 63 and timestretch base 39.
+The effects' track sends need open-field base 71 or later, the drum kits base 65 and timestretch base 39.
 
 ### Original OP-1
 
@@ -61,29 +63,29 @@ Clawd Acid Rain and Clawd Braids keep the original machines' IDs, so build them 
 
 ### clawd acid rain
 
-A TB-303 style bass voice with accent, slide and a pH control that corrodes the sound. Clawd stands in the rain under a smiley umbrella.
+A TB-303 style bass voice with a sub, drive and a pH control that corrodes the sound. Accents and slides come from the notes, as acid seq plays them. Clawd stands in the rain under a smiley umbrella.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/acidrain.gif" alt="clawd acid rain on the OP-1 Field" width="320"> | <img src="docs/og/acidrain.gif" alt="clawd acid rain on the Original OP-1" width="320"> | <img src="docs/xy/acidrain.gif" alt="clawd acid rain on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-acidrain.zip) · [Code](op-1-field/synths-and-effects/acidrain) | [Download](docs/dl/clawd-og-acidrain.zip) · [Code](op-1/plugins/acidrain) | [Download](docs/dl/clawd-xy-acidrain.zip) · [Code](op-xy/acidrain) |
 
-- **OP-1 Field:** A 303 voice (Open303, from Acid Rain for the OP-XY) with accent and slide. Clawd in the rain under a smiley umbrella.
-- **Original OP-1:** A 303 voice built on op1r's blot. Cutoff, resonance, envelope mod, decay. Shift gives accent and slide lanes (off, on, auto) and pH from clean to corroded. Clawd stands in the rain under a smiley umbrella.
-- **OP-XY:** The existing OP-XY Acid Rain with a new screen. The sound engine and saved sounds are untouched. Each note lands as rings on the water and an accent brings lightning.
+- **OP-1 Field:** A 303 voice (Open303, from Acid Rain for the OP-XY). Cutoff, resonance, envelope mod, decay. Shift gives wave, sub, pH and drive. Hard notes are accented and overlapping notes slide.
+- **Original OP-1:** A 303 voice built on op1r's blot. Cutoff, resonance, envelope mod, decay. Shift gives wave, sub and pH from clean to corroded. Hard notes are accented and overlapping notes slide. Clawd stands in the rain under a smiley umbrella.
+- **OP-XY:** The existing OP-XY Acid Rain with a new screen, louder, and with a new second page: wave, sub, pH and drive. Its presets are legato and velocity sensitive, so loud notes stand out and overlapping notes slide. Each note lands as rings on the water, and drive brings the storm.
 
 ### clawd braids
 
-One oscillator with many models, from saws and FM to vowels and plucks. Clawd holds two braids that open and twist with the knobs.
+One oscillator with many models, from saws and FM to vowels and plucks. Clawd stands between two paisley ornaments, after the art printed on the Mutable Instruments Braids module.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/macroosc.gif" alt="clawd braids on the OP-1 Field" width="320"> | <img src="docs/og/macroosc.gif" alt="clawd braids on the Original OP-1" width="320"> | <img src="docs/xy/macroosc.gif" alt="clawd braids on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-macroosc.zip) · [Code](op-1-field/synths-and-effects/macroosc) | [Download](docs/dl/clawd-og-macroosc.zip) · [Code](op-1/plugins/macroosc) | [Download](docs/dl/clawd-xy-macroosc.zip) · [Code](op-xy/macroosc) |
 
-- **OP-1 Field:** Mutable Instruments Braids with all 47 models, plus FM, bits, rate and drift. Clawd between two braids.
-- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is our own, not a port of Braids like the other two. Model, timbre, color, tone.
-- **OP-XY:** The existing OP-XY Macro Osc (Braids) with a new screen. Timbre opens the braids, color twists them, FM shakes them.
+- **OP-1 Field:** 47 synthesis models based on Braids by Emilie Gillet, plus FM, bits, rate and drift. Clawd stands between two paisley ornaments drawn after the Braids panel, and the sound's wave runs round inside them.
+- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is not the Field's 47-model Braids port. Model, timbre, color, tone. Paisley ornaments after the Braids panel, with the wave running round inside.
+- **OP-XY:** The existing OP-XY Macro Osc (Braids) with a new screen: paisley ornaments after the Braids panel. Timbre raises the wave's overtones, color adds a second wave, FM shakes it.
 
 ### clawd stretch
 
@@ -107,54 +109,54 @@ A long sine bass with a pitch punch, drive and a tail that can ring for seconds.
 | <img src="docs/field/bass808.gif" alt="clawd 808 bass on the OP-1 Field" width="320"> | <img src="docs/og/bass808.gif" alt="clawd 808 bass on the Original OP-1" width="320"> | <img src="docs/xy/bass808.gif" alt="clawd 808 bass on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-bass808.zip) · [Code](op-1-field/bass-drums-and-sequencer/bass808) | [Download](docs/dl/clawd-og-bass808.zip) · [Code](op-1/plugins/bass808) | [Download](docs/dl/clawd-xy-bass808.zip) · [Code](op-xy/bass808) |
 
-- **OP-1 Field:** A melodic sine bass. Clawd stands on a speaker and jumps on each note.
-- **Original OP-1:** A long sine bass with a pitch punch. Punch, decay (0.15 to 20 s), drive, tone. Shift: punch time, click, sub. Clawd jumps on each note.
-- **OP-XY:** The same sound code as the OP-1 plugin at the OP-XY's sample rate, eight notes at once. Punch, time, decay, drive, then tone, click, sub, hold. Punch sets how high Clawd jumps.
+- **OP-1 Field:** A melodic sine bass, two octaves under the keys. Clawd stands on a speaker and jumps on each note.
+- **Original OP-1:** A long sine bass with a pitch punch. Punch, decay (0.15 to 20 s), drive, tone. Shift: punch time, click, sub. Plays two octaves under the keys. Clawd jumps on each note.
+- **OP-XY:** The same sound code as the OP-1 plugin at the OP-XY's sample rate, eight notes at once, two octaves under the keys. Punch, time, decay, drive, then tone, click, sub, hold. Punch sets how high Clawd jumps.
 
 
 ## Drums
 
 ### clawd 808 drums
 
-24 synthesized 808-style drums, one on each key, with no samples. Clawd plays the kit.
+24 synthesized 808-style drums, one on each key, with no samples and five presets. The same drum is on the same key on every device. Clawd hits the drum you play.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/drums808.gif" alt="clawd 808 drums on the OP-1 Field" width="320"> | <img src="docs/og/drums808.gif" alt="clawd 808 drums on the Original OP-1" width="320"> | <img src="docs/xy/drums808.gif" alt="clawd 808 drums on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-drums808.zip) · [Code](op-1-field/bass-drums-and-sequencer/drums808) | [Download](docs/dl/clawd-og-drums808.zip) · [Code](op-1/plugins/drums808) | [Download](docs/dl/clawd-xy-drums808.zip) · [Code](op-xy/drums808) |
 
-- **OP-1 Field:** A synthesized drum engine, one sound a key. The page shows the 24 kit keys because a drum page can't see the unit's sequencer.
-- **Original OP-1:** 24 synthesized drums, one per key, played from synth mode. Tune, decay, tone, snap. Closed hats cut open hats. Give the sound full sustain and a long release or short presses cut the drum.
-- **OP-XY:** 24 synthesized sounds on 24 keys, no samples. Each key keeps its own tune, decay, tone and snap. Hats and cymbals are three times louder than in the OP-1 plugin.
+- **OP-1 Field:** A synthesized drum engine, one sound a key, with its own decay, tone and snap. Five kits: hold shift and turn blue, or copy the drum sounds from the presets folder. Clawd dashes to the drum you play.
+- **Original OP-1:** 24 synthesized drums, one per key, played from synth mode. Tune, decay, tone, snap. Closed hats cut open hats. Five kits in the presets folder, which also have the long envelope a drum needs in synth mode.
+- **OP-XY:** 24 synthesized sounds on 24 keys, no samples. Five presets. Each key keeps its own tune, decay, tone and snap. Hats and cymbals are three times louder than in the OP-1 plugin.
 
 ### clawd 909 drums
 
-24 synthesized 909-style drums, one on each key, with no samples. Clawd DJs for a crowd.
+24 synthesized 909-style drums, one on each key, with no samples and five presets. Clawd DJs for a crowd.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/drums909.gif" alt="clawd 909 drums on the OP-1 Field" width="320"> | <img src="docs/og/drums909.gif" alt="clawd 909 drums on the Original OP-1" width="320"> | <img src="docs/xy/drums909.gif" alt="clawd 909 drums on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-drums909.zip) · [Code](op-1-field/bass-drums-and-sequencer/drums909) | [Download](docs/dl/clawd-og-drums909.zip) · [Code](op-1/plugins/drums909) | [Download](docs/dl/clawd-xy-drums909.zip) · [Code](op-xy/drums909) |
 
-- **OP-1 Field:** A synthesized 909-style drum engine, one drum a key. Club scene with a green laser. Shows the 24 kit keys, not a step pattern.
-- **Original OP-1:** 24 synthesized drums in the 909 manner, one per key, played from synth mode. Tune, decay, tone, snap.
-- **OP-XY:** 24 synthesized sounds in the 909 manner. Clawd behind a 909 between two speaker stacks. The kick makes Clawd and the crowd jump.
+- **OP-1 Field:** A synthesized 909-style drum engine, one drum a key, with its own decay, tone and snap. Five kits: hold shift and turn blue, or copy the drum sounds from the presets folder. Club scene with lasers.
+- **Original OP-1:** 24 synthesized drums in the 909 manner, one per key, played from synth mode. Tune, decay, tone, snap. Five kits in the presets folder.
+- **OP-XY:** 24 synthesized sounds in the 909 manner, with five presets. Clawd behind a 909 between two speaker stacks. The kick makes Clawd and the crowd jump.
 
 
 ## Sequencer
 
 ### clawd acid seq
 
-Makes 303-style lines of up to 64 steps, in 64 types, and keeps a different one on every key. Hold a key to play its line. Clawd runs along the notes.
+Makes 303-style lines of up to 64 steps, in 64 types, and keeps a different one on every key. Hold a key to play its line. Press the knobs for a new line, the one before, or to undo. Clawd runs along the notes.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/acidseq.gif" alt="clawd acid seq on the OP-1 Field" width="320"> | <img src="docs/og/acidseq.png" alt="clawd acid seq on the Original OP-1" width="320"> | <img src="docs/xy/acidseq.gif" alt="clawd acid seq on the OP-XY" width="320"> |
+| <img src="docs/field/acidseq.gif" alt="clawd acid seq on the OP-1 Field" width="320"> | <img src="docs/og/acidseq.gif" alt="clawd acid seq on the Original OP-1" width="320"> | <img src="docs/xy/acidseq.gif" alt="clawd acid seq on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-acidseq.zip) · [Code](op-1-field/bass-drums-and-sequencer/seq) | [Download](docs/dl/clawd-og-acidseq.zip) · [Code](op-1/plugins/acidseq) | [Download](docs/dl/clawd-xy-acidseq.zip) · [Code](op-xy/acidseq) |
 
-- **OP-1 Field:** A pattern on every one of the 24 keys. Hold a key to play its pattern, press another to change at the next step, bar or pattern start. Root is a knob or follows the key. Shift + key picks a key for the knobs without playing it. Generate fills the chosen key, Shift + generate fills all. Up to 64 steps, 64 types of line in eight families, density in percent, swing around 50 like the OP-1's own.
-- **Original OP-1:** Works like the finger sequencer: each of the 24 keys holds its own generated line, numbered 1 to 99. Hold a key and its line plays, press another to switch, let go to fall back. Blue press makes a new line in the chosen key, with Shift in every key. Up to 64 steps, 64 types of line in eight families, density in percent, swing around 50. Lines are not saved across a restart.
-- **OP-XY:** A note player: it sits on a track and plays that track's instrument. Each of the 24 keys holds a generated line. Accents go out as loud notes and slides as overlapping notes, so set the instrument to mono or legato to hear a glide. Notes in the track's own pattern chain the keys' patterns. Up to 64 steps, 64 types of line in eight families, density in percent. Shift + minus makes a new line, Shift + plus opens a step editor. It can't write into the OP-XY's own pattern, and its timing counts from the key press.
+- **OP-1 Field:** A pattern on every one of the 24 keys. Hold a key to play its pattern, press another to change at the next step, bar or pattern start. Root is a knob or follows the key. Shift + key picks a key for the knobs without playing it. Press red for a new pattern, grey for the one before it, blue to undo, five steps back each. Shift + blue fills every key. Up to 64 steps, 64 types of line in eight families, density in percent, swing around 50 like the OP-1's own.
+- **Original OP-1:** Works like the finger sequencer: each of the 24 keys holds its own generated line, numbered 1 to 99. Hold a key and its line plays, press another to switch, let go to fall back. Press red for a new line, white for the one before it, blue to undo, five steps back each. Shift + blue makes new lines in every key. Up to 64 steps, 64 types of line in eight families, density in percent, swing around 50. Lines are not saved across a restart.
+- **OP-XY:** A note player: it sits on a track and plays that track's instrument. Each of the 24 keys holds a generated line. Accents go out as loud notes and slides as overlapping notes, so set the instrument to mono or legato to hear a glide. Notes in the track's own pattern chain the keys' patterns. Up to 64 steps, 64 types of line in eight families, density in percent. Press an encoder to undo, change page, bring back the line before or make a new one. Shift + plus opens a step editor. It can't write into the OP-XY's own pattern, and its timing counts from the key press.
 
 
 ## Effects
@@ -164,29 +166,29 @@ master effect. On the OP-XY each track already has its own send amount.
 
 ### clawd delay
 
-A clean delay that stays on the beat, with repeats that bounce left and right. Clawd claps and a row of small Clawds answers.
+A clean delay that stays on the beat, with repeats that bounce left and right. Clawd shouts across a canyon and the walls answer.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/syncdelay.gif" alt="clawd delay on the OP-1 Field" width="320"> | <img src="docs/og/syncdelay.png" alt="clawd delay on the Original OP-1" width="320"> | <img src="docs/xy/syncdelay.gif" alt="clawd delay on the OP-XY" width="320"> |
+| <img src="docs/field/syncdelay.gif" alt="clawd delay on the OP-1 Field" width="320"> | <img src="docs/og/syncdelay.gif" alt="clawd delay on the Original OP-1" width="320"> | <img src="docs/xy/syncdelay.gif" alt="clawd delay on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-syncdelay.zip) · [Code](op-1-field/synths-and-effects/syncdelay) | [Download](docs/dl/clawd-og-syncdelay.zip) · [Code](op-1/plugins/syncdelay) | [Download](docs/dl/clawd-xy-syncdelay.zip) · [Code](op-xy/syncdelay) |
 
-- **OP-1 Field:** Clean repeats in time with the tempo that bounce left and right. Clawd claps and a row of small Clawds answers, one per repeat.
-- **Original OP-1:** Clean repeats on the beat clock. Time steps through 11 note lengths from 1/32 to 1/2 with triplets and dotted. Feedback to 95 %, spread, mix. Spread only works on the master, which is the stereo bus.
+- **OP-1 Field:** Clean repeats in time with the tempo that bounce left and right. Clawd shouts across a canyon, and each wall lights up and answers when its repeat sounds.
+- **Original OP-1:** Clean repeats on the beat clock. Time steps through 11 note lengths from 1/32 to 1/2 with triplets and dotted. Feedback to 95 %, spread, mix. Spread only works on the master, which is the stereo bus. It sets how far apart the canyon's walls stand.
 - **OP-XY:** A send effect. Time uses the OP-XY's eight stock note lengths. Feedback to 0.95, spread, and the OP-XY's own dry level. A new time is cross-faded in over 12 ms.
 
 ### clawd tape echo
 
-A tape echo on the beat. Repeats darken, and the pitch slides when you turn the time. Clawd stands at the tape machine.
+A tape echo on the beat. Repeats darken, and the pitch slides when you turn the time. Clawd rides a spill of tape.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/tapeecho.gif" alt="clawd tape echo on the OP-1 Field" width="320"> | <img src="docs/og/tapeecho.png" alt="clawd tape echo on the Original OP-1" width="320"> | <img src="docs/xy/tapeecho.gif" alt="clawd tape echo on the OP-XY" width="320"> |
+| <img src="docs/field/tapeecho.gif" alt="clawd tape echo on the OP-1 Field" width="320"> | <img src="docs/og/tapeecho.gif" alt="clawd tape echo on the Original OP-1" width="320"> | <img src="docs/xy/tapeecho.gif" alt="clawd tape echo on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-tapeecho.zip) · [Code](op-1-field/synths-and-effects/tapeecho) | [Download](docs/dl/clawd-og-tapeecho.zip) · [Code](op-1/plugins/tapeecho) | [Download](docs/dl/clawd-xy-tapeecho.zip) · [Code](op-xy/tapeecho) |
 
-- **OP-1 Field:** A tape echo in time with the tempo: repeats darken, the pitch slides when time moves, and the speed wobbles a little. Clawd at a reel-to-reel.
+- **OP-1 Field:** A tape echo in time with the tempo: repeats darken, the pitch slides when time moves, and the speed wobbles a little. Clawd rides a spill of tape, and every sound runs down it as a bright bulge.
 - **Original OP-1:** Repeats pass a tone filter and a soft clip, so they darken or thin instead of running away. Turning time slides the pitch like tape, and the speed wanders a little.
-- **OP-XY:** A send effect. Feedback to 0.98 through a soft clip, tone darkens or thins each repeat, wow and flutter move the pitch by about 0.3 %. Each sound is a mark riding the tape from record head to play head.
+- **OP-XY:** A send effect. Feedback to 0.98 through a soft clip, tone darkens or thins each repeat, wow and flutter move the pitch by about 0.3 %. Each sound is a bright bulge that runs down a heap of spilled tape.
 
 ### clawd spew
 
@@ -201,7 +203,7 @@ A glitch delay that jumps on every step to a metallic ring or a stutter, at 15 r
 - **Original OP-1:** A short feedback delay that jumps on every step to a metallic ring or a 1/32 or 1/16 stutter. Chaos, feedback, rate (15 steps, 1/1 to 1/128), mix. Hold Shift for a send for each tape track, on the master effect. Press the blue knob to release it and again to punch back in. Steps follow the beat clock. New screen: a big Clawd spews blocks and small Clawds that teleport and open a tunnel, and the picture tears when every knob is near the most.
 - **OP-XY:** A send effect, and the send is the punch-in: the gate opens while sound reaches it and the tail rings out when it stops. Jumps fall on the sequencer's steps while it plays. The bus level setting is a guess to tune by ear. New screen: a big Clawd spews blocks and small Clawds that teleport and open a tunnel, and the picture tears when every knob but dry is near the most.
 
-The original OP-1 pictures of timestretch, acid seq and the three effects are stills. The others are GIFs. All are drawn by
+The original OP-1 pictures of timestretch and spew are stills. The others are GIFs. All are drawn by
 the device code running on a computer.
 
 ## What is in this repository
@@ -216,7 +218,7 @@ the device code running on a computer.
 | [`op-xy`](op-xy) | The OP-XY machines |
 | [`archive`](archive) | Blot for all three devices, older OP-1 Field versions and a browser demo |
 | [`docs`](docs) | The [web page](https://kingof9x.github.io/TE-Synths-by-claude/), its pictures and the download zips |
-| [`tools`](tools) | `make_downloads.py`, which makes the zips again from the folders above |
+| [`tools`](tools) | `make_downloads.py`, which makes the zips again from the folders above, and `paisley.py`, which draws clawd braids' ornament for all three devices |
 
 Each folder's README says how to build and test it.
 
@@ -227,7 +229,7 @@ Each part keeps its own licence. There is no single licence for the whole reposi
 | Part | Licence |
 | --- | --- |
 | Original OP-1 plugins | GPL-3.0-or-later with the OP-1 firmware permission ([LICENSE](op-1/LICENSE), [NOTICE](op-1/NOTICE)) |
-| OP-XY machines | Acid Rain and Macro Osc MIT, the others GPL-3.0-or-later ([op-xy](op-xy#licences)) |
+| OP-XY machines | Clawd Acid Rain and Clawd Braids MIT, the others GPL-3.0-or-later ([op-xy](op-xy#licences)) |
 | OP-1 Field clawd acid rain, clawd braids, playloop kit | MIT |
 | OP-1 Field timestretch | AGPL-3.0-only ([LICENSE](op-1-field/synths-and-effects/timestretch/vendor/LICENSE)) |
 | OP-1 Field 808 bass, drum kits, acid seq | See the `NOTICE` in each folder |

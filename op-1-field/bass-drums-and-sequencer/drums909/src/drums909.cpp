@@ -3,9 +3,10 @@
 // No samples: every sound is made from oscillators, noise, envelopes and filters, written from scratch.
 //
 // What the owner meets: `909 drums` in the drum engine list (shift + T1 on a drum sound playing the drum sampler).
-// Each of the 24 keys plays one drum (see KIT below). Each key's own drum-sampler settings steer its drum:
-//   pitch -> tune, start -> decay, end -> tone, fade -> snap, gain and pan as usual. Velocity is the accent:
-//   harder notes are louder and brighter. Closed hats cut open hats on the same drum sound.
+// Each of the 24 keys plays one drum (see KIT below), the same drum on the same key as on the original OP-1 and the
+// OP-XY. Each key has its own tune, decay and tone, each kind of drum its own snap, and there are five presets:
+// common/drumpanel.h says where they live and which knob turns what. Gain and pan are the drum sampler's own. Velocity
+// is the accent: harder notes are louder and brighter. Closed hats cut open hats on the same drum sound.
 // T1 shows Clawd as the DJ of a warehouse that moves with the strikes, with the last struck key's drum name and its
 // tune, decay, tone and snap.
 //
@@ -15,6 +16,7 @@
 #include "build_r6e_card.h"
 #include "drums909_tables.h"
 #include "clawd.h"
+#include "drumpanel.h"
 
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -58,32 +60,47 @@ static const u32 METAL_HZ[6] = {STEP(263.0), STEP(400.0), STEP(474.0), STEP(587.
 #define SCALE(x) ((u32)((x) * 4096.0))
 
 static const Drum KIT[KEYS] = {
-//    name           family  flags      amp b   c   cut q        lvl_a  lvl_b  lvl_c  inc_a        inc_b        sweep                gap
-    {"kick",         KICK,   0,         65, 44, 14, 0,  0,       18000, 0,     5000,  STEP(52.0),  0,           STEP(158.0),         0},     // 0
-    {"kick short",   KICK,   0,         56, 40, 14, 0,  0,       18000, 0,     6000,  STEP(58.0),  0,           STEP(172.0),         0},     // 1
-    {"kick long",    KICK,   0,         74, 48, 14, 0,  0,       18000, 0,     4500,  STEP(48.0),  0,           STEP(142.0),         0},     // 2
-    {"kick hard",    KICK,   F_ACCENT,  63, 42, 16, 0,  0,       18500, 0,     8500,  STEP(54.0),  0,           STEP(206.0),         0},     // 3
-    {"snare",        SNARE,  0,         54, 60, 40, 52, Q(0.7),  11000, 9000,  0,     STEP(185.0), STEP(330.0), STEP(40.0),          0},     // 4
-    {"snare snappy", SNARE,  0,         54, 65, 40, 55, Q(0.7),  10000, 12500, 0,     STEP(190.0), STEP(340.0), STEP(40.0),          0},     // 5
-    {"snare tight",  SNARE,  0,         49, 54, 36, 56, Q(0.7),  11000, 9500,  0,     STEP(220.0), STEP(392.0), STEP(50.0),          0},     // 6
-    {"rim",          RIM,    0,         31, 0,  12, 50, Q(0.6),  20000, 0,     5000,  STEP(480.0), STEP(1650.0),0,                   0},     // 7
-    {"clap",         CLAP,   0,         60, 24, 0,  38, Q(0.45), 14000, 20000, 0,     0,           0,           0,                   950},   // 8
-    {"clap big",     CLAP,   0,         68, 25, 0,  37, Q(0.42), 15000, 20000, 0,     0,           0,           0,                   1150},  // 9
-    {"tom low",      TOM,    0,         72, 50, 44, 45, Q(0.9),  17000, 3500,  0,     STEP(95.0),  0,           STEP(38.0),          0},     // 10
-    {"tom mid",      TOM,    0,         70, 50, 44, 49, Q(0.9),  17000, 3500,  0,     STEP(140.0), 0,           STEP(56.0),          0},     // 11
-    {"tom high",     TOM,    0,         67, 49, 43, 53, Q(0.9),  17000, 3500,  0,     STEP(205.0), 0,           STEP(82.0),          0},     // 12
-    {"hat closed",   METAL,  F_CHOKER,  44, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 13
-    {"hat pedal",    METAL,  F_CHOKER,  38, 0,  0,  63, Q(0.7),  8000,  6500,  Q(0.4),SCALE(1.5),  0,           0,                   0},     // 14
-    {"hat open",     METAL,  F_CHOKED,  71, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 15
-    {"hat half",     METAL,  F_CHOKED,  60, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 16
-    {"crash",        METAL,  0,         86, 0,  0,  56, Q(0.8),  6000,  10500, Q(0.3),SCALE(1.15), 0,           0,                   0},     // 17
-    {"crash short",  METAL,  0,         74, 0,  0,  56, Q(0.8),  6000,  10500, Q(0.3),SCALE(1.15), 0,           0,                   0},     // 18
-    {"ride",         METAL,  0,         82, 0,  0,  58, Q(0.6),  14000, 4000,  Q(0.8),SCALE(1.25), 0,           0,                   0},     // 19
-    {"ride bell",    METAL,  0,         84, 0,  0,  50, Q(0.5),  17000, 2000,  Q(1.0),SCALE(0.85), 0,           0,                   0},     // 20
-    {"tom floor",    TOM,    0,         75, 51, 45, 42, Q(0.9),  17000, 3500,  0,     STEP(72.0),  0,           STEP(29.0),          0},     // 21
-    {"kick sub",     KICK,   0,         80, 50, 14, 0,  0,       19000, 0,     1200,  STEP(42.0),  0,           STEP(70.0),          0},     // 22
-    {"snare accent", SNARE,  F_ACCENT,  55, 62, 40, 55, Q(0.7),  11000, 10500, 0,     STEP(188.0), STEP(335.0), STEP(45.0),          0},     // 23
+//    name            family  flags      amp b   c   cut q        lvl_a  lvl_b  lvl_c  inc_a        inc_b        sweep                gap
+    {"kick",          KICK,   0,         65, 44, 14, 0,  0,       18000, 0,     5000,  STEP(52.0),  0,           STEP(158.0),         0},     // 1
+    {"long kick",     KICK,   0,         74, 48, 14, 0,  0,       18000, 0,     4500,  STEP(48.0),  0,           STEP(142.0),         0},     // 2
+    {"snare",         SNARE,  0,         54, 60, 40, 52, Q(0.7),  11000, 9000,  0,     STEP(185.0), STEP(330.0), STEP(40.0),          0},     // 3
+    {"rim shot",      RIM,    0,         31, 0,  12, 50, Q(0.6),  29000, 0,     6000,  STEP(480.0), STEP(1650.0),0,                   0},     // 4
+    {"bright snare",  SNARE,  0,         54, 65, 40, 55, Q(0.7),  9000,  11300, 0,     STEP(190.0), STEP(340.0), STEP(40.0),          0},     // 5
+    {"clap",          CLAP,   0,         60, 24, 0,  38, Q(0.45), 22000, 30000, 0,     0,           0,           0,                   950},   // 6
+    {"low tom",       TOM,    0,         72, 50, 44, 45, Q(0.9),  17000, 3500,  0,     STEP(95.0),  0,           STEP(38.0),          0},     // 7
+    {"closed hat",    METAL,  F_CHOKER,  44, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 8
+    {"mid tom",       TOM,    0,         70, 50, 44, 49, Q(0.9),  17000, 3500,  0,     STEP(140.0), 0,           STEP(56.0),          0},     // 9
+    {"open hat",      METAL,  F_CHOKED,  71, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 10
+    {"high tom",      TOM,    0,         67, 49, 43, 53, Q(0.9),  17000, 3500,  0,     STEP(205.0), 0,           STEP(82.0),          0},     // 11
+    {"crash",         METAL,  0,         86, 0,  0,  56, Q(0.8),  6000,  10500, Q(0.3),SCALE(1.15), 0,           0,                   0},     // 12
+    {"soft kick",     KICK,   0,         68, 48, 14, 0,  0,       19000, 0,     1200,  STEP(42.0),  0,           STEP(70.0),          0},     // 13
+    {"ride",          METAL,  0,         82, 0,  0,  58, Q(0.6),  18000, 5000,  Q(0.8),SCALE(1.25), 0,           0,                   0},     // 14
+    {"low snare",     SNARE,  0,         57, 63, 40, 49, Q(0.7),  11000, 9000,  0,     STEP(155.0), STEP(280.0), STEP(40.0),          0},     // 15
+    {"short rim",     RIM,    0,         26, 0,  10, 54, Q(0.6),  29000, 0,     6000,  STEP(700.0), STEP(2100.0),0,                   0},     // 16
+    {"ghost snare",   SNARE,  0,         46, 50, 36, 56, Q(0.7),  6500, 8000,  0,     STEP(220.0), STEP(392.0), STEP(50.0),          0},      // 17
+    {"short clap",    CLAP,   0,         50, 22, 0,  38, Q(0.45), 22000, 30000, 0,     0,           0,           0,                   700},   // 18
+    {"hard kick",     KICK,   F_ACCENT,  63, 42, 16, 0,  0,       18500, 0,     8500,  STEP(54.0),  0,           STEP(206.0),         0},     // 19
+    {"pedal hat",     METAL,  F_CHOKER,  38, 0,  0,  63, Q(0.7),  8000,  6500,  Q(0.4),SCALE(1.5),  0,           0,                   0},     // 20
+    {"floor tom",     TOM,    0,         75, 51, 45, 42, Q(0.9),  17000, 3500,  0,     STEP(72.0),  0,           STEP(29.0),          0},     // 21
+    {"long open hat", METAL,  F_CHOKED,  78, 0,  0,  62, Q(0.7),  9000,  7000,  Q(0.5),SCALE(1.5),  0,           0,                   0},     // 22
+    {"ride bell",     METAL,  0,         84, 0,  0,  50, Q(0.5),  17000, 2000,  Q(1.0),SCALE(0.85), 0,           0,                   0},     // 23
+    {"short crash",   METAL,  0,         74, 0,  0,  56, Q(0.8),  6000,  10500, Q(0.3),SCALE(1.15), 0,           0,                   0},     // 24
 };
+
+// Each key's kind of drum: what its snap knob sets, and where a preset's values go.
+enum { G_KICK, G_SNARE, G_CLAP, G_RIM, G_TOM, G_HAT, G_CRASH, G_RIDE, GROUPS };
+static const u8 GROUP[KEYS] = {G_KICK, G_KICK, G_SNARE, G_RIM, G_SNARE, G_CLAP, G_TOM, G_HAT, G_TOM, G_HAT, G_TOM, G_CRASH,
+                               G_KICK, G_RIDE, G_SNARE, G_RIM, G_SNARE, G_CLAP, G_KICK, G_HAT, G_TOM, G_HAT, G_RIDE, G_CRASH};
+
+// The five presets, by kind of drum:       kick snr clap rim tom hat crsh ride
+static const panel::Preset PRESETS[panel::PRESETS] = {
+    {"classic",   0,  {50, 50, 50, 50, 50, 50, 50, 50}, {50, 50, 50, 50, 50, 50, 50, 50}, {50, 50, 50, 50, 50, 50, 50, 50}},
+    {"warehouse", -2, {66, 58, 66, 50, 62, 54, 60, 54}, {44, 46, 48, 50, 44, 56, 54, 54}, {68, 62, 64, 56, 58, 54, 52, 54}},
+    {"tight",     1,  {32, 34, 30, 40, 32, 34, 30, 34}, {56, 58, 56, 56, 54, 60, 56, 58}, {72, 60, 42, 62, 62, 60, 52, 58}},
+    {"rave",      3,  {48, 56, 60, 52, 56, 46, 56, 50}, {68, 66, 64, 62, 70, 66, 64, 64}, {84, 78, 74, 70, 72, 66, 64, 66}},
+    {"dub",       -4, {58, 44, 64, 46, 66, 42, 58, 46}, {30, 32, 30, 36, 34, 30, 30, 32}, {30, 42, 60, 40, 40, 34, 34, 36}},
+};
+static const panel::Kit PANEL = {&op1f_card_clawd_909_drums, PRESETS, GROUP, GROUPS};
 
 // ---------------------------------------------------------------------------------------------------- a voice
 
@@ -103,7 +120,7 @@ static_assert(sizeof(Voice) <= VOICE_BYTES, "the memory the recipe declares a vo
 // Shared with the frame function and between voices, all single words, all on the audio thread except the page's reads.
 static volatile u32 g_chokes[SLOTS];          // count of closed-hat strikes on each drum sound
 static volatile u32 g_page_key[SLOTS];        // last key struck on each drum sound, plus one (0: none yet)
-static volatile int g_page_val[SLOTS][4];     // its pitch, start, end and fade words at that time
+static volatile int g_page_pitch[SLOTS];      // its pitch word at that time
 
 // The last strikes on each drum sound, for the page: how many there were, and the last eight's keys.
 static volatile u32 strike_count[SLOTS];
@@ -149,6 +166,9 @@ INLINE void begin(Voice* v, const Op1fDrumVoiceBlock* now) {
     u32 step = now->step ? now->step : (1u << 27);
     if (step < (1u << 25)) step = 1u << 25;   // two octaves down at most
     if (step > (1u << 29)) step = 1u << 29;   // two octaves up at most
+    u32 count;
+    const int* more = op1f_more_of_drum_voice(now, &count);
+    if (more && count > (u32)panel::TUNE) step = panel::tuned(step, more[panel::TUNE]);
     v->sounding = 1;
     v->drum = key;
     v->family = d->family;
@@ -181,19 +201,14 @@ INLINE void begin(Voice* v, const Op1fDrumVoiceBlock* now) {
     }
     if (d->flags & F_CHOKER) g_chokes[now->slot & 7u] = g_chokes[now->slot & 7u] + 1u;
     v->choke_seen = g_chokes[now->slot & 7u];
-    if (now->values) {
-        g_page_val[now->slot & 7u][0] = now->values[0];
-        g_page_val[now->slot & 7u][1] = now->values[1];
-        g_page_val[now->slot & 7u][2] = now->values[2];
-        g_page_val[now->slot & 7u][3] = now->values[6];
-    }
+    if (now->values) g_page_pitch[now->slot & 7u] = now->values[0];
     g_page_key[now->slot & 7u] = key + 1u;
     strike_key[now->slot & 7u][strike_count[now->slot & 7u] & 7u] = (u8)key;
     strike_count[now->slot & 7u] = strike_count[now->slot & 7u] + 1u;
 }
 
-// The knob words as offsets: -16 .. 15 table steps around the designed sound (the knob's middle).
-INLINE int knob_steps(int word) { return ((word >> 23) - 128) >> 3; }
+// A level (0 .. 32767) as an offset: -16 .. 15 table steps around the designed sound (the middle).
+INLINE int knob_steps(int level) { return ((level >> 7) - 128) >> 3; }
 
 extern "C" unsigned drums909_render(const Op1fDrumVoiceBlock* now) OP1F_NAMED("drums909_render");
 extern "C" unsigned drums909_render(const Op1fDrumVoiceBlock* now) {
@@ -220,13 +235,18 @@ extern "C" unsigned drums909_render(const Op1fDrumVoiceBlock* now) {
     // The key's settings this block (with its LFO applied).
     static const int MIDDLE[8] = {0, 0x40000000, 0x40000000, 0, 0, 0x40000000, 0x40000000, 0x40000000};
     const int* w = now->values ? now->values : MIDDLE;
-    if (now->values && g_page_key[slot] == v->drum + 1u) {        // the page follows the key while it sounds
-        g_page_val[slot][0] = w[0]; g_page_val[slot][1] = w[1]; g_page_val[slot][2] = w[2]; g_page_val[slot][3] = w[6];
+    if (now->values && g_page_key[slot] == v->drum + 1u) g_page_pitch[slot] = w[0];   // the page follows the key while it sounds
+    int l_decay = 16384, l_tone = 16384, snap = 16384;            // Q14: 16384 = as designed
+    u32 count;
+    const int* more = op1f_more_of_drum_voice(now, &count);
+    if (more && count >= (u32)panel::SNAP + GROUPS) {
+        l_decay = panel::level(more[panel::DECAY + v->drum]);
+        l_tone = panel::level(more[panel::TONE + v->drum]);
+        snap = panel::level(more[panel::SNAP + GROUP[v->drum]]);
     }
     int semis = w[0] >> 25;                                       // the key's pitch in semitones
-    int decay = knob_steps(w[1]);                                 // start: decay
-    int tone = knob_steps(w[2]);                                  // end: tone
-    int snap = (w[6] >> 16) < 0 ? 0 : (w[6] >> 16);              // fade: snap, Q14 (16384 = as designed)
+    int decay = knob_steps(l_decay);
+    int tone = knob_steps(l_tone);
     int gain = (w[7] >> 16) < 0 ? 0 : (w[7] >> 16);               // Q14: 16384 = unity
     int pan = (w[5] >> 16) < 0 ? 0 : (w[5] >> 16);
     int pl = clampi((32767 - pan) << 1, 0, 32767);
@@ -413,8 +433,6 @@ extern "C" unsigned drums909_render(const Op1fDrumVoiceBlock* now) {
 
 // ---------------------------------------------------------------------------------------------------- the page
 
-static const char* const LABELS[4] = {"tune", "decay", "tone", "snap"};
-
 static volatile u32 shown_where, shown_how;
 static u32 stood, refusal_said;
 
@@ -426,7 +444,7 @@ extern "C" void drums909_shown(unsigned where, unsigned how) {
 
 // What each key moves: the crowd (kicks), the wall (snares, rim, claps, toms) or the lasers (hats and cymbals).
 enum { P_CROWD, P_WALL, P_LASERS, PIECES };
-static const u8 PIECE[32] = {0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
+static const u8 PIECE[32] = {0, 0, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 0, 2, 1, 1, 1, 1, 0, 2, 1, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 static const unsigned KEY_COLOUR[PIECES] = {clawd::GREY, clawd::MID, clawd::OCHRE};
 
 // What the page has seen of the strikes: when each piece of the kit was last struck, and the last of all.
@@ -459,12 +477,6 @@ static int lit(u32 piece, u32 ms, int life) {
     return age < (u32)life ? 256 - (int)clawd::udiv(age << 8, (u32)life) : 0;
 }
 
-static int percent(int word) {                            // 0 .. 100, 50 at the knob's middle
-    int x = word >> 16;
-    if (x < 0) x = 0;
-    return (x * 100) >> 15;
-}
-
 static void ellipse(void* canvas, int cx, int cy, int rx, int ry, int width, unsigned colour) {
     int px = cx + rx, py = cy;
     for (int i = 2; i <= 32; i += 2) {
@@ -475,7 +487,7 @@ static void ellipse(void* canvas, int cx, int cy, int rx, int ry, int width, uns
     }
 }
 
-static void paint(void* canvas, u32 ms, u32 where, u32 how) {
+static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     using clawd::GREY;
     using clawd::MID;
     using clawd::FAINT;
@@ -485,8 +497,9 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how) {
     const u32 slot = (where - (u32)OP1F_PLACE_DRUM) & 7u;
     follow(slot, ms);
     const u32 key = g_page_key[slot] <= (u32)KEYS ? g_page_key[slot] : 0;
-    const int life = 150 + ((key ? percent(g_page_val[slot][1]) : 50) << 2);
-    const int tone = key ? percent(g_page_val[slot][2]) : 50, snap = key ? percent(g_page_val[slot][3]) : 50;
+    const int life = 150 + ((key ? panel::value(PANEL, where, panel::DECAY + key - 1u) : 50) << 2);
+    const int tone = key ? panel::value(PANEL, where, panel::TONE + key - 1u) : 50;
+    const int snap = key ? panel::value(PANEL, where, panel::SNAP + GROUP[key - 1u]) : 50;
     const int kick = lit(P_CROWD, ms, life), wall = lit(P_WALL, ms, life), hat = lit(P_LASERS, ms, life);
 
     // The warehouse: a hatched wall that flashes with snares and claps, wider with snap.
@@ -576,22 +589,11 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how) {
     if (key) tag.put(KIT[key - 1u].name).put("  key ").put((int)key);
     else tag.put("strike a key");
     clawd::header(canvas, "clawd 909 drums", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
-    for (u32 k = 0; k < 4u; ++k) {
-        screen::Text t;
-        int fraction = 0;
-        if (!key) t.put("-");
-        else if (k == 0u) {
-            const int tune = g_page_val[slot][0] >> 25;              // semitones, two octaves either way
-            if (tune > 0) t.put("+");
-            t.put(tune);
-            fraction = ((tune + 24) * 1365) >> 6;
-        } else {
-            t.put(percent(g_page_val[slot][k]));
-            fraction = (percent(g_page_val[slot][k]) * 2622) >> 8;
-        }
-        clawd::slot(canvas, k, LABELS[k], fraction, t.s);
-    }
+    panel::slots(canvas, PANEL, where, key, g_page_pitch[slot] >> 25, shift, "snap");      // the pitch in semitones
 }
+
+extern "C" int drums909_input(const Op1fInput* e) OP1F_NAMED("drums909_input");
+extern "C" int drums909_input(const Op1fInput* e) { return panel::input(e, shown_how); }
 
 extern "C" void drums909_frame(const Op1fFrame* now) OP1F_NAMED("drums909_frame");
 extern "C" void drums909_frame(const Op1fFrame* now) {
@@ -604,7 +606,9 @@ extern "C" void drums909_frame(const Op1fFrame* now) {
         }
     }
     u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_clawd_909_drums && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)
-        && where >= (u32)OP1F_PLACE_DRUM && where < (u32)OP1F_PLACE_DRUM + 8u)
-        paint(now->canvas, now->ms | 1u, where, how);
+    if (now->page == &op1f_card_clawd_909_drums && (how & (u32)OP1F_SHOWN_UP) && where >= (u32)OP1F_PLACE_DRUM && where < (u32)OP1F_PLACE_DRUM + 8u) {
+        const u32 key = g_page_key[where - (u32)OP1F_PLACE_DRUM];
+        panel::turn(PANEL, where, key);
+        if (now->canvas != 0) paint(now->canvas, now->ms | 1u, where, how, now->shift != 0);
+    }
 }

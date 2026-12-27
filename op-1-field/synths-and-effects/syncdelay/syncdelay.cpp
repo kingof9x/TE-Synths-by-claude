@@ -16,6 +16,7 @@
 // On the audio thread: no allocation, no file, no call, nothing divided, no 64-bit product.
 #include "build_r6e_card.h"
 #include "fx.h"
+#include "scene.h"
 
 using namespace clawd;
 
@@ -71,9 +72,51 @@ extern "C" void syncdelay_shown(unsigned where, unsigned how) {
 static const char* const NAMES[VALUES] = {"time", "feedback", "spread", "mix"};
 static struct { fx::Ear ear; u32 stood; } page;
 
-// Clawd claps, and its echoes stand in a row to the right: one small Clawd a repeat, as far apart as the time is
-// long, each dimmer by the feedback, the left repeats above and the right ones below as far as the spread. When a
-// sound comes in Clawd claps, and each echo hops when its repeat sounds.
+// Clawd stands on a pillar of rock in a canyon at night and shouts HEY whenever a sound comes in. The voice crosses to
+// the left wall in the time the delay takes, and the rock lights up around where it lands as the repeat sounds; then it
+// crosses to the right wall, and so on, dimmer by the feedback. The spread is how far apart the walls stand.
+enum { WALLS = 4, SOUTH = scene::BOTTOM, FLOOR = 141 };
+
+struct Canyon {
+    int middle, near[WALLS], edge[WALLS][2], jag[WALLS][26], lit[2], ring[2], flash[2], moon_x, y, down, grain[WALLS][2];
+    // The walls' edges on this row, from the middle: four a side, each further back and higher than the one before.
+    void row(int at) {
+        y = at;
+        const int q = at - scene::TOP;
+        down = at - (FLOOR - 28);
+        for (int n = 0; n < WALLS; ++n)
+            for (int e = 0; e < 2; ++e) {
+                const int wave = sine(q * 321 + n * 20861 + e * 10430), step = scatter((u32)((q * 9) >> 7) + (u32)n * 31u, (u32)e + 7u) - 128;
+                edge[n][e] = near[n] + ((wave * (n * 8 - 7)) >> 14) + ((step * (17 - 2 * n)) >> 8) - ((q - 45) * 3 >> 4);
+                grain[n][e] = (scatter((u32)(q >> 3) + (u32)n * 9u, (u32)e) * (n < 2 ? 40 : 20)) >> 8;
+            }
+    }
+    int operator()(int x) const {
+        const int e = x > middle ? 1 : 0, dx = e ? x - middle : middle - x;
+        static const short BASE[WALLS] = {77, 61, 43, 31}, RIM[WALLS] = {87, 61, 36, 20}, SLOPE[WALLS] = {16, 18, 21, 26}, GLOW[WALLS] = {256, 192, 128, 77};
+        const int bay = (x * 27) >> 9;
+        for (int n = 0; n < WALLS; ++n) {
+            const int depth = dx - edge[n][e];
+            if (depth <= 0 || (n && y <= jag[n][bay])) continue;
+            const int rim = 256 - depth * SLOPE[n];
+            int v = ((BASE[n] * scene::up_to(256 - depth, 256)) >> 8) + grain[n][e] + (rim > 0 ? (rim * RIM[n]) >> 8 : 0);
+            if (lit[e]) {
+                const int off = scene::size(scene::far(depth, (down * 13) >> 4) - ring[e]);
+                int glow = off < 24 ? ((24 - off) * 11 * lit[e]) >> 8 : 0;
+                if (depth < 14) glow += flash[e];
+                v += (glow * GLOW[n]) >> 8;
+                if (v > 235 && n == 0 && lit[e] > 100) return 256 | (int)scene::TINT;
+            }
+            return scene::up_to(v, 256);
+        }
+        const int mx = x - moon_x, my = y - 57;
+        if (mx * mx + my * my < 21 * 21) return scatter((u32)((mx + 32) >> 3), (u32)((my + 32) >> 3)) > 200 ? 150 : 246;   // the moon
+        if (y >= FLOOR) return 24;
+        if (scatter((u32)x, (u32)y) > 251) return 130;                                                                    // a star
+        return scene::up_to(76 - scene::far(mx, my) + 21, 76);
+    }
+};
+
 static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
@@ -89,34 +132,100 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     u32 every = fx::ticks_ms(seen.period ? seen.period : 60211200u, (u32)ticks);
     if (every < 1u) every = 1u;
 
-    struct Floor { int operator()(int x, int y) const { return y > 150 ? 141 : ((x >> 3) + (y >> 3)) & 1 ? 60 : 0; } } floor;
-    halftone(canvas, 140, 158, floor);
-
-    const int apart = 48 + ((ticks * 88) >> 8), rise = (23 * fx::q15(spread)) >> 15;
-    if (spread > 4) {
-        op1f_paint_text(canvas, 466, 85 - rise + 8, "L", DIM, 1);
-        op1f_paint_text(canvas, 466, 85 + rise + 8, "R", DIM, 1);
-    }
-    static const unsigned SHADE[5] = {LIGHT, GREY, MID, DIM, FAINT};
-    int level = 9830 + ((22937 * fx::q15(mix)) >> 15);        // the first repeat as loud as the mix lets it, Q15
-    for (int k = 0; k < 8; ++k) {
-        const int x = 152 + k * apart;
-        if (x + 42 > 462 || level < 1000) break;
-        const int shade = level > 22000 ? 0 : level > 11000 ? 1 : level > 5500 ? 2 : level > 2700 ? 3 : 4;
-        int up = 0;
-        for (u32 n = 0; n < (u32)fx::Ear::STARTS && !off; ++n) {
-            const u32 age = ms - page.ear.at[n], due = (u32)(k + 1) * every;
-            if (page.ear.at[n] && age >= due && age < due + 140u) up = 5;
+    // where each sound's voice is now: how many crossings it has behind it, how far it is on this one, how strong
+    struct Voice { int trip, on, strong; u32 age; } voice[fx::Ear::STARTS];
+    u32 voices = 0, landed[2] = {99999u, 99999u};
+    static Canyon canyon;
+    canyon.lit[0] = canyon.lit[1] = 0;
+    for (u32 n = 0; n < (u32)fx::Ear::STARTS && !off; ++n) {
+        if (!page.ear.at[n]) continue;
+        u32 age = ms - page.ear.at[n];
+        int level = 9830 + ((22937 * fx::q15(mix)) >> 15);        // the first repeat as loud as the mix lets it, Q15
+        for (int trip = 0; trip < 24 && level > 2000; ++trip) {
+            if (age < every) {
+                Voice& v = voice[voices++];
+                v.trip = trip;
+                v.on = (int)udiv(age << 8, every);
+                v.strong = level >> 7;
+                v.age = age;
+                const int side = trip & 1 ? 0 : 1;
+                if (trip && age < landed[side]) { landed[side] = age; canyon.lit[side] = v.strong; }
+                break;
+            }
+            age -= every;
+            if (trip) level = (level * feedback) >> 15;
         }
-        fx::small(canvas, x, 85 + (k & 1 ? rise : -rise), 3, SHADE[shade], up);
-        level = (level * feedback) >> 15;
     }
 
+    // the canyon
+    const int sway = sine(spin(ms, 1027u)), middle = 240 + ((sway * 6) >> 14), half = 72 + ((spread * 307) >> 8);
+    canyon.middle = middle;
+    canyon.moon_x = middle - ((sway * 9) >> 14) + (half < 93 ? (half * 5) >> 3 : 58);
+    for (int n = 0; n < WALLS; ++n) {
+        canyon.near[n] = half - ((half * n * 51) >> 8);
+        for (int k = 0; k < 26; ++k) canyon.jag[n][k] = scene::TOP - 26 + n * 17 + ((scatter((u32)(k + n * 50), 2u) * 17) >> 8);
+    }
+    for (int e = 0; e < 2; ++e) {
+        const u32 age = landed[e];
+        if (age >= 700u) { canyon.lit[e] = 0; continue; }
+        const int strong = canyon.lit[e];
+        canyon.lit[e] = (strong * (int)(700u - age) * 120) >> 16;                     // 1.28 of it at first, none after 0.7 s
+        canyon.ring[e] = (int)(age * 41u) >> 8;
+        canyon.flash[e] = age < 150u ? (strong * (int)(150u - age) * 5) >> 10 : 0;
+    }
+    scene::dots(canvas, 0, 480, scene::TOP, scene::BOTTOM, canyon);
+
+    // mist on its floor
+    for (int k = 0; k < 3; ++k)
+        for (int x = 0; x < 480; x += 10) {
+            const int v = sine(x * 222 + spin(ms, 1780u + (u32)k * 500u) + k * 20860) + sine(x * 549 - spin(ms, 1271u));
+            if (v > 5000) op1f_paint_box(canvas, x, FLOOR + 5 + k * 5, v > 16384 ? 6 : 3, 2, v > 20000 ? MID : DIM);
+        }
+
+    // the voices: arcs of dots from wall to wall, and what comes back from the rock
+    static const char LEAD[8] = {0, 0, 2, 4, 7, 11, 16, 22};
+    const int reach = (half * 230) >> 8;
+    for (u32 n = 0; n < voices; ++n) {
+        const Voice& v = voice[n];
+        const int toward = v.trip & 1 ? 1 : -1, from = v.trip ? -toward * reach : 0, to = toward * reach;
+        for (int j = 0; j < 3; ++j) {
+            const int on = v.on - j * 20;
+            if (on < 0) continue;
+            const int x = middle + from + (((to - from) * on) >> 8), strong = v.strong - j * (v.strong >> 2), z = strong > 170 ? 4 : strong > 70 ? 3 : 2;
+            const int step = 4 + (on >> 6);
+            const unsigned colour = scene::grey(strong);
+            for (int h = -7; h <= 7; ++h) {
+                const int y = FLOOR - 30 + h * step;
+                if (y >= scene::TOP && y + z <= SOUTH) op1f_paint_box(canvas, x - toward * LEAD[h < 0 ? -h : h], y, z, z, colour);
+            }
+        }
+        if (v.trip && v.age < 500u) {
+            const int scale = v.strong > 140 ? 3 : v.strong > 64 ? 2 : 1, w = 17 * scale;
+            const int x = v.trip & 1 ? middle - half - (w >> 1) : middle + half - (w >> 1);
+            const int rise = (21 * slowing((int)(v.age >> 1))) >> 8;
+            const int tx = clamp(x, 4, 476 - w), ty = 84 - (v.trip & 3) * 11 - rise;
+            op1f_paint_box(canvas, tx - 2, ty - 1, w + 4, 7 * scale + 2, BLACK);
+            op1f_paint_text(canvas, tx, ty, "hey", v.age < 80u ? WHITE : scene::grey(v.strong - (int)(v.age >> 3)), scale);
+        }
+    }
+
+    // the pillar, and Clawd on it
+    for (int y = FLOOR, r = 0; y < SOUTH; y += 5, ++r)
+        for (int x = -34, c = 0; x < 34; x += 5, ++c)
+            op1f_paint_box(canvas, middle + x + (r & 1) * 2, y, 4, 4, r == 0 ? LIGHT : scatter((u32)(c >> 1), (u32)r) > 150 ? GREY : DIM);
     Pose pose;
-    pose.eyes = off ? SHUT : since < 140u ? HAPPY : blink(ms) ? SHUT : OPEN;
-    if (since < 140u) pose.left = pose.right = 2;         // a clap
-    else idle(pose, since, 6);
-    body(canvas, 40, 78, 6, pose);
+    const bool shout = since < 260u;
+    pose.eyes = off || shout ? SHUT : blink(ms) ? SHUT : OPEN;
+    if (shout) {
+        pose.left = pose.right = 3;
+        pose.lift = -(int)((260u - since) >> 7);
+    } else if (landed[0] < 700u || landed[1] < 700u) lean(pose, landed[0] < landed[1] ? -200 : 200, 4);      // it looks where the echo came from
+    else if (!off) idle(pose, since, 4);
+    body(canvas, middle - 24, FLOOR - 40, 4, pose);
+    if (shout) {
+        op1f_paint_box(canvas, middle - 7, FLOOR - 20, 14, 10, BLACK);
+        centred(canvas, middle, 68 - (int)((since * 13u) >> 8), "HEY", WHITE, 3);
+    }
 
     clawd::header(canvas, "clawd delay", fxc_length_name[length], shift, off);
     if (shift) { fx::send_slots(canvas, &op1f_card_clawd_delay, ASK, where); return; }

@@ -566,19 +566,50 @@ static void test_pack(const std::string& dir, const char* picture) {
 
     // Generate: a new pattern into the chosen key only; with everything locked, the same one.
     Pattern before, other; before = state.patterns[3]; other = state.patterns[5];
-    input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame();
+    input(OP1F_DOWN, PRESS0 + KNOB_RED); frame();
     check(state.chosen == 3 && !same(before, state.patterns[3]) && same(other, state.patterns[5]),
-          "the blue knob's press generates a new pattern into the chosen key, and leaves the others");
+          "the red knob's press generates a new pattern into the chosen key, and leaves the others");
     input(OP1F_TURN, KNOB_SECOND, 15 * 1024); frame();   // page 4: lock everything
     check(state.params[LOCK] == 15, "page 4's second knob locks all four parts");
     before = state.patterns[3];
-    input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame();
+    input(OP1F_DOWN, PRESS0 + KNOB_RED); frame();
     check(same(before, state.patterns[3]), "with every part locked, generating changes nothing");
     input(OP1F_TURN, KNOB_SECOND, -15 * 1024); frame();
     Pattern all[KEYS]; for (int k = 0; k < KEYS; ++k) all[k] = state.patterns[k];
     input(OP1F_DOWN_SHIFT, PRESS0 + KNOB_BLUE); frame();
     bool every = true; for (int k = 0; k < KEYS; ++k) if (same(all[k], state.patterns[k])) every = false;
     check(every && state.bank[4].length == 8, "shift and the blue knob's press: a new pattern into every key, each key's own values kept");
+
+    // Undo: the blue knob's press takes back the last change, a press or a whole turn, up to five of them.
+    input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame();
+    bool undone = true; for (int k = 0; k < KEYS; ++k) if (!same(all[k], state.patterns[k])) undone = false;
+    check(undone, "the blue knob's press undoes the new pattern in every key");
+    ms_now += 1000; frame();
+    const i32 change_was = state.params[CHANGE];
+    input(OP1F_TURN, KNOB_BLUE, 1024); frame(); input(OP1F_TURN, KNOB_BLUE, 1024); frame();
+    check(state.params[CHANGE] == change_was + 2, "a turn over two frames");
+    input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame();
+    check(state.params[CHANGE] == change_was, "one press takes the whole turn back");
+    KeyPattern line[8]; line[0] = state.bank[3];
+    for (int i = 1; i < 8; ++i) { input(OP1F_DOWN, PRESS0 + KNOB_RED); frame(); line[i] = state.bank[3]; }
+    for (int i = 0; i < 7; ++i) { input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame(); }
+    check(same_key(state.bank[3], line[2]), "seven new patterns, seven undos: five are kept");
+    check(state.undo_count == 0, "nothing more to undo");
+    // The previous pattern: the third knob's press goes back through the key's last five, and undo takes that back too.
+    for (int i = 3; i < 8; ++i) { input(OP1F_DOWN, PRESS0 + KNOB_RED); frame(); line[i] = state.bank[3]; }
+    bool walks = true;
+    for (int i = 6; i >= 2; --i) { input(OP1F_DOWN, PRESS0 + KNOB_THIRD); frame(); if (!same_key(state.bank[3], line[i])) walks = false; }
+    check(walks, "the third knob's press brings back the chosen key's previous pattern, five times over");
+    input(OP1F_DOWN, PRESS0 + KNOB_THIRD); frame();
+    check(same_key(state.bank[3], line[2]), "a sixth press has nothing to bring back");
+    input(OP1F_DOWN, PRESS0 + KNOB_BLUE); frame();
+    check(same_key(state.bank[3], line[3]), "undo works on a pattern brought back");
+    KeyPattern half = state.bank[3];
+    input(OP1F_DOWN_SHIFT, PRESS0 + KNOB_THIRD); frame();
+    check(state.bank[3].seeds.notes != half.seeds.notes && state.bank[3].seeds.gates == half.seeds.gates, "shift and the third knob: new notes, the same rhythm");
+    half = state.bank[3];
+    input(OP1F_DOWN_SHIFT, PRESS0 + KNOB_RED); frame();
+    check(state.bank[3].seeds.notes == half.seeds.notes && state.bank[3].seeds.gates != half.seeds.gates, "shift and the red knob: a new rhythm, the same notes");
 
     // The settings file: written once things settle, read back by a fresh start.
     ms_now += 1200; frame();
@@ -630,11 +661,38 @@ static void test_pack(const std::string& dir, const char* picture) {
         char text[16];
         value_text(text, sizeof text, TYPE, 33); check(!std::strcmp(text, "33 climb"), "the type shows its family's name");
         value_text(text, sizeof text, DENSITY, 70); check(!std::strcmp(text, "70%"), "density shows as a percentage");
-        input(OP1F_TURN, KNOB_THIRD, 24 * 1024); page_texts.clear(); frame();
-        check(page_says("33-40"), "steps turned to 40: the page shows the loop's end, steps 33 to 40");
-        ms_now += 2000; frame(); page_texts.clear(); frame();
-        check(page_says("1-16"), "and after a moment the first 16 again");
-        input(OP1F_TURN, KNOB_THIRD, -24 * 1024); frame(); ms_now += 2000; frame();
+        // The picture follows Clawd: one step on at every step played, over the loop's end too.
+        key(true, 9, 50); frame();
+        input(OP1F_TURN, KNOB_THIRD, 4 * 1024); frame();                      // 20 steps
+        ticks(24); frame();
+        int moves = 0, cuts = 0, turns = 0;
+        for (int n = 0; n < 48; ++n) {
+            const int before = runner.step;
+            ticks(24); ms_now += 100; frame();
+            if (runner.step != before) { if (runner.moved == STEP_PITCH && !runner.across) ++moves; else ++cuts; if (runner.step < before) ++turns; }
+            check(runner.base == runner.step && runner.step == playing_step, "the step playing stands at Clawd's place");
+        }
+        check(moves == 48 && !cuts && turns == 2, "48 steps of a 20-step loop: the picture moves on by one step each, twice over the loop's end");
+        state.params[DIRECTION] = DIR_RANDOM; state.params_dirty = 1; frame();
+        int leaps = 0; cuts = 0;
+        for (int n = 0; n < 200; ++n) {
+            const int base = runner.base;
+            ticks(24); ms_now += 100; frame();
+            const int off = around(runner.step, runner.base, 20);
+            check(off >= -BACK && off <= AHEAD, "in rand Clawd stays in sight");
+            if (runner.base == base) ++leaps; else ++cuts;
+        }
+        check(leaps > cuts && cuts > 0, "in rand Clawd leaps about the steps in sight, and the picture moves when a leap goes out of it");
+        key(true, 12, 53, true); key(false, 12, 53); page_texts.clear(); frame();
+        check(page_says("  plays d1"), "a key chosen while another plays: the header names both");
+        key(false, 9, 50); ticks(24); frame();
+        check(around(0, 63, 64) == 1 && around(63, 0, 64) == -1 && around(1, 0, 2) == 1 && around(0, 0, 1) == 0, "the shorter way round a loop");
+        key(true, 9, 50, true); key(false, 9, 50); state.params[DIRECTION] = DIR_FORWARD; state.params_dirty = 1; frame();
+        input(OP1F_TURN, KNOB_THIRD, 90 * 1024); input(OP1F_TURN, KNOB_SECOND, 90 * 1024); frame();
+        const int full = page_worst(acid_frame, frame_now, 200);
+        std::printf("      page: at most %d paint calls with 64 steps at 100 %%\n", full);
+        check(full <= PAGE_CALLS_MOST, "64 steps with every step a note take few enough paint calls");
+        std::memset(&state, 0, sizeof state); disk.clear(); frame(); frame();
     }
     if (picture) {                                       // a picture of it stopped, and one part way through a hop
         key(true, 9, 50, true); key(false, 9, 50); frame();

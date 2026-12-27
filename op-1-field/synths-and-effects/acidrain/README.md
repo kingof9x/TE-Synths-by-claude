@@ -9,19 +9,22 @@ Pick it on a synth sound with **shift + T1**, then **clawd acid rain**. Its five
 
 | Knob | Turn | Shift + turn |
 | --- | --- | --- |
-| blue | cutoff (220 Hz to 5.6 kHz) | accent: off, on, auto |
-| ochre | reso | slide: off, on, auto |
+| blue | cutoff (220 Hz to 5.6 kHz) | wave: saw to square |
+| ochre | reso | sub: an octave under the note |
 | grey | env mod | pH: 7.0 is clean, turn down for acid |
-| red | decay (0.2 to 2 s) | dew: how often it rains |
+| red | decay (0.2 to 2 s) | drive |
 
-`auto` hands accents and slides to the rain, which listens only to when notes start, pH and dew.
-Acid Rain's [README](https://github.com/frankoooooooo/acid-rain/blob/346a0de/README.md) explains the rain.
+**Accents and slides come from the notes**, so there is nothing to set. A note played hard (velocity 100 or more) is
+accented. A note that starts while the last one is still held slides. [acid seq](../../bass-drums-and-sequencer/seq) plays both
+that way, and so does any other sequencer or a MIDI keyboard.
+
+Changed in version 5: shift had accent, slide and dew, and an *auto* that dealt accents and slides by chance. They are gone, and it is
+louder. A sound saved with version 4 opens with those knobs' old places in wave, sub and drive, so set these again.
 
 **Play it mono.** Its sounds set the play mode to mono with no portamento: Acid Rain slides by itself.
-Accent, slide and the rain share one state across every sound that plays acid rain, so play it on one sound at a time.
 
 The page is Clawd in the rain under a smiley umbrella. Each note makes it hop and sends a ring out over the water:
-cutoff sets the rings' spacing, reso how many, decay how long they last. Dew thickens the rain, env mod slants it, and
+cutoff sets the rings' spacing, reso how many, decay how long they last. Drive thickens the rain, env mod slants it, and
 an accented note strikes lightning.
 
 ![The acid rain page](../docs/screens/acidrain.gif)

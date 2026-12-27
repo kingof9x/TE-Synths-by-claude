@@ -11,19 +11,20 @@
 //     - play mode "latch": a key starts its pattern (or changes to it while another plays); shift and a key stops it.
 //     - shift and a key in hold mode chooses that key for the knobs without playing it.
 //     - the root is one note for every key (C to B, the "root" value) or, with root "key", the key held.
-//   its page, the base's blank page painted by the pack, in place of the sequencer's screen: the 24 keys along the
-//     top (the key chosen orange, the key playing white), a skyline whose roofs are 16 steps of the chosen
-//     key's pattern (height the pitch, width the gate, red an accent, a slope a slide, water a rest, dim the steps
-//     past the loop's length), Clawd running along them on the step playing, and the four values below. A pattern of
-//     more than 16 steps shows the 16 being played, and the header says which they are.
+//   its page, the base's blank page painted by the pack, in place of the sequencer's screen: a map of the chosen
+//     key's whole pattern along the top, up to 64 steps, the ones in the picture below it lighter; the pattern close
+//     up as a row of roofs (height the pitch, width the gate, red an accent, a slope a slide, water a rest) that
+//     goes past Clawd, who runs on the step playing; and the four values below. The loop's end is joined to its
+//     start, where a dashed post stands. The header names the chosen key, and the key playing when it is another.
 //   the knobs, only while its page is on the screen:
 //     turn   the four values of the page shown; there are four pages of four (make, feel, play, keys). The four of
 //            "make" (type, density, steps, octaves) are the chosen key's own; the rest are for every key
-//     blue press    generate into the chosen key: new notes, octaves, accents and gates (but the locked parts);
-//                   with shift, into every key
+//     blue press    undo the last change (a knob's turn, a new pattern, a pattern brought back), up to five of them;
+//                   with shift, a new pattern into every key
 //     second press  the next page (with shift, the one before)
-//     third press   new notes and octaves only (but the locked parts)
-//     red press     new rhythm only: gates and accents (but the locked parts)
+//     third press   the chosen key's previous pattern, up to five back; with shift, new notes and octaves only
+//     red press     a new pattern into the chosen key: notes, octaves, accents and gates (but the locked parts); with
+//                   shift, new rhythm only: gates and accents
 //   everything kept in acid.bin, in a folder of its own the computer does not see: the knob values and the
 //     24 keys' patterns (each is four seeds and four values, twenty bytes).
 //
@@ -45,6 +46,7 @@ using namespace acidseq;
 
 enum { KNOBS = 4, PAGES = 4, PRESS0 = 61, CLICK0 = 54, KNOB_BLUE = 0, KNOB_SECOND = 1, KNOB_THIRD = 2, KNOB_RED = 3 };
 enum { FOLDER = 0, ASK = 0, SETTLE_MS = 1000, PERIOD_FRAMES = 256 };
+enum { KEPT = 5 /* changes to undo, and patterns a key goes back to */, TURN_MS = 700 /* a rest this long ends a turn */ };
 enum { FRAME_LEVEL_4 = 40, INPUT_LEVEL_2 = 36, TICK_LEVEL_5 = 32, KEY_LEVEL_5 = 32 };
 enum { PLACES = 128, PLACE_OF_KEY = 53, SOURCES = 2, SYNTH = 0 };
 enum { FILE_MAGIC = 0x51534341u /* "ACSQ" */, FILE_VERSION = 3, FILE_BEFORE = 2 /* density in 16ths, swing late only */, FILE_WORDS = 2 + PARAMS + 1 + KEYS * 5, FILE_BYTES = FILE_WORDS * 4 };
@@ -87,9 +89,8 @@ static struct {
 static volatile u32 mode_now;                         // hold or latch: written by the frame function only
 static volatile u32 page_now;                         // the page shown: written by the frame function only
 static volatile i32 turned[PAGES * KNOBS];            // the knobs' detents, by page: written by `input` only
-static volatile u32 pressed[KNOBS], pressed_back;     // knob presses: written by `input` only
+static volatile u32 pressed[KNOBS], shifted[KNOBS];   // knob presses, and those with shift: written by `input` only
 static volatile u32 auto_asks;                        // tick's asks for a new pattern
-static volatile u32 pressed_all;                      // shift and the blue knob's press: written by `input` only
 static volatile u32 auto_key;                         // the key tick asks the new pattern for
 static volatile i32 playing_step = -1;                // the pattern step last played, for the page
 static volatile i32 playing_key = -1;                 // the key whose pattern plays, for the page
@@ -270,8 +271,7 @@ extern "C" int acid_input(const Op1fInput* e) {
         if (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) {
             u32 k = e->key - PRESS0;
             const bool shift = e->what == (u32)OP1F_DOWN_SHIFT || e->shift;
-            if (k == (u32)KNOB_SECOND && shift) pressed_back = pressed_back + 1u;
-            else if (k == (u32)KNOB_BLUE && shift) pressed_all = pressed_all + 1u;
+            if (shift) shifted[k] = shifted[k] + 1u;
             else pressed[k] = pressed[k] + 1u;
         }
         return 1;
@@ -282,17 +282,24 @@ extern "C" int acid_input(const Op1fInput* e) {
 
 // ---------------------------------------------------------------- the frame function's work
 
+// What undo goes back to: every value and every key, as they were before a change.
+struct Moment { i32 params[PARAMS]; KeyPattern bank[KEYS]; };
+// The patterns a key had before the one it has, the newest last.
+struct Before { KeyPattern was[KEPT]; u32 count; };
+
 static struct {
     u32 started, stood, refusal_said;
     i32 params[PARAMS];
     KeyPattern bank[KEYS];
     Pattern patterns[KEYS];
-    u32 chosen, stale, params_dirty, seen_all;
+    u32 chosen, stale, params_dirty;
     i32 seen_turned[PAGES * KNOBS];
-    u32 seen_pressed[KNOBS], seen_back, seen_auto;
+    u32 seen_pressed[KNOBS], seen_shifted[KNOBS], seen_auto;
+    Moment undo[KEPT];
+    u32 undo_count, turning, turned_at;   // turning: the knob under way (its place + 1): its whole turn is one change
+    Before before[KEYS];
     u32 page, serial, entropy, generated;
     u32 changed_at, unsaved, writes, failed;
-    u32 length_at, length_turned;     // when the steps knob last turned: the page then shows the loop's end a while
     u32 file[FILE_WORDS];
     char text[16];
     u32 printed[4];
@@ -436,9 +443,70 @@ static void publish() {
     mode_now = (u32)state.params[MODE];
 }
 
-// New seeds for a key's parts that are not locked.
+// Copied field by field, as `copy` above and for its reason.
+static void put_key(KeyPattern& to, const KeyPattern& from) {
+    to.seeds.notes = from.seeds.notes; to.seeds.accents = from.seeds.accents;
+    to.seeds.gates = from.seeds.gates; to.seeds.octaves = from.seeds.octaves;
+    to.type = from.type; to.density = from.density; to.length = from.length; to.range = from.range;
+}
+
+static void put_moment(Moment& to, const Moment& from) {
+    for (u32 i = 0; i < (u32)PARAMS; ++i) to.params[i] = from.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) put_key(to.bank[k], from.bank[k]);
+}
+
+// Before a change: what there is now goes on the undo pile, the oldest of five off it.
+static void remember() {
+    if (state.undo_count == (u32)KEPT) {
+        for (u32 i = 0; i + 1u < (u32)KEPT; ++i) put_moment(state.undo[i], state.undo[i + 1u]);
+        --state.undo_count;
+    }
+    Moment& now = state.undo[state.undo_count++];
+    for (u32 i = 0; i < (u32)PARAMS; ++i) now.params[i] = state.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) put_key(now.bank[k], state.bank[k]);
+}
+
+static bool same_key(const KeyPattern& a, const KeyPattern& b) {
+    return a.seeds.notes == b.seeds.notes && a.seeds.accents == b.seeds.accents && a.seeds.gates == b.seeds.gates &&
+           a.seeds.octaves == b.seeds.octaves && a.type == b.type && a.density == b.density && a.length == b.length &&
+           a.range == b.range;
+}
+
+// The last change taken back. The knobs stay on the key chosen now.
+static bool undo() {
+    if (!state.undo_count) return false;
+    const Moment& was = state.undo[--state.undo_count];
+    for (u32 i = 0; i < (u32)PARAMS; ++i) state.params[i] = was.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) {
+        if (same_key(state.bank[k], was.bank[k])) continue;
+        put_key(state.bank[k], was.bank[k]);
+        state.stale |= 1u << k;
+    }
+    show_key();
+    state.params_dirty = 1;
+    return true;
+}
+
+// The pattern the chosen key had before the one it has.
+static bool previous_pattern() {
+    Before& b = state.before[state.chosen];
+    if (!b.count) return false;
+    remember();
+    put_key(state.bank[state.chosen], b.was[--b.count]);
+    show_key();
+    state.stale |= 1u << state.chosen;
+    return true;
+}
+
+// New seeds for a key's parts that are not locked. The pattern it had is kept, to go back to.
 static void generate(u32 key, u32 parts, u32 ms) {
     if (key >= (u32)KEYS) return;
+    Before& b = state.before[key];
+    if (b.count == (u32)KEPT) {
+        for (u32 i = 0; i + 1u < (u32)KEPT; ++i) put_key(b.was[i], b.was[i + 1u]);
+        --b.count;
+    }
+    put_key(b.was[b.count++], state.bank[key]);
     state.entropy = mix(state.entropy + ms + 0x51ed27u + key * 0x9e3779b9u);
     reseed(state.bank[key].seeds, parts & ~(u32)state.params[LOCK], state.entropy);
     ++state.generated;
@@ -447,32 +515,62 @@ static void generate(u32 key, u32 parts, u32 ms) {
 
 // ---------------------------------------------------------------- painting
 
-enum { VIEW = 16, LOOK_MS = 1500, STEP_X = 16, STEP_PITCH = 28, LOWEST_Y = 132, SPREAD = 55, WATER_Y = 150, HOP_MS = 120 };
+enum { HOME_X = 170, STEP_PITCH = 38, BEFORE = 5, AFTER = 8, BACK = 4, AHEAD = 6, LOWEST_Y = 141, SPREAD = 36, WATER_Y = 150, HOP_MS = 120 };
+enum { MAP_X = 16, MAP_Y = 44, MAP_WIDE = 448, MAP_HIGH = 24, BIG = 3 };
 
-// Clawd's run along the steps.
-static struct { i32 step; int from_x, from_y, slid; u32 at, long_ms; } runner = {-1, 0, 0, 0, 0, 0};
+// Clawd's run along the steps, and the step at HOME_X, which the picture is moved to follow.
+static struct { i32 step, base; int from_y, across, moved, slid, travel; u32 at, long_ms; } runner = {-1, 0, 0, 0, 0, 0, 0, 0, 0};
+
+// From step `from` to step `to` of a loop the shorter way round, forwards if both are as short.
+static int around(i32 to, i32 from, i32 length) {
+    int d = (int)(to - from);
+    while (d * 2 > (int)length) d -= (int)length;
+    while (d * 2 <= -(int)length) d += (int)length;
+    return d;
+}
 
 struct Skyline {                                               // blocks of flats, drifting, some windows lit
     int drift;
     int operator()(int x, int y) const {
         const int u = x + drift, block = u >> 5, across = u & 31;
-        if (across < 6 || y <= 128 - ((clawd::scatter((u32)block, 21) * 9) >> 8) * 8) return 0;
+        if (across < 6 || y < 76 || y <= 128 - ((clawd::scatter((u32)block, 21) * 9) >> 8) * 8) return 0;
         return clawd::scatter((u32)(block * 9 + (across >> 3)), (u32)y) < 31 ? 154 : 102;
     }
 };
+
+// Where Clawd stands on a step: on its roof, or on the water of a rest.
+static int roof(const Step& s, int note, int low, int each) {
+    return s.gate == GATE_REST ? (int)WATER_Y : LOWEST_Y - (((note - low) * each) >> 8);
+}
+// How wide a step is painted that has `room`: by its gate and the gate knob.
+static int gate_wide(u32 gate, int room) {
+    static const int PART[5] = { 0, 82, 146, 201, 256 };                           // of 256
+    if (gate == GATE_SLIDE) return room;
+    return clawd::clamp((((room * PART[gate]) >> 8) * state.params[GATE] * 41) >> 12, 2, room > 3 ? room - 1 : 2);
+}
+// A box that may begin left of the screen or end right of it.
+static void across(void* canvas, int x, int y, int wide, int high, unsigned colour) {
+    if (x < 0) { wide += x; x = 0; }
+    if (x + wide > 480) wide = 480 - x;
+    if (wide > 0) op1f_paint_box(canvas, x, y, wide, high, colour);
+}
+static void put_key(screen::Text& to, u32 key) {
+    to.put(KEY_NAME[key < 12u ? key : key - 12u]).put(key < 12u ? "1" : "2");
+}
 
 static void paint(void* canvas, u32 ms, u32 how) {
     using clawd::DIM;
     using clawd::GREY;
     using clawd::MID;
+    const unsigned NIGHT = OP1F_COLOUR(0x10, 0x12, 0x14);
     // Stars, and the skyline behind.
     static const unsigned STARS[clawd::Field::COLOURS] = {DIM, DIM, DIM, DIM, DIM, DIM};
     clawd::field.clear();
     for (u32 i = 0; i < 46u; ++i)
         clawd::field.put((clawd::scatter(i, 11) * 78) >> 8, (clawd::scatter(i, 12) * 8) >> 8,
                          clawd::scatter(i, (ms >> 10) + i) < 51 ? '+' : '.', 0);
-    clawd::field.paint(canvas, 6, 36, STARS);
-    Skyline skyline = {(int)((ms & 0x3ffffffu) >> 9)};
+    clawd::field.paint(canvas, 6, 72, STARS);
+    Skyline skyline = {(int)((ms & 0x3ffffffu) >> 9) + (runner.travel >> 3)};
     clawd::halftone(canvas, 44, 156, skyline);
     for (u32 p = 0; p < (u32)PAGES; ++p) {
         const int middle = 66 + 116 * (int)p;
@@ -480,106 +578,118 @@ static void paint(void* canvas, u32 ms, u32 how) {
         if (p == state.page) op1f_paint_box(canvas, middle - 14, 38, 28, 2, clawd::ORANGE);
     }
 
-    // The 24 keys, as the keyboard lies (it begins at F): the chosen key orange, the key playing white with a red
-    // foot, a key waiting for the loop's end blinking.
     const Pattern& pattern = state.patterns[state.chosen];
-    const i32 sounding_key = playing_key;
-    const i32 waiting = sounding_key >= 0 && (i32)keys.asked != sounding_key ? (i32)keys.asked : -1;
-    for (i32 k = 0; k < KEYS; ++k) {
-        i32 tone = k + 5;
-        while (tone >= 12) tone -= 12;
-        const bool black = (0x54a >> tone) & 1;                    // C#, D#, F#, G#, A#
-        const int x = 26 + k * 18, y = black ? 44 : 48;
-        const unsigned c = k == (i32)state.chosen ? clawd::ORANGE : k == sounding_key ? clawd::WHITE
-                         : k == waiting && ((ms >> 7) & 1u) ? clawd::LIGHT_OCHRE : black ? DIM : MID;
-        op1f_paint_box(canvas, x, y, 14, 8, c);
-        if (k == sounding_key) op1f_paint_box(canvas, x, 58, 14, 2, clawd::RED);
-    }
-
-    // Sixteen steps of the chosen key's pattern: the ones playing, or the loop's last just after the steps knob turned.
-    const i32 length = pattern.length;
-    const i32 playing = sounding_key == (i32)state.chosen ? playing_step : -1;   // Clawd runs on the key playing only
-    if (state.length_turned && ms - state.length_at >= (u32)LOOK_MS) state.length_turned = 0;
-    const i32 look = state.length_turned || playing >= length ? length - 1 : playing >= 0 ? playing : 0;
-    const i32 view = look & ~(VIEW - 1);
-    const Step* const step = &pattern.step[view];
-    // Their heights are spread over the whole pattern's range (an octave at least), so they hold still as the view moves.
+    const i32 sounding_key = playing_key, length = pattern.length;
+    i32 playing = sounding_key == (i32)state.chosen ? playing_step : -1;         // Clawd runs on the key playing only
+    if (playing >= length) playing = -1;                                          // the loop was just made shorter
     const u32 scale = (u32)state.params[SCALE];
-    int top[VIEW], low = 999, high = -999;
-    for (i32 i = 0; i < ((length + VIEW - 1) & ~(VIEW - 1)); ++i) {
+    int note[STEPS], low = 999, high = -999;
+    for (i32 i = 0; i < length; ++i) {
         const Step& s = pattern.step[i];
-        const int note = semitones(s.degree, scale) + 12 * s.octave;
-        if (i >= view && i < view + VIEW) top[i - view] = note;
+        note[i] = semitones(s.degree, scale) + 12 * s.octave;
         if (s.gate == GATE_REST) continue;
-        if (note < low) low = note;
-        if (note > high) high = note;
+        if (note[i] < low) low = note[i];
+        if (note[i] > high) high = note[i];
     }
-    const int each = (int)clawd::udiv(SPREAD << 8, (u32)(high - low < 12 ? 12 : high - low));
-    for (i32 i = 0; i < VIEW; ++i)
-        top[i] = step[i].gate == GATE_REST ? (int)WATER_Y : LOWEST_Y - (((top[i] - low) * each) >> 8);
-    for (i32 i = 0; i < VIEW; ++i) {
-        const Step& s = step[i];
-        const int x = STEP_X + i * STEP_PITCH;
-        const bool inside = view + i < length;                            // within the loop's steps
-        if (s.gate == GATE_REST) {
-            op1f_paint_text(canvas, x + 3, 147, (ms >> 8) & 1u ? "~-~" : "-~-", inside ? clawd::BLUE : DIM, 1);
-            continue;
-        }
-        static const int GATE_WIDE[5] = { 0, 9, 16, 22, 28 };
-        int wide = s.gate == GATE_SLIDE ? 28 : (GATE_WIDE[s.gate] * state.params[GATE] * 41) >> 12;
-        wide = clawd::clamp(wide, 8, 28);
-        const unsigned c = !inside ? DIM : s.accent && state.params[ACCENT] > 0 ? clawd::RED : view + i == playing ? clawd::WHITE : GREY;
-        op1f_paint_box(canvas, x, top[i], wide, 6, c);
-        for (int y = top[i] + 9; y < WATER_Y; y += 8) {
-            op1f_paint_box(canvas, x + 4, y, 2, 4, MID);
-            op1f_paint_box(canvas, x + 12, y, 2, 4, MID);
-        }
-        if (s.gate == GATE_SLIDE && i + 1 < VIEW && step[i + 1].gate != GATE_REST)
-            op1f_paint_line(canvas, x + 24, top[i] + 3, x + STEP_PITCH + 2, top[i + 1] + 3, 3, c);
-    }
-    op1f_paint_box(canvas, STEP_X, 157, STEP_PITCH * VIEW - 4, 2, clawd::FAINT);
-    const bool in_view = playing >= view && playing < view + VIEW;
-    if (in_view) op1f_paint_box(canvas, STEP_X + (playing - view) * STEP_PITCH, 157, 24, 2, clawd::RED);
+    const u32 range = (u32)(high - low < 12 ? 12 : high - low);                   // an octave at least
+    const int each = (int)clawd::udiv(SPREAD << 8, range), each_small = (int)clawd::udiv((MAP_HIGH - 10) << 8, range);
 
-    // Clawd: a hop to each step as it plays, along the slope after a slide; at rest it waits on the first step shown.
-    const i32 at = in_view ? playing : view, stand = at - view;     // the step in the pattern, and of those shown
-    const int to_x = STEP_X + stand * STEP_PITCH;
+    // Which step stands at HOME_X. A step beside the last one moves the picture on; in "rand" Clawd leaps about the
+    // steps in sight instead, and only a leap out of sight moves the picture.
+    const i32 at = playing >= 0 ? playing : 0;
+    if (runner.base >= length) runner.base = 0;
+    int stand = around(at, runner.base, length);                                   // Clawd's place from HOME_X, in steps
     if (at != runner.step) {
-        const i32 was = runner.step - view;                         // outside 0 to 15: the steps shown have changed
-        const bool beside = was >= 0 && was < VIEW && (stand - was == 1 || was - stand == 1);
-        u32 gap = ms - runner.at;
+        const i32 was = runner.step;
+        const int stood = was >= 0 && was < length ? around(was, runner.base, length) : 0;
+        const bool in_sight = playing >= 0 && was >= 0 && was < length && stand >= -BACK && stand <= AHEAD;
+        const u32 gap = ms - runner.at;
         runner.long_ms = gap < 2u * HOP_MS ? gap >> 1 : (u32)HOP_MS;
-        runner.from_x = beside ? STEP_X + was * STEP_PITCH : to_x;
-        runner.from_y = beside ? top[was] : top[stand] - 26;       // from the loop's other end: it drops in
-        runner.slid = in_view && beside && step[was].gate == GATE_SLIDE;
+        runner.from_y = in_sight ? roof(pattern.step[was], note[was], low, each) : roof(pattern.step[at], note[at], low, each) - 26;
+        runner.slid = in_sight && pattern.step[was].gate == GATE_SLIDE;
+        runner.moved = 0;
+        runner.across = 0;
+        if (in_sight && state.params[DIRECTION] == DIR_RANDOM) runner.across = (stood - stand) * STEP_PITCH;
+        else {
+            if (in_sight) { runner.moved = stand * STEP_PITCH; runner.across = stood * STEP_PITCH; runner.travel += runner.moved; }
+            runner.base = at;
+            stand = 0;
+        }
         runner.step = at;
         runner.at = ms;
     }
     const u32 since = ms - runner.at;
-    int x = to_x, y = top[stand];
-    const Step& on = step[stand];
-    const bool hop = since < runner.long_ms, wet = on.gate == GATE_REST;
+    const bool hop = since < runner.long_ms;
+    const int part = hop ? (int)clawd::udiv(since << 8, runner.long_ms) : 256;
+    const int slip = (runner.moved * (256 - part)) >> 8;                            // the picture still has so far to go
+
+    // The map: the whole loop, the steps in the picture lighter, a post every 16 steps, and Clawd's place.
+    op1f_paint_box(canvas, MAP_X - 2, MAP_Y, MAP_WIDE + 4, MAP_HIGH, NIGHT);
+    int pitch = (int)clawd::udiv(MAP_WIDE << 8, (u32)length);
+    if (pitch > 28 << 8) pitch = 28 << 8;
+    for (i32 i = 0; i < length; ++i) {
+        const Step& s = pattern.step[i];
+        const int x = MAP_X + ((i * pitch) >> 8), wide = (((i + 1) * pitch) >> 8) - ((i * pitch) >> 8);
+        if (i && !(i & 15)) op1f_paint_box(canvas, x - 1, MAP_Y + 2, 1, MAP_HIGH - 4, DIM);
+        if (i == at) op1f_paint_box(canvas, x, MAP_Y + MAP_HIGH - 2, wide - 1, 2, clawd::ORANGE);
+        if (s.gate == GATE_REST) continue;
+        const int off = around(i, runner.base, length);
+        op1f_paint_box(canvas, x, MAP_Y + MAP_HIGH - 7 - (((note[i] - low) * each_small) >> 8), gate_wide(s.gate, wide), 2,
+                       s.accent && state.params[ACCENT] > 0 ? clawd::RED : off >= -BACK && off <= AHEAD ? clawd::WHITE : MID);
+    }
+
+    // The steps, close up, going past.
+    for (int k = -BEFORE; k <= AFTER; ++k) {
+        i32 i = runner.base + k;
+        while (i < 0) i += length;
+        while (i >= length) i -= length;
+        const Step& s = pattern.step[i];
+        const int x = HOME_X + k * STEP_PITCH + slip, y = roof(s, note[i], low, each);
+        if (x <= -STEP_PITCH || x >= 480) continue;
+        if (i == 0 && x >= 6)
+            for (int post = 74; post < 156; post += 6) op1f_paint_box(canvas, x - 5, post, 1, 3, MID);
+        if (s.gate == GATE_REST) {
+            if (x >= 0) op1f_paint_text(canvas, x + 7, 147, (ms >> 8) & 1u ? "~-~" : "-~-", clawd::BLUE, 1);
+            continue;
+        }
+        const int wide = s.gate == GATE_SLIDE ? STEP_PITCH : clawd::clamp(gate_wide(s.gate, STEP_PITCH), 10, STEP_PITCH);
+        const unsigned c = s.accent && state.params[ACCENT] > 0 ? clawd::RED : i == playing && k == stand ? clawd::WHITE : GREY;
+        across(canvas, x, y, wide, 7, c);
+        for (int leg = y + 10; leg < WATER_Y; leg += 8) {
+            across(canvas, x + 4, leg, 2, 4, MID);
+            if (wide > 16) across(canvas, x + 14, leg, 2, 4, MID);
+        }
+        const i32 next = i + 1 < length ? i + 1 : 0;
+        if (s.gate == GATE_SLIDE && x >= 0 && x + STEP_PITCH + 2 < 480 && pattern.step[next].gate != GATE_REST)
+            op1f_paint_line(canvas, x + STEP_PITCH - 6, y + 3, x + STEP_PITCH + 2, roof(pattern.step[next], note[next], low, each) + 3, 4, c);
+    }
+    op1f_paint_box(canvas, MAP_X, 157, MAP_WIDE, 2, clawd::FAINT);
+
+    // Clawd: a hop to each step as it plays, along the slope after a slide; at rest it waits on the first step.
+    const Step& on = pattern.step[at];
+    const bool wet = on.gate == GATE_REST;
+    int x = HOME_X + 1 + stand * STEP_PITCH, y = roof(on, note[at], low, each);
     clawd::Pose pose;
-    if (hop) {                                                    // up slowing, down speeding, along evenly
-        const int part = (int)clawd::udiv(since << 8, runner.long_ms), fall = runner.slid ? part : clawd::speeding(part);
-        x = runner.from_x + (((to_x - runner.from_x) * part) >> 8);
-        y = runner.from_y + (((top[stand] - runner.from_y) * (top[stand] < runner.from_y ? clawd::slowing(part) : fall)) >> 8);
+    if (hop) {                                                    // up slowing, down speeding
+        const int fall = runner.slid ? part : clawd::speeding(part);
+        x += (runner.across * (256 - part)) >> 8;
+        y = runner.from_y + (((y - runner.from_y) * (y < runner.from_y ? clawd::slowing(part) : fall)) >> 8);
         if (!runner.slid) {
-            y -= part < 110 ? (12 * clawd::slowing((part * 596) >> 8)) >> 8 : (12 * (256 - clawd::speeding(((part - 110) * 449) >> 8))) >> 8;
+            y -= part < 110 ? (10 * clawd::slowing((part * 596) >> 8)) >> 8 : (10 * (256 - clawd::speeding(((part - 110) * 449) >> 8))) >> 8;
             pose.left = pose.right = 2;
             pose.lift = 1;
         }
-    } else if (in_view && since < runner.long_ms + 50u) pose.lift = -2;   // the landing gives
-    if (!in_view) clawd::idle(pose, since, 2);
+    } else if (playing >= 0 && since < runner.long_ms + 50u) pose.lift = -2;   // the landing gives
+    if (playing < 0) clawd::idle(pose, since, BIG);
     else pose.legs = hop ? (int)clawd::STAND : clawd::spin(ms, clawd::WALK);
-    pose.eyes = in_view && on.accent && !wet && since < 160u ? clawd::HAPPY : clawd::blink(ms) ? clawd::SHUT : clawd::OPEN;
-    clawd::body(canvas, x, y - 20 + (!hop && wet ? 6 : 0), 2, pose);
-    if (hop && runner.slid) op1f_paint_text(canvas, x - 20, y - 8, "---", clawd::LIGHT_OCHRE, 1);
+    pose.eyes = playing >= 0 && on.accent && !wet && since < 160u ? clawd::HAPPY : clawd::blink(ms) ? clawd::SHUT : clawd::OPEN;
+    clawd::body(canvas, x, y - 10 * BIG + (!hop && wet ? 6 : 0), BIG, pose);
+    if (hop && runner.slid) op1f_paint_text(canvas, x - 28, y - 10, "---", clawd::LIGHT_OCHRE, 1);
 
     screen::Text tag;
-    if (length > VIEW) tag.put((int)view + 1).put("-").put((int)(view + VIEW < length ? view + VIEW : length)).put("  ");
-    tag.put("key ").put(KEY_NAME[state.chosen < 12u ? state.chosen : state.chosen - 12u]).put(state.chosen < 12u ? "1" : "2");
-    tag.put("  ").put(MODE_NAME[state.params[MODE] ? 1 : 0]);
+    put_key(tag.put("key "), state.chosen);
+    if (sounding_key >= 0 && sounding_key != (i32)state.chosen) put_key(tag.put("  plays "), (u32)sounding_key);
+    else tag.put("  ").put(MODE_NAME[state.params[MODE] ? 1 : 0]);
     clawd::header(canvas, "clawd acid seq", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
     for (u32 k = 0; k < (u32)KNOBS; ++k) {
         const u32 which = state.page * KNOBS + k;
@@ -605,10 +715,8 @@ extern "C" void acid_frame(const Op1fFrame* now) {
         defaults();
         load();
         for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) state.seen_turned[i] = turned[i];
-        for (u32 k = 0; k < (u32)KNOBS; ++k) state.seen_pressed[k] = pressed[k];
-        state.seen_back = pressed_back;
+        for (u32 k = 0; k < (u32)KNOBS; ++k) { state.seen_pressed[k] = pressed[k]; state.seen_shifted[k] = shifted[k]; }
         state.seen_auto = auto_asks;
-        state.seen_all = pressed_all;
         state.entropy = mix(now->ms ^ 0xacacu);
         state.stale = (1u << KEYS) - 1u;
         state.params_dirty = 1;
@@ -629,13 +737,17 @@ extern "C" void acid_frame(const Op1fFrame* now) {
     if (chosen < (u32)KEYS && chosen != state.chosen) {
         state.chosen = chosen;
         show_key();
+        state.turning = 0;
     }
+    if (state.turning && now->ms - state.turned_at >= (u32)TURN_MS) state.turning = 0;
     for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) {     // the knobs, as far as the limits let them
         i32 t = turned[i], d = t - state.seen_turned[i];
         state.seen_turned[i] = t;
         if (!d) continue;
         i32 v = clamp(state.params[i] + d * (i32)TURN_STEP[i], LIMITS[i].low, LIMITS[i].high);
         if (v == state.params[i]) continue;
+        if (state.turning != i + 1u) { remember(); state.turning = i + 1u; }   // the whole turn is one change
+        state.turned_at = now->ms;
         state.params[i] = v;
         changed = 1;
         if (i < (u32)KEY_PARAMS) {                       // one of the chosen key's own
@@ -643,27 +755,28 @@ extern "C" void acid_frame(const Op1fFrame* now) {
             k.type = (u8)state.params[TYPE]; k.density = (u8)state.params[DENSITY];
             k.length = (u8)state.params[LENGTH]; k.range = (u8)state.params[RANGE];
             state.stale |= 1u << state.chosen;
-            if (i == (u32)LENGTH) { state.length_at = now->ms; state.length_turned = 1; }
         } else state.params_dirty = 1;
     }
     for (u32 k = 0; k < (u32)KNOBS; ++k) {
-        u32 p = pressed[k];
+        const u32 p = pressed[k];
         if (p == state.seen_pressed[k]) continue;
         state.seen_pressed[k] = p;
-        if (k == (u32)KNOB_BLUE) generate(state.chosen, 15u, now->ms);
+        state.turning = 0;
+        if (k == (u32)KNOB_BLUE) { if (undo()) changed = 1; }
         else if (k == (u32)KNOB_SECOND) state.page = (state.page + 1u) & (PAGES - 1);
-        else if (k == (u32)KNOB_THIRD) generate(state.chosen, LOCK_NOTES | LOCK_OCTAVES, now->ms);
-        else generate(state.chosen, LOCK_GATES | LOCK_ACCENTS, now->ms);
-        changed = 1;
+        else if (k == (u32)KNOB_THIRD) { if (previous_pattern()) changed = 1; }
+        else { remember(); generate(state.chosen, 15u, now->ms); changed = 1; }
     }
-    if (pressed_all != state.seen_all) {                 // shift and the blue knob: a new pattern into every key
-        state.seen_all = pressed_all;
-        for (u32 key = 0; key < (u32)KEYS; ++key) generate(key, 15u, now->ms);
+    for (u32 k = 0; k < (u32)KNOBS; ++k) {               // the same with shift
+        const u32 p = shifted[k];
+        if (p == state.seen_shifted[k]) continue;
+        state.seen_shifted[k] = p;
+        state.turning = 0;
+        if (k == (u32)KNOB_SECOND) { state.page = (state.page + PAGES - 1u) & (PAGES - 1); continue; }
+        remember();
+        if (k == (u32)KNOB_BLUE) for (u32 key = 0; key < (u32)KEYS; ++key) generate(key, 15u, now->ms);
+        else generate(state.chosen, k == (u32)KNOB_THIRD ? LOCK_NOTES | LOCK_OCTAVES : LOCK_GATES | LOCK_ACCENTS, now->ms);
         changed = 1;
-    }
-    if (pressed_back != state.seen_back) {
-        state.seen_back = pressed_back;
-        state.page = (state.page + PAGES - 1u) & (PAGES - 1);
     }
     page_now = state.page;
     if (auto_asks != state.seen_auto) {

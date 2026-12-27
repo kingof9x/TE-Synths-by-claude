@@ -1,11 +1,25 @@
 {
   "changes": [
     {
-      "version": 3,
+      "version": 5,
       "date": "2026-12-27",
       "items": [
         "New name: clawd acid seq, and clawd-acid-seq in the sequencer list.",
         "Its patterns are kept in a folder of the new name: patterns made under the old name do not carry over."
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-27",
+      "items": [
+        "Press the red knob for a new pattern, the grey one for the pattern before it (up to five back), and the blue one to undo your last change (up to five). Ochre turns the page."
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "A new page: the pattern goes past Clawd close up, under a map of all its steps."
       ]
     },
     {

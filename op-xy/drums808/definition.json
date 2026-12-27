@@ -122,11 +122,11 @@
     "modelCount": 24,
     "chokeSameKey": 1,
     "display": {
-      "stateBytes": 92,
+      "stateBytes": 168,
       "stateAlignment": 4,
       "paths": 0,
       "points": 0,
-      "nodes": 20,
+      "nodes": 28,
       "texts": 1,
       "palette": 4
     }

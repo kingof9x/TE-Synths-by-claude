@@ -1,4 +1,4 @@
-/* "macro osc" for the original OP-1 (op1r plugin): one oscillator with eight models, each shaped by two knobs.
+/* "clawd braids" for the original OP-1 (op1r plugin): one oscillator with eight models, each shaped by two knobs.
  *   blue   model (1..8)      green  timbre      white  color      red  tone: dark .. open
  *   1 saw sq   saw to square to thin pulse            | a second, detuned copy
  *   2 super    seven saws: how far apart they are     | how loud the six side saws are
@@ -8,13 +8,14 @@
  *   6 vowel    two formants: the lower one, 200..1000 Hz | the upper one, 800..3000 Hz
  *   7 pluck    a plucked string: how long it rings    | how bright the pluck is
  *   8 noise    noise through a filter on the note: how much it rings | band .. low pass
- * This is NOT a port of Mutable Instruments Braids, which the OP-1 Field "macro osc" is (47 models, C++): it is a
+ * This is NOT a port of Mutable Instruments Braids, which the OP-1 Field "clawd braids" is (47 models, C++): it is a
  * small new oscillator of the same kind, written for op1r's rules (C, 16-bit products, no division per sample).
  * The pluck takes its pitch when the note starts and does not glide.
  * The firmware's envelope and level come after this engine, as for every synth.
  * Copyright (C) 2026 Callum (kingof9x) and Claude. GPL-3.0-or-later with the OP-1 firmware permission (see LICENSE
  * and NOTICE). */
 #include "../../common/clawd.h"
+#include "paisley.h"
 
 enum { MO_MODELS = 8, MO_DL = 4096 };
 static const char *const mo_name[MO_MODELS] = { "saw sq", "super", "sync", "fold", "fm", "vowel", "pluck", "noise" };
@@ -227,23 +228,122 @@ const op1_engine_t ENGINE_macroosc = { mo_note_on, mo_render, mo_note_off,
                                        { OP1_PRESS_NONE, OP1_PRESS_NONE, OP1_PRESS_NONE, OP1_PRESS_NONE } };
 
 /* ======================= screen (GUI thread) =======================
- * The model's name in big letters. Clawd stands in the middle of two braids of three strands (blue, green, white),
- * clamped in red at each end: timbre opens the braids, color twists them, and they run while a note sounds. Tone
- * lights the stars. */
+ * After the art printed on the panel of the module this synth takes its idea from: Clawd between two grey paisley
+ * ornaments (paisley.h) with lace, strings of beads and teal and pink labels, over typed dots and dashes. The wave runs
+ * round inside each ornament: the model gives its turns and its overtone, timbre how high that stands, color a second
+ * wave in pink and the number of eyes, tone lights the lace. A note sends a light along the lace and a ring outwards. */
 static uint32_t mo_t, mo_run;
 static int mo_age = 10000, mo_was;
 
 static void mo_screen_init(void *scr) { (void)scr; }
-static int mo_hills(int x, int y)
+static const uint8_t MO_TEAL[4] = { 0x00, 0x9A, 0xA0, 0xFF }, MO_PINK[4] = { 0xD8, 0x36, 0x5D, 0xFF },
+                     MO_LIGHT[4] = { 0xCD, 0xD0, 0xC2, 0xFF };
+enum { MO_LEFT = 66, MO_MIDDLE = 66 };                               /* the left ornament's middle; the right is its mirror image */
+
+/* Q4 pixels about an ornament's middle, turned by the angle set, to a point of the screen in Q10 */
+static int32_t mo_cos, mo_sin;
+static op1_pt mo_at(int x, int y)
 {
-    int a = 106 - 12 - ((op1_sin((x * 53 + 800) & 8191) * 7 + op1_sin((x * 143 + 2400) & 8191) * 3) >> 15);
-    int b = 106 - 6 - ((op1_sin((x * 88 + 4500) & 8191) * 4 + op1_sin((x * 237 + 5300) & 8191) * 2) >> 15);
-    return y > b ? 3 : y > a ? 1 : 0;
+    op1_pt p = { CW_Q(MO_LEFT) + (x * mo_cos - y * mo_sin) / 512, CW_Q(MO_MIDDLE) + (x * mo_sin + y * mo_cos) / 512 };
+    return p;
+}
+/* a line, and its mirror image on the other ornament */
+static void mo_ln(void *r, op1_pt a, op1_pt b, int32_t w, const uint8_t *c)
+{
+    cw_lnq(r, a.x, a.y, b.x, b.y, w, c);
+    cw_lnq(r, CW_Q(320) - a.x, a.y, CW_Q(320) - b.x, b.y, w, c);
+}
+static void mo_dot(void *r, op1_pt p, int32_t size, const uint8_t *c)
+{
+    p.x -= size / 2;
+    op1_pt q = { p.x + size, p.y };
+    mo_ln(r, p, q, size, c);
+}
+static void mo_layer(void *r, int which, int step, int32_t w, const uint8_t *c)
+{
+    op1_pt was = { 0, 0 };
+    for (int i = 0; i < PAISLEY_POINTS; i += step) {
+        const op1_pt p = mo_at(PAISLEY_AT[which][i][0], PAISLEY_AT[which][i][1]);
+        if (i) mo_ln(r, was, p, w, c);
+        was = p;
+    }
+}
+static void mo_ornament(void *r, const int16_t *k, int model, int loud, int age)
+{
+    const int32_t turn = op1_sin((int32_t)(mo_t * 16u) & 8191) / 420;                    /* it rocks a little */
+    mo_sin = op1_sin(turn & 8191);
+    mo_cos = op1_sin((turn + 2048) & 8191);
+    const int struck = age < 20 ? age * PAISLEY_LACE / 20 : 99, lit = 2 + (k[3] * 5 >> 15);
+    for (int i = 0; i < PAISLEY_LACE; i++) {
+        const int hit = i <= struck && i > struck - 3, x = PAISLEY_RING[i][0], y = PAISLEY_RING[i][1];
+        const uint8_t *c = hit ? CW_WHITE : i % 7 < lit ? CW_GREY : CW_DIM;
+        for (int j = 0; j < 3; j++) mo_dot(r, mo_at(x + (j == 0 ? 52 : -26), y + (j == 1 ? 45 : j == 2 ? -45 : 0)), hit ? 1536 : 1024, c);
+        mo_dot(r, mo_at(x, y), hit ? 2560 : 1792, hit ? CW_WHITE : (i + (int)(mo_t / 16)) % 3 ? MO_LIGHT : MO_TEAL);
+    }
+    mo_layer(r, PAISLEY_EDGE, 1, 1700, MO_LIGHT);
+    mo_layer(r, PAISLEY_RIM, 2, 1024, CW_GREY);
+    mo_layer(r, PAISLEY_HEART, 4, 1024, CW_GREY);
+    for (int i = 2; i < PAISLEY_POINTS; i += 4) {
+        const int on = ((i / 4 - (int)(mo_t / 8)) & 3) == 0;
+        mo_dot(r, mo_at(PAISLEY_AT[PAISLEY_BEADS][i][0], PAISLEY_AT[PAISLEY_BEADS][i][1]), 1700, on ? CW_WHITE : MO_PINK);
+    }
+    const int eyes = 3 + (k[2] * 3 >> 15);
+    for (int e = 0; e < eyes; e++) {
+        const int i = 6 + (2 * e + 1) * (PAISLEY_POINTS - 12) / (2 * eyes);
+        const int16_t *u = PAISLEY_AT[PAISLEY_SEED_OUT][i], *v = PAISLEY_AT[PAISLEY_SEED_IN][i];
+        const int mx = (u[0] + v[0]) / 2, my = (u[1] + v[1]) / 2, lx = (v[1] - u[1]) / 4, ly = (u[0] - v[0]) / 4;
+        const op1_pt a = mo_at(u[0], u[1]), b = mo_at(mx + lx, my + ly), c = mo_at(v[0], v[1]), d = mo_at(mx - lx, my - ly);
+        const uint8_t *ink = e & 1 ? CW_GREY : MO_TEAL;
+        mo_ln(r, a, b, 1024, ink); mo_ln(r, b, c, 1024, ink); mo_ln(r, c, d, 1024, ink); mo_ln(r, d, a, 1024, ink);
+        if (!(e & 1)) mo_dot(r, mo_at(mx, my), 1400, CW_WHITE);
+    }
+    /* the wave, white, over the second one, pink */
+    const int high = (36 + (k[1] * 90 >> 15)) * (90 + (loud * 166 >> 15)) / 256, overtone = 2 + (model & 3);     /* Q4 pixels */
+    for (int pass = k[2] > 3000 ? 0 : 1; pass < 2; pass++) {
+        op1_pt was = { 0, 0 };
+        for (int i = 0; i < PAISLEY_POINTS; i += pass ? 1 : 2) {
+            const int32_t ph = i * (3 + model / 2) * 186 + (int32_t)(mo_run & 8191u) + (pass ? 0 : 2500);
+            int w = (op1_sin(ph & 8191) / 128 * 3 + op1_sin((ph * overtone) & 8191) / 128 * (k[1] >> 8) / 40) * high / 1024;
+            if (!pass) w = w * (k[2] >> 7) / 256;
+            w = w * op1_sin(i * 4096 / (PAISLEY_POINTS - 1)) / 32768;             /* nothing at the tail's two ends */
+            const op1_pt p = mo_at(PAISLEY_AT[PAISLEY_WAVE][i][0] + PAISLEY_OUT[i][0] * w / 256, PAISLEY_AT[PAISLEY_WAVE][i][1] + PAISLEY_OUT[i][1] * w / 256);
+            if (i) mo_ln(r, was, p, pass ? 2300 : 1024, pass ? CW_WHITE : MO_PINK);
+            was = p;
+        }
+    }
+}
+static int mo_size(int v) { return v < 0 ? -v : v; }
+static int mo_far(int x, int y)                                      /* about how far (x, y) is from (0, 0): within 7 % */
+{
+    x = mo_size(x); y = mo_size(y);
+    return x > y ? x + y * 3 / 8 : y + x * 3 / 8;
+}
+/* the sheet behind: dashes and dots, longer and lighter where a note's ring passes, and the woven strip along the top */
+static void mo_sheet(void *r, int age)
+{
+    const int ring = age < 40 ? age * 5 : -999;
+    for (int y = 34; y < 104; y += 12)
+        for (int x = 4 + (y / 12 & 1) * 7; x < 312; x += 21) {
+            const int side = x < 160 ? x : 319 - x;
+            if ((side > MO_LEFT - 46 && side < MO_LEFT + 44) || side > 126) continue;
+            int from = mo_far(x - 160, (y - 66) * 3 / 2) - ring;
+            if (from < 0) from = -from;
+            const int v = 40 + op1_sin((x * 40 + (int)mo_t * 20 + y * 90) & 8191) / 900 + (from < 16 ? (16 - from) * (40 - age) / 3 : 0);
+            if (v < 24) continue;
+            cw_box(r, x, y, v > 110 ? 5 : v > 56 ? 3 : 1, v > 110 ? 2 : 1, v > 160 ? CW_WHITE : v > 90 ? CW_GREY : CW_DIM);
+        }
+    for (int i = 0; i < 14; i++) {
+        const int side = i < 7 ? -1 : 1, q = i < 7 ? i : 13 - i, x = side < 0 ? 11 + q * 22 : 308 - q * 22, on = age < 20 && mo_size(6 - q - age / 2) < 2;
+        const uint8_t *c = on ? MO_TEAL : (q - (int)(mo_t / 16)) % 3 == 0 ? CW_GREY : CW_DIM;
+        cw_ln(r, x, 22, x - side * 3, 25, 1, c);
+        cw_ln(r, x - side * 3, 25, x, 28, 1, c);
+    }
+    cw_box(r, 158, 23, 5, 5, age < 8 ? CW_WHITE : CW_GREY); cw_box(r, 160, 25, 1, 1, CW_BLACK);        /* the knot in the middle */
 }
 
 static void mo_screen_update(void *scr, int dt)
 {
-    static const char *const lab[4] = { "model", "timbre", "color", "tone" };
+    static const char *const lab[4] = { "model", " ", " ", "tone" }, *const own[2] = { "timbre", "color" };
     int slot = OP1_SCREEN_SLOT & 7;
     int16_t k[4];
     op1_synth_knobs_live(slot, k);
@@ -262,49 +362,13 @@ static void mo_screen_update(void *scr, int dt)
 
     if (on && !mo_was) mo_age = 0; else if (mo_age < 10000) mo_age++;   /* a note starts: a small jump */
     mo_was = on;
-    const cw_hop hop = cw_jump(mo_age, 16, 5);
-    const int cx = 160, y0 = 58 - hop.up + hop.squash, cy = y0 + 12;
-    cw_str_mid(r, cx, 22, mo_name[model], 3, CW_WHITE);
-    /* stars: letters, twinkling; tone lights more of them */
-    for (int i = 0; i < 34; i++) {
-        int x = 6 + (int)(cw_hash((unsigned)i, 1) % 51u) * 6, y = 22 + (int)(cw_hash((unsigned)i, 2) % 8u) * 6;
-        if (x > cx - 62 && x < cx + 56 && y < 48) continue;
-        int tw = cw_hash((unsigned)i, mo_t / 50 + cw_hash((unsigned)i, 0) % 9u) < 64;
-        if (tw) cw_str(r, x, y, "+", 1, (int)cw_hash((unsigned)i, 3) * 128 < k[3] ? CW_GREY : CW_DIM);
-        else cw_box(r, x + 2, y + 5, 1, 1, CW_DIM);
-    }
-    cw_halftone(r, 4, 82, 320, 106, 6, mo_hills);
-    /* the braids */
-    const int amp = 4 + (k[1] * 13 >> 15) + (on ? 1 : 0);
-    const int32_t tws = 9830 + (k[2] * 27853 >> 15);                 /* turns along a braid, 8192 = one */
-    for (int sd = -1; sd <= 1; sd += 2)
-        for (int u = 0; u < 114; u += 3) {
-            const int open = u < 18 ? 6 + u : 24;                    /* the strands start together at Clawd */
-            const int32_t ph = (int32_t)((uint32_t)(u * tws / 114) - mo_run);
-            int yy[3], zz[3], ord[3] = { 0, 1, 2 };
-            for (int i = 0; i < 3; i++) {
-                yy[i] = cy + u / 14 + ((op1_sin((ph + i * 2731) & 8191) * amp) >> 9) * open * (342 - u) / (24 * 342 * 64);
-                zz[i] = op1_sin((2 * (ph + i * 2731) + 2048) & 8191);
-            }
-            for (int i = 0; i < 2; i++) for (int j = 0; j < 2 - i; j++) if (zz[ord[j]] > zz[ord[j + 1]]) { int t = ord[j]; ord[j] = ord[j + 1]; ord[j + 1] = t; }
-            const int x = sd > 0 ? cx + 27 + u : cx - 29 - u;
-            for (int i = 0; i < 3; i++) {
-                if (i == 2) cw_box(r, x, yy[ord[i]] - 4, 3, 8, CW_BLACK);    /* the strand in front keeps a dark edge */
-                cw_box(r, x, yy[ord[i]] - 3, 3, 5, CW_KNOB[ord[i]]);
-            }
-        }
-    for (int sd = -1; sd <= 1; sd += 2) {                            /* the clamps at the ends */
-        const int x = cx + sd * 143, y = cy + 6;
-        cw_box(r, x - 10, y - 6, 6, 12, CW_RED); cw_box(r, x + 4, y - 6, 6, 12, CW_RED); cw_box(r, x - 4, y - 2, 8, 4, CW_RED);
-        cw_box(r, x - 1, y - 1, 2, 2, CW_WHITE);
-    }
-    /* Clawd, a braid in each hand */
+    const cw_hop hop = cw_jump(mo_age, 16, 8);
+    mo_sheet(r, mo_age);
+    mo_ornament(r, k, model, lv > 32767 ? 32767 : (int)lv, mo_age);
     cw_pose p = { 0 };
-    p.arm_l = p.arm_r = CW_NO_ARM;
     p.eyes = (int8_t)(cw_blink(mo_t) ? CW_EYES_SHUT : on ? CW_EYES_HAPPY : CW_EYES_OPEN);
-    cw_clawd(r, cx - 24, y0, 4, &p);
-    cw_box(r, cx - 28, cy - 8, 4, 16, CW_RED); cw_box(r, cx + 24, cy - 8, 4, 16, CW_RED);
-    cw_box(r, cx - 40, y0 + 24, 16, 4, CW_CLAWD); cw_box(r, cx + 24, y0 + 24, 16, 4, CW_CLAWD);
+    p.arm_l = p.arm_r = (int8_t)(hop.up > 1 ? 2 : 0);
+    cw_clawd(r, 160 - 24, 52 - hop.up + hop.squash, 4, &p);
 
     char val[4][16];
     cw_put(val[0], mo_name[model]);
@@ -315,6 +379,10 @@ static void mo_screen_update(void *scr, int dt)
     cw_pct(val[3], k[3]);
     char tag[16]; cw_put(cw_num(cw_put(tag, "model "), model + 1), " of 8");
     cw_frame_draw(r, "clawd braids", tag, lab, (const char (*)[16])val, k);
+    for (int i = 0; i < 2; i++) {                                    /* the panel's own two labels */
+        cw_box(r, 86 + 78 * i - 3, 109, cw_tw(own[i], 1) + 6, 11, i ? MO_PINK : MO_TEAL);
+        cw_str(r, 86 + 78 * i, 111, own[i], 1, CW_WHITE);
+    }
 }
 
 const op1_screen_t SCREEN_macroosc = { mo_screen_init, mo_screen_update };

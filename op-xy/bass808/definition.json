@@ -46,7 +46,7 @@
     {
       "id": "drive",
       "label": "drive",
-      "default": 0.3,
+      "default": 0.45,
       "mapping": {
         "kind": "linear",
         "minimum": 0,
@@ -73,7 +73,7 @@
     {
       "id": "click",
       "label": "click",
-      "default": 0.2,
+      "default": 0.35,
       "mapping": {
         "kind": "linear",
         "minimum": 0,
@@ -118,9 +118,9 @@
       "punch": 0.6,
       "time": 0.336,
       "decay": 0.5,
-      "drive": 0.3,
+      "drive": 0.45,
       "tone": 0.6,
-      "click": 0.2,
+      "click": 0.35,
       "sub": 0,
       "hold": 0
     },
@@ -181,6 +181,7 @@
     "voiceCapacity": 8,
     "sharedBytes": 0,
     "outputPeakQ31": 1073741824,
+    "outputGainDb": 9,
     "display": {
       "stateBytes": 112,
       "stateAlignment": 4,

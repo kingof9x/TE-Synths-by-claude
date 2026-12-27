@@ -17,12 +17,12 @@ static void check(const char* name, bool ok) {
 
 struct Take { double peak, early, late; int crossings; };
 
-// Renders `seconds` of one note at `hertz` and measures it.
+// Renders `seconds` of the note that sounds at `hertz` and measures it.
 static Take render(const i32 (&parameters)[8], double hertz, double seconds) {
     static bass808::Voice voice;
     static bass808::Shared shared;
     u32 pitch[opxy::block_frames];
-    for (unsigned i = 0; i < opxy::block_frames; ++i) pitch[i] = static_cast<u32>(hertz * 4294967296.0 / 44100.0);
+    for (unsigned i = 0; i < opxy::block_frames; ++i) pitch[i] = static_cast<u32>(4 * hertz * 4294967296.0 / 44100.0)   /* the key is two octaves above the note */;
     i32 output[opxy::block_frames];
     bass808::initialize(voice, shared, 1);
     bass808::start(voice, shared, 1);

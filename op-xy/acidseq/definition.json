@@ -54,58 +54,6 @@
       "unit": "none",
       "caption": "stock00to99",
       "slot": 3
-    },
-    {
-      "id": "accent",
-      "label": "Accent",
-      "default": 0.5,
-      "mapping": {
-        "kind": "linear",
-        "minimum": 0,
-        "maximum": 1
-      },
-      "unit": "none",
-      "caption": "stock00to99",
-      "slot": 4
-    },
-    {
-      "id": "slide",
-      "label": "Slide",
-      "default": 0.5,
-      "mapping": {
-        "kind": "linear",
-        "minimum": 0,
-        "maximum": 1
-      },
-      "unit": "none",
-      "caption": "stock00to99",
-      "slot": 5
-    },
-    {
-      "id": "gate",
-      "label": "Gate",
-      "default": 0.5,
-      "mapping": {
-        "kind": "linear",
-        "minimum": 0,
-        "maximum": 1
-      },
-      "unit": "none",
-      "caption": "stock00to99",
-      "slot": 6
-    },
-    {
-      "id": "rate",
-      "label": "Rate",
-      "default": 0.5,
-      "mapping": {
-        "kind": "linear",
-        "minimum": 0,
-        "maximum": 1
-      },
-      "unit": "none",
-      "caption": "stock00to99",
-      "slot": 7
     }
   ],
   "shift": [
@@ -188,86 +136,6 @@
       },
       "unit": "none",
       "caption": "enumLabel"
-    },
-    {
-      "id": "latch",
-      "label": "Play",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          {
-            "id": "a",
-            "label": "a"
-          },
-          {
-            "id": "b",
-            "label": "b"
-          }
-        ]
-      },
-      "unit": "none",
-      "caption": "enumLabel"
-    },
-    {
-      "id": "fill",
-      "label": "New",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          {
-            "id": "a",
-            "label": "a"
-          },
-          {
-            "id": "b",
-            "label": "b"
-          }
-        ]
-      },
-      "unit": "none",
-      "caption": "enumLabel"
-    },
-    {
-      "id": "trans",
-      "label": "Trans",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          {
-            "id": "a",
-            "label": "a"
-          },
-          {
-            "id": "b",
-            "label": "b"
-          }
-        ]
-      },
-      "unit": "none",
-      "caption": "enumLabel"
-    },
-    {
-      "id": "dir",
-      "label": "Dir",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          {
-            "id": "a",
-            "label": "a"
-          },
-          {
-            "id": "b",
-            "label": "b"
-          }
-        ]
-      },
-      "unit": "none",
-      "caption": "enumLabel"
     }
   ],
   "presets": {},
@@ -282,14 +150,14 @@
       "plus"
     ],
     "display": {
-      "stateBytes": 40,
+      "stateBytes": 56,
       "stateAlignment": 4,
       "paths": 0,
       "points": 0,
-      "nodes": 72,
+      "nodes": 172,
       "texts": 9,
       "palette": 4
     }
   },
-  "press": "page"
+  "press": "click"
 }

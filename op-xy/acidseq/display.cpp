@@ -1,13 +1,14 @@
 #include "display.h"
 
-// The chosen key's pattern as a level, and Clawd hopping along it as the line plays.
+// The chosen key's pattern as a level that goes past Clawd as the line plays.
 //
-// Every step is a platform: higher for a higher note (3 px a semitone), wider for a longer
-// note, white for an accent; a slide reaches the next step by a stair. Steps past the
-// pattern's length and rests have none. Clawd lands on the step that plays, higher for an
-// accent. A line of more than 16 steps shows the 16 playing (or being edited), and the text at the
-// bottom says which they are. He walks the ground when the key playing is not the one shown. The strip above
-// shows the 24 keys: orange for the chosen one, underlined for the one playing.
+// Every step is a platform: higher for a higher note, wider for a longer note, white for an
+// accent; it stands on dashed stilts (the artwork's black bars cut them), a slide reaches the
+// next step by a stair, and a rest is water. The step that plays comes
+// to Clawd's place and he lands on it, higher for an accent. The loop's end is joined to its
+// start, where a post stands. In "rand" he leaps about the steps in sight, and the picture moves
+// only when a leap goes out of it. In the edit view the picture follows the cursor. Above, a map
+// shows the whole loop, up to 64 steps: lighter where the picture is, orange under Clawd's step.
 //
 // The header is the page's own, because what the encoders do changes: the page shown
 // (make, play), the Shift row of that page, or the edit view. Nothing moves at rest.
@@ -58,10 +59,15 @@ static inline void value_text(char* out, const State& s, u32 param) {
     }
 }
 
-static inline i32 platform_y(const Step& step, u32 scale) {
-    return clamp(sc::zero_y - sc::px_per_semitone * height(step, scale), sc::top_y, sc::floor_y - 8);
+// From step `from` to step `to` of a loop the shorter way round, forwards if both are as short.
+static inline i32 around(i32 to, i32 from, i32 length) {
+    i32 d = to - from;
+    while (d * 2 > length) d -= length;
+    while (d * 2 <= -length) d += length;
+    return d;
 }
-static inline i32 key_x(u32 k) { return sc::key_x + sc::key_width * static_cast<i32>(k) + (k >= 12 ? sc::key_gap : 0); }
+enum { back_most = 4, ahead_most = 6, slots_before = 5 };
+static inline bool in_sight(i32 off) { return off >= -back_most && off <= ahead_most; }
 
 inline void display_reset(DisplayState& state) { state.started = 0; }
 
@@ -85,19 +91,9 @@ inline void display(DisplayState& state, const State& player, const opxy::player
     const bool run = s.running && s.key >= 0;
     const bool here = run && static_cast<u32>(s.key) == chosen;
 
-    // Which 16 steps to show: the ones being edited or playing, or for a moment the line's end after
-    // the steps encoder moved it.
-    const u32 line = chosen << 8 | static_cast<u32>(length);
-    if (fresh) state.look = 0;
-    else if (line != state.line) state.look = line >> 8 == state.line >> 8 ? 1536 : 0;
-    else state.look = clamp(state.look - dt, 0, 1536);
-    state.line = line;
-    const i32 focus = s.edit ? clamp(s.cursor, 0, length - 1) : state.look > 0 ? length - 1 : here ? clamp(s.pos, 0, length - 1) : 0;
-    const i32 view = focus / view_steps * view_steps;
-
     // The header.
     const bool shift = controls.isShiftHeld();
-    const u32 row = (input.line() ? 4u : 0u) + (shift ? 8u : 0u);
+    const u32 row = (s.page ? 4u : 0u) + (shift ? 8u : 0u);
     char buffer[40];
     for (u32 i = 0; i < 4; ++i) {
         const i32 x = (sc::text_x + sc::text_step * static_cast<i32>(i)) * unit;
@@ -121,80 +117,124 @@ inline void display(DisplayState& state, const State& player, const opxy::player
         }
         text(frame, 4 + i, x, sc::value_y * unit, unit, buffer);
     }
-    char* end = put(buffer, s.edit ? "edit  key " : shift ? "shift  key " : input.line() ? "play  key " : "make  key ");
+    char* end = put(buffer, s.edit ? "edit  key " : shift ? "shift  key " : s.page ? "play  key " : "make  key ");
     end = put_number(end, static_cast<i32>(chosen) + 1);
     if (run && !here) put_number(put(end, "  plays "), s.key + 1);
     else if (s.edit && s.edit_count >= edits_most) put(end, "  edits full");
-    else if (length > view_steps) put_number(put(put_number(put(end, "  "), view + 1), "-"), clamp(length, 1, view + view_steps));
     text(frame, 8, sc::text_x * unit, sc::line_y * unit, unit, buffer);
 
-    // The keys.
-    place(frame, sc::chosen, key_x(chosen) * unit, sc::key_y * unit, unit, 0, Paint::keep);
-    if (run) place(frame, sc::playing, key_x(static_cast<u32>(s.key)) * unit, (sc::key_y + 8) * unit, unit, 0, Paint::keep);
-    else hide(frame, sc::playing);
-
-    // The level.
-    for (i32 n = 0; n < view_steps; ++n) {
-        const i32 i = view + n;
-        const Step& step = pattern.step[i];
-        const bool shown = i < length && step.gate != gate_rest;
-        const u32 width = step.gate == gate_short ? 0 : step.gate == gate_half ? 1 : 2;
-        const i32 x = sc::column_x + sc::column_width * n + sc::inset, y = shown ? platform_y(step, scale) : 0;
-        const u32 shade = step.accent ? sc::shade_accent : sc::shade_plain;
-        for (u32 g = 0; g < 3; ++g) {
-            const u32 node = sc::platform + 3 * static_cast<u32>(n) + g;
-            if (shown && g == width) place(frame, node, x * unit, y * unit, unit, shade, Paint::fill_and_stroke);
-            else hide(frame, node);
-        }
-        // A slide's stair to the next step, halfway between the two heights.
-        const Step& next = pattern.step[i + 1 < length ? i + 1 : 0];
-        if (shown && step.gate == gate_slide && i + 1 < length && n + 1 < view_steps && next.gate != gate_rest)
-            place(frame, sc::link + static_cast<u32>(n), (x + sc::long_width) * unit,
-                  ((y + platform_y(next, scale)) / 4 * 2) * unit, unit, shade, Paint::fill_and_stroke);
-        else hide(frame, sc::link + static_cast<u32>(n));
+    // Heights are spread over the whole line's range, an octave at least.
+    i32 low = 127, high = -128;
+    for (i32 i = 0; i < length; ++i) {
+        if (pattern.step[i].gate == gate_rest) continue;
+        const i32 h = height(pattern.step[i], scale);
+        if (h < low) low = h;
+        if (h > high) high = h;
     }
-    const i32 cursor = clamp(s.cursor, 0, length - 1);
-    if (s.edit) place(frame, sc::cursor, (sc::column_x + sc::column_width * (cursor - view) + 1) * unit, (sc::floor_y + 8) * unit, unit, 0, Paint::keep);
-    else hide(frame, sc::cursor);
+    const i32 range = high - low < 12 ? 12 : high - low;
+    const auto top = [&](i32 i) {
+        const Step& step = pattern.step[i];
+        return step.gate == gate_rest ? sc::floor_y : sc::low_y - (height(step, scale) - low) * sc::spread / range;
+    };
 
-    // Clawd: on the step playing, on the cursor in the edit view, or at the start.
-    const i32 stand = run ? clamp(s.pos, 0, length - 1) : s.edit ? cursor : view;
-    const bool in_view = stand >= view && stand < view + view_steps;
-    const i32 at = in_view ? stand : view;                       // the steps he plays are not shown: he waits at the first
-    const Step& under = pattern.step[at];
-    const bool on_platform = (!run || (here && in_view)) && under.gate != gate_rest;
-    const i32 to_x = sc::column_x + sc::column_width * (at - view) + sc::column_width / 2;
-    const i32 to_y = on_platform ? platform_y(under, scale) : sc::floor_y;
+    // Which step the picture is at, and which one Clawd stands on.
+    const i32 cursor = clamp(s.cursor, 0, length - 1);
+    const i32 pos = here ? clamp(s.pos, 0, length - 1) : -1;
+    const bool cut = fresh || state.key != chosen || state.base >= length || state.stand >= length;
+    i32 base = s.edit ? cursor : here ? pos : 0;
+    if (!s.edit && here && !cut && get(s, p_dir) == dir_random && in_sight(around(pos, state.base, length))) base = state.base;
+    i32 stand = here && in_sight(around(pos, base, length)) ? pos : base;
     if (fresh) {
         state.started = 1;
-        state.serial = s.step_serial;
-        state.since = 30 * 1024;
-        state.from_x = state.at_x = to_x;
-        state.from_y = state.at_y = to_y;
+        state.gone = 0;
         state.arc = 0;
+        state.slip = 0;
+        state.since = 30 * 1024;
     }
+    const i32 to_x = sc::home_x + around(stand, base, length) * sc::pitch + sc::pitch / 2, to_y = top(stand);
     const i32 hop_time = 92;                                  // 0.09 s
-    if (s.step_serial != state.serial) {
-        state.serial = s.step_serial;
-        state.from_x = state.at_x; state.from_y = state.at_y;
-        state.since = 0;
-        state.arc = on_platform && under.accent ? 14 : 8;
-    }
-    state.at_x = to_x; state.at_y = to_y;
-    state.since = clamp(state.since + dt, 0, 30 * 1024);
-    const bool airborne = !still && run && state.since < hop_time;
-    i32 x = to_x, y = to_y;
+    const bool stepped = here && s.step_serial != state.serial;
+    if (cut || stepped || base != state.base || stand != state.stand) {
+        const i32 moved = cut ? 0 : stepped && length == 1 ? 1 : around(base, state.base, length);
+        const bool beside = !cut && moved >= -ahead_most && moved <= ahead_most;
+        state.gone += static_cast<u32>(moved);
+        state.from_slip = beside ? state.slip + moved * sc::pitch : 0;
+        state.from_x = beside ? state.at_x : to_x;
+        state.from_y = beside ? state.at_y : to_y - 20;
+        state.since = cut && !here ? hop_time : 0;
+        state.arc = pattern.step[stand].accent ? 14 : 8;
+        state.key = chosen;
+        state.base = base;
+        state.stand = stand;
+    } else state.since = clamp(state.since + dt, 0, 30 * 1024);
+    state.serial = s.step_serial;
+    const bool airborne = !still && state.since < hop_time;
+    state.at_x = to_x; state.at_y = to_y; state.slip = 0;
     if (airborne) {
         const i32 u = state.since * 1024 / hop_time;                     // 0..1024 across the hop
         const i32 e = clawd::ease_out(u);
-        x = state.from_x + ((to_x - state.from_x) * e >> 10);
-        y = state.from_y + ((to_y - state.from_y) * e >> 10) - (state.arc * 4 * u / 1024 * (1024 - u) >> 10);
-        x = x / 2 * 2; y = y / 2 * 2;                                    // in steps of 2 px
+        state.at_x = (state.from_x + ((to_x - state.from_x) * e >> 10)) / 2 * 2;
+        state.at_y = (state.from_y + ((to_y - state.from_y) * e >> 10) - (state.arc * 4 * u / 1024 * (1024 - u) >> 10)) / 2 * 2;      // in steps of 2 px
+        // The picture moves in steps of 6 px: it is most of the nodes, and settles a frame sooner so.
+        const i32 left = state.from_slip * (1024 - e) / 1024;
+        state.slip = u == 0 ? left : (left + (left < 0 ? -3 : 3)) / 6 * 6;
     }
+
+    // The map.
+    i32 each = sc::map_wide * 256 / length;
+    if (each > 28 * 256) each = 28 * 256;
+    const i32 size = each >= 14 * 256 ? 2 : 1;
+    for (i32 i = 0; i < steps_most; ++i) {
+        const u32 node = sc::map + static_cast<u32>(i);
+        if (i >= length || pattern.step[i].gate == gate_rest) { hide(frame, node); continue; }
+        const Step& step = pattern.step[i];
+        place(frame, node, (sc::map_x + (i * each >> 8)) * unit, (sc::map_low - (height(step, scale) - low) * sc::map_spread / range) * unit, size * unit,
+              step.accent ? sc::shade_accent : in_sight(around(i, base, length)) ? sc::shade_plain : sc::shade_far, Paint::fill_and_stroke);
+    }
+    for (i32 i = 0; i < 3; ++i) {
+        const u32 node = sc::mark + static_cast<u32>(i);
+        if (16 * (i + 1) < length) place(frame, node, (sc::map_x + (16 * (i + 1) * each >> 8) - 1) * unit, 45 * unit, unit, 0, Paint::keep);
+        else hide(frame, node);
+    }
+    place(frame, sc::here, (sc::map_x + (stand * each >> 8)) * unit, sc::map_floor * unit, size * unit, 0, Paint::keep);
+
+    // The level. A step keeps its nodes while it goes past, so a move only shifts them.
+    for (i32 n = 0; n < sc::slots; ++n) {
+        const i32 k = n - slots_before;
+        i32 i = (base + k) % length;
+        if (i < 0) i += length;
+        const i32 slot = static_cast<i32>((state.gone % static_cast<u32>(sc::slots) + static_cast<u32>(n)) % static_cast<u32>(sc::slots));
+        const Step& step = pattern.step[i];
+        const Step& next = pattern.step[i + 1 < length ? i + 1 : 0];
+        const i32 x = sc::home_x + k * sc::pitch + state.slip, y = top(i);
+        const bool on_screen = x > -sc::pitch && x < 480, shown = on_screen && step.gate != gate_rest;
+        const u32 width = step.gate == gate_short ? 0 : step.gate == gate_half ? 1 : 2;
+        const u32 shade = step.accent ? sc::shade_accent : sc::shade_plain;
+        for (u32 g = 0; g < 3; ++g) {
+            const u32 node = sc::platform + 3 * static_cast<u32>(slot) + g;
+            if (shown && g == width) place(frame, node, x * unit, y * unit, unit, shade, Paint::fill_and_stroke);
+            else hide(frame, node);
+        }
+        if (shown && y + sc::thick + 4 < sc::floor_y) place(frame, sc::stilts + static_cast<u32>(slot), (x + 2) * unit, (y + 2) * unit, unit, 0, Paint::keep);
+        else hide(frame, sc::stilts + static_cast<u32>(slot));
+        if (on_screen && step.gate == gate_rest) place(frame, sc::water + static_cast<u32>(slot), (x + 6) * unit, (sc::floor_y - 7) * unit, unit, 0, Paint::keep);
+        else hide(frame, sc::water + static_cast<u32>(slot));
+        // A slide's stair to the next step, halfway between the two heights.
+        if (shown && step.gate == gate_slide && next.gate != gate_rest)
+            place(frame, sc::link + static_cast<u32>(slot), (x + sc::long_width) * unit, ((y + top(i + 1 < length ? i + 1 : 0)) / 4 * 2) * unit,
+                  unit, shade, Paint::fill_and_stroke);
+        else hide(frame, sc::link + static_cast<u32>(slot));
+        if (on_screen && i == 0) place(frame, sc::post + static_cast<u32>(slot), (x - 5) * unit, sc::post_y * unit, unit, 0, Paint::keep);
+        else hide(frame, sc::post + static_cast<u32>(slot));
+    }
+    if (s.edit) place(frame, sc::cursor, (sc::home_x + state.slip) * unit, (sc::floor_y + 5) * unit, unit, 0, Paint::keep);
+    else hide(frame, sc::cursor);
+
+    // Clawd.
     for (u32 node = sc::body; node < sc::node_count; ++node) {
         const bool open_eye = node >= sc::eye_open && node < sc::eye_shut, shut_eye = node >= sc::eye_shut;
         if ((open_eye && airborne) || (shut_eye && !airborne)) { hide(frame, node); continue; }
-        place(frame, node, x * unit, y * unit, unit, 0, Paint::keep);
+        place(frame, node, state.at_x * unit, state.at_y * unit, unit, 0, Paint::keep);
     }
 }
 }

@@ -10,12 +10,12 @@ builds for the OP-1's processor, but nobody has yet loaded these on a device or 
 
 | Plugin | File | What it is |
 | --- | --- | --- |
-| clawd acid rain | `dist/clawd_acid_rain.op1p` | TB-303 voice with accent and slide lanes and corrosion |
-| clawd 808 bass | `dist/clawd_808_bass.op1p` | Long sine bass with pitch punch, drive and sub |
-| clawd 808 drums | `dist/clawd_808_drums.op1p` | 24-key synthesized drum kit, 808 manner |
-| clawd 909 drums | `dist/clawd_909_drums.op1p` | 24-key synthesized drum kit, 909 manner |
+| clawd acid rain | `dist/clawd_acid_rain.op1p` | TB-303 voice with a sub, drive by pH, and accents and slides that come from the notes |
+| clawd 808 bass | `dist/clawd_808_bass.op1p` | Long sine bass with pitch punch, drive and sub, two octaves under the keys |
+| clawd 808 drums | `dist/clawd_808_drums.op1p` | 24-key synthesized drum kit, 808 manner, with cowbell and five presets |
+| clawd 909 drums | `dist/clawd_909_drums.op1p` | 24-key synthesized drum kit, 909 manner, with five presets |
 | clawd stretch | `dist/clawd_stretch.op1p` | Plays the slot's sample as a tempo-synced loop, stretched or repitched |
-| clawd braids | `dist/clawd_braids.op1p` | Our own oscillator with eight models. Not a port of Braids, which the OP-1 Field and OP-XY versions are |
+| clawd braids | `dist/clawd_braids.op1p` | One oscillator, eight models (not the 47-model Braids port of the Field version) |
 | clawd acid seq | `dist/clawd_acid_seq.op1p` | Sequencer that makes 303-style lines with accents and slides and keeps one on every key |
 | clawd delay | `dist/clawd_delay.op1p` | Effect: clean repeats in time with the tempo |
 | clawd tape echo | `dist/clawd_tape_echo.op1p` | Effect: tape echo in time with the tempo, with repeats that darken and pitch slides |
@@ -39,7 +39,7 @@ patcher. Sounds saved with them stay tied to the old names.
 
 ### Sounds
 
-Each synth has five sounds in [`dist/presets/`](dist/presets/), one folder a synth: the same five, by name, as on the
+Each synth and drum kit has five sounds in [`dist/presets/`](dist/presets/), one folder each: the same five, by name, as on the
 OP-1 Field and the OP-XY. To install them, put the OP-1 in disk mode (**Shift + COM**, then **T3**) and copy the
 folders you want into its `synth` folder. They show in the synth sound list after the OP-1 leaves disk mode. Install
 the plugin first: a sound whose plugin is missing plays op1r's stock engine instead.
@@ -50,6 +50,10 @@ the plugin first: a sound whose plugin is missing plays op1r's stock engine inst
 | `clawd braids` | clawd braids | swarm, bell, fm bass, crushed, clouds (from its own eight models) |
 | `clawd stretch` | clawd stretch | half speed, octave up, one shot, slice, back loop (load a recording first) |
 | `clawd 808 bass` | clawd 808 bass | short thump, dirty, sub only, kick bass, endless |
+| `drums808` | 808 drums | classic, boom, tight, electro, dusty |
+| `drums909` | 909 drums | classic, warehouse, tight, rave, dub |
+
+The drum kits are synth sounds here too, because the kits play from synth mode.
 
 [`tools/make_presets.py`](tools/make_presets.py) writes them, in the file form op1r's own plugins use for theirs. They
 have not been loaded on an OP-1.
@@ -64,14 +68,16 @@ Knobs are blue, green, white, red. "Shift" means hold Shift and turn.
 ### clawd acid rain
 ![clawd acid rain](docs/screens/acidrain.png)
 
-Cutoff, resonance, envelope mod, decay. Shift: accent lane, slide lane (each off / on / auto), pH (7.0 clean to 3.0
-corroded). On auto the rain decides note by note which notes are accented or slide. The voice is op1r's blot (its saw
+Cutoff, resonance, envelope mod, decay. Shift: wave (saw to square), sub (an octave down), pH (7.0 clean to 3.0
+corroded). Accents and slides come from the notes, so there is nothing to set: a note at velocity 120 or more is accented,
+and in mono play mode a note that starts while the last is held slides. acid seq plays both that way. The voice is op1r's blot (its saw
 and its TB-303 filter after Open303).
 
 ### clawd 808 bass
 ![clawd 808 bass](docs/screens/bass808.png)
 
-Punch, decay (0.15 to 20 s), drive, tone. Shift: punch time, click, sub. For slides use the OP-1's mono or legato play
+Punch, decay (0.15 to 20 s), drive, tone. Shift: punch time, click, sub. It plays two octaves under the keys: the lowest
+F at octave 0 is 44 Hz. For slides use the OP-1's mono or legato play
 mode.
 
 ### clawd 808 drums and clawd 909 drums
@@ -79,8 +85,10 @@ mode.
 ![clawd 909 drums](docs/screens/drums909.png)
 
 Played from **synth** mode: one drum per key, starting at the lowest F and repeating every two octaves. Tune, decay,
-tone, snap. Closed hats cut open hats. Give the sound full sustain and a long release in the OP-1's envelope, or a
-short key press cuts the drum off. The key lists are at the top of
+tone, snap. Closed hats cut open hats. The 808 has its cowbell on the fourteenth key. Its page shows all 15 pieces, and
+Clawd dashes to the one you play and hits it. The quickest start is one of the five sounds in
+[`dist/presets/`](dist/presets/), which have the right envelope. On a sound of your own, set full sustain and a long
+release in the OP-1's envelope, or a short key press cuts the drum off. The key lists are at the top of
 [`drums808.c`](plugins/drums808/drums808.c) and [`drums909.c`](plugins/drums909/drums909.c).
 
 ### clawd stretch
@@ -94,8 +102,10 @@ the firmware's own peak data for the recording.
 ### clawd braids
 ![clawd braids](docs/screens/macroosc.png)
 
-Model, timbre, color, tone. Models: saw sq, super, sync, fold, fm, vowel, pluck, noise. This is our own oscillator, not a
-port of Braids. What timbre and color do in each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c).
+Model, timbre, color, tone. Models: saw sq, super, sync, fold, fm, vowel, pluck, noise. What timbre and color do in
+each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c). Clawd stands between two paisley ornaments
+after the art printed on Mutable Instruments' Braids module. The model shapes the wave that runs round inside them, timbre
+raises its overtones, color adds a second wave and tone lights the lace.
 
 ### clawd acid seq
 ![clawd acid seq](docs/screens/acidseq.png)
@@ -104,8 +114,10 @@ It works like the OP-1's finger sequencer: **each of the 24 keys holds a line of
 plays. Press another key and the line changes to that key's; let it go with the first still down and the first is
 back; let go of every key and it stops. A new unit has a different line on every key.
 
-- **Blue encoder press**: a new line in the chosen key. With **shift**: a new line in every key.
-- **Any other encoder press**: the next page.
+- **Red encoder press**: a new line in the chosen key.
+- **White encoder press**: the line this key had before, up to five back.
+- **Blue encoder press**: undo your last change, up to five back. With **shift**: a new line in every key.
+- **Green encoder press**: the next page.
 - **Shift + a key**: choose that key for the knobs without playing it (with play set to latch, it stops the line).
 
 | Page | Blue | Green | White | Red |
@@ -131,9 +143,9 @@ From 17 on, the eight types of a family differ in rhythm and in how many steps t
 
 **Change** says when another key's line takes over: on the next step at the same place in the bar, when the line
 playing ends its round, or on the next step from its first step. The keys choose lines, so they no longer sound
-their own notes or set the root unless root is "key". The screen shows the 24 keys along the top (chosen key
-orange, playing key white) over the chosen key's line, sixteen steps at a time: in a longer line it follows the ones
-playing and names them at the top right. Accented notes are sent at full velocity and slides are
+their own notes or set the root unless root is "key". The screen shows a map of the chosen key's whole
+line along the top, up to 64 steps, over the line close up, which goes past Clawd as it plays; a dashed post stands
+where the line begins. The top right names the chosen key, and the key playing when it is another. Accented notes are sent at full velocity and slides are
 tied notes, so with acid rain they come out as 303 accents and slides. Settings and lines are not saved
 across a restart; a line is fixed by its number, so it can be dialled in again. The numbers give other lines than in the first version,
 which had one kind of line: they now come from the same generator as on the OP-1 Field and the OP-XY.
@@ -156,11 +168,17 @@ Time, feedback (to 95 %), spread, mix. Time steps through 1/32, 1/16t, 1/16, 1/8
 1/2 (t triplet, . dotted), one a click. Spread only works on the master, where the repeats bounce left and right.
 The longest time is 2 s on a synth or drum and 1 s on the master; a note length longer than that is halved.
 
+Clawd shouts across a canyon when a sound comes in, and the walls light up and answer as the repeats sound, dimmer by
+the feedback. On the master, spread sets how far apart the walls stand.
+
 ### clawd tape echo
 ![clawd tape echo](docs/screens/tapeecho.png)
 
 Time, feedback (to 98 %), tone, mix. Each repeat passes the tone filter (low: darker, high: thinner) and a soft clip.
 Turning time slides the pitch like a tape machine, and the speed wanders a little by itself.
+
+Clawd stands on a heap of tape spilled from the machine. Every sound throws Clawd up and runs down the tape as a bright
+bulge, one coil a repeat. More feedback makes a deeper heap, and tone colours the tape.
 
 ### clawd spew
 ![clawd spew](docs/screens/spew.png)
@@ -186,6 +204,7 @@ python3 build.py build      # the plugin files, into out/plugins/
 ```
 
 Needs Linux with Python 3, gcc, and `pip install pyelftools pycairo numpy`. GitHub Actions runs the same steps.
+[`tools/film.py`](tools/film.py) films the pages into the GIFs of the web page.
 
 ## Licence and credits
 

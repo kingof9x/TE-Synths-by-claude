@@ -6,11 +6,13 @@ extern volatile uint8_t dk_last;
 extern volatile uint32_t dk_hits;
 #define ENGINE ENGINE_drums808
 #define SCREEN SCREEN_drums808
+#define DKT_SHOTS 8
 #include "../../common/drumkit_test.h"
 
 int main(int argc, char **argv)
 {
-    static const char *labels[4] = { "kick", "snare: left stick down", "open hat: plate lifted", "cymbal, all knobs max" };
-    static const int keys[4] = { 0, 2, 9, 11 };
+    static const char *labels[DKT_SHOTS] = { "kick", "snare: left stick down", "open hat: plate lifted", "cowbell", "claves", "low tom", "high conga",
+                                             "cymbal, all knobs max" };
+    static const int keys[DKT_SHOTS] = { 0, 2, 9, 13, 15, 6, 16, 11 };
     return dkt_run(argc, argv, labels, keys);
 }

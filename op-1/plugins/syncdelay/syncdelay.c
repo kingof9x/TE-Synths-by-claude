@@ -1,4 +1,4 @@
-/* "sync delay" for the original OP-1 (op1r plugin): clean repeats in time with the OP-1's tempo.
+/* "clawd delay" for the original OP-1 (op1r plugin): clean repeats in time with the OP-1's tempo.
  *   blue   time: 1/32, 1/16t, 1/16, 1/8t, 1/16., 1/8, 1/4t, 1/8., 1/4, 1/4., 1/2 of a beat's tempo, one a click
  *          (t a triplet, . dotted). A new time fades in over 12 ms: no click, no pitch slide
  *   green  feedback: 0 .. 95 %
@@ -57,11 +57,52 @@ static void sd_render_stereo(int pos, int16_t *l, int16_t *r, const int16_t *p) 
 const op1_fx_t FX_syncdelay = { sd_init, sd_render, { OP1_PRESS_LIST(FXC_LENGTHS), OP1_PRESS_NONE, OP1_PRESS_NONE, OP1_PRESS_NONE },
                                 sd_render_stereo };
 
-/* ---- the screen (GUI thread): Clawd claps, and its echoes stand in a row to the right: one small Clawd a repeat,
- * as far apart as the time is long, each dimmer by the feedback; on the master the left repeats stand above and
- * the right ones below as far as the spread. Clawd claps when a sound comes in, and each echo hops when its repeat
- * sounds. ---- */
+/* ---- the screen (GUI thread): Clawd stands on a pillar of rock in a canyon at night and shouts HEY whenever a sound
+ * comes in. The voice crosses to the left wall in the time the delay takes, and the rock lights up around where it lands
+ * as the repeat sounds; then it crosses to the right wall, and so on, dimmer by the feedback. On the master the
+ * spread is how far apart the walls stand; elsewhere the effect is mono and they stand close. ---- */
 static fx_ear sd_ear;
+
+enum { SD_WALLS = 3, SD_TOP = 20, SD_FLOOR = 95, SD_SOUTH = 108 };
+static struct {
+    int middle, near[SD_WALLS], edge[SD_WALLS][2], grain[SD_WALLS][2], lit[2], ring[2], flash[2], moon_x, y;
+} sd_canyon;
+
+/* the walls' edges on this row, from the middle: three a side, each further back and higher than the one before */
+static void sd_row(int y)
+{
+    const int q = y - SD_TOP;
+    sd_canyon.y = y;
+    for (int n = 0; n < SD_WALLS; n++)
+        for (int e = 0; e < 2; e++) {
+            const int wave = fx_sin(q * 59 + n * 2608 + e * 1304), step = (int)cw_hash((unsigned)(q / 9 + n * 31), (unsigned)e + 7u) - 128;
+            sd_canyon.edge[n][e] = sd_canyon.near[n] + wave * (n * 7 - 5) / 256 + step * (12 - 2 * n) / 256 - (q - 30) / 6;
+            sd_canyon.grain[n][e] = (int)cw_hash((unsigned)(q / 6 + n * 9), (unsigned)e) * (n < 2 ? 40 : 20) / 256;
+        }
+}
+static int sd_dot(int x)
+{
+    static const int16_t base[SD_WALLS] = { 84, 58, 36 }, rim[SD_WALLS] = { 100, 66, 34 }, slope[SD_WALLS] = { 22, 25, 29 }, glow_of[SD_WALLS] = { 256, 180, 100 };
+    const int e = x > sd_canyon.middle, dx = e ? x - sd_canyon.middle : sd_canyon.middle - x, y = sd_canyon.y;
+    for (int n = 0; n < SD_WALLS; n++) {
+        const int depth = dx - sd_canyon.edge[n][e];
+        if (depth <= 0 || (n && y < SD_TOP - 14 + n * 14 + (int)cw_hash((unsigned)(x / 13 + n * 50), 2u) * 12 / 256)) continue;
+        const int edge = 256 - depth * slope[n];
+        int v = base[n] * fx_held(256 - depth * 3 / 2, 40, 256) / 256 + sd_canyon.grain[n][e] + (edge > 0 ? edge * rim[n] / 256 : 0);
+        if (sd_canyon.lit[e]) {
+            const int off = fx_size(fx_far(depth, (y - (SD_FLOOR - 20)) * 4 / 5) - sd_canyon.ring[e]);
+            int glow = off < 17 ? (17 - off) * 15 * sd_canyon.lit[e] / 256 : 0;
+            if (depth < 11) glow += sd_canyon.flash[e];
+            v += glow * glow_of[n] / 256;
+            if (v > 230 && n == 0 && sd_canyon.lit[e] > 100) return 256 | FX_TINT;
+        }
+        return fx_held(v, 0, 256);
+    }
+    const int mx = x - sd_canyon.moon_x, my = y - 38;
+    if (mx * mx + my * my < 14 * 14) return 240;                                              /* the moon */
+    if (y >= SD_FLOOR) return 0;
+    return cw_hash((unsigned)x, (unsigned)y) > 249 ? 60 : fx_held(84 - 2 * fx_far(mx, my) + 28, 0, 50);   /* a star, or its glow */
+}
 
 static void sd_screen_init(void *scr) { (void)scr; fx_sends_register(&FX_syncdelay); }
 
@@ -79,25 +120,83 @@ static void sd_screen_update(void *scr, int dt)
     op1_screen_draw(scr, dt);
     void *r = op1_raster();
 
-    fx_floor(r);
-    const int apart = 32 + ((ticks * 60) >> 8), rise = pos == OP1_FX_MASTER ? (15 * k[2]) >> 15 : 0;
-    if (rise > 1) { cw_str(r, 311, 56 - rise, "L", 1, CW_DIM); cw_str(r, 311, 56 + rise, "R", 1, CW_DIM); }
-    int level = 9830 + ((22937 * k[3]) >> 15);
-    for (int n = 0; n < 8; n++) {
-        const int x = 104 + n * apart;
-        if (x + 28 > 308 || level < 1000) break;
-        int up = 0;
-        for (int q = 0; q < FX_STARTS; q++) {
-            const uint32_t age = sd_ear.ms - sd_ear.at[q], due = (uint32_t)(n + 1) * every;
-            if (sd_ear.at[q] && age >= due && age < due + 140u) up = 3;
+    /* where each sound's voice is now: how many crossings it has behind it, how far it is on this one, how strong */
+    struct { int trip, on, strong; uint32_t age; } voice[FX_STARTS];
+    int voices = 0;
+    uint32_t landed[2] = { 99999u, 99999u };
+    const uint32_t ms = sd_ear.ms;
+    sd_canyon.lit[0] = sd_canyon.lit[1] = 0;
+    for (int q = 0; q < FX_STARTS; q++) {
+        if (!sd_ear.at[q]) continue;
+        uint32_t age = ms - sd_ear.at[q];
+        int level = 9830 + ((22937 * k[3]) >> 15);              /* the first repeat as loud as the mix lets it */
+        for (int trip = 0; trip < 24 && level > 2000; trip++) {
+            if (age < every) {
+                voice[voices].trip = trip;
+                voice[voices].on = (int)(age * 256u / every);
+                voice[voices].strong = level >> 7;
+                voice[voices++].age = age;
+                const int side = trip & 1 ? 0 : 1;
+                if (trip && age < landed[side]) { landed[side] = age; sd_canyon.lit[side] = level >> 7; }
+                break;
+            }
+            age -= every;
+            if (trip) level = (level * feedback) >> 15;
         }
-        fx_small(r, x, 52 + (n & 1 ? rise : -rise), 2, shade[level > 22000 ? 0 : level > 11000 ? 1 : level > 5500 ? 2 : 3], up);
-        level = (level * feedback) >> 15;
     }
+    /* the canyon */
+    const int spread = pos == OP1_FX_MASTER ? k[2] : 9000, half = 50 + ((spread * 74) >> 15), sway = fx_sin(fx_turn(ms, 2600));
+    const int middle = 160 + sway * 4 / 256;
+    sd_canyon.middle = middle;
+    sd_canyon.moon_x = middle - sway * 6 / 256 + fx_held(half * 5 / 8, 0, 40);
+    for (int n = 0; n < SD_WALLS; n++) sd_canyon.near[n] = half - half * n / 4;
+    for (int e = 0; e < 2; e++) {
+        const int age = (int)landed[e], strong = sd_canyon.lit[e];
+        if (landed[e] >= 700u) { sd_canyon.lit[e] = 0; continue; }
+        sd_canyon.lit[e] = strong * (700 - age) / 540;          /* 1.3 of it at first, none after 0.7 s */
+        sd_canyon.ring[e] = age / 9;
+        sd_canyon.flash[e] = age < 150 ? strong * (150 - age) / 200 : 0;
+    }
+    fx_dots(r, 0, 320, SD_TOP, SD_SOUTH, sd_row, sd_dot);
+    /* mist on its floor */
+    for (int m = 0; m < 2; m++)
+        for (int x = 0; x < 312; x += 12) {
+            const int v = fx_sin(x * 41 + fx_turn(ms, 1500u - (unsigned)m * 300u) + m * 2608) + fx_sin(x * 101 - fx_turn(ms, 2100u));
+            if (v > 80) cw_box(r, x, SD_FLOOR + 5 + m * 5, v > 256 ? 8 : 4, 1, v > 300 ? CW_GREY : CW_DIM);
+        }
+    /* the voices: arcs of dots from wall to wall, and what comes back from the rock */
+    static const uint8_t lead[6] = { 0, 1, 3, 6, 10, 15 };
+    const int reach = half * 9 / 10;
+    for (int n = 0; n < voices; n++) {
+        const int trip = voice[n].trip, toward = trip & 1 ? 1 : -1, from = trip ? -toward * reach : 0, to = toward * reach;
+        for (int j = 0; j < 2; j++) {
+            const int on = voice[n].on - j * 24;
+            if (on < 0) continue;
+            const int x = middle + from + (to - from) * on / 256, strong = voice[n].strong * (3 - j) / 3, z = strong > 110 ? 3 : 2, step = 4 + on / 100;
+            for (int h = -5; h <= 5; h++) cw_box(r, x - toward * lead[h < 0 ? -h : h], SD_FLOOR - 21 + h * step, z, z, fx_grey(strong));
+        }
+        if (trip && voice[n].age < 500u) {
+            const int strong = voice[n].strong, z = strong > 100 ? 2 : 1, w = 17 * z, late = (int)voice[n].age;
+            const int x = fx_held((trip & 1 ? middle - half : middle + half) - w / 2, 4, 314 - w), y = 60 - trip % 3 * 9 - 14 * cw_ease_out2(late * 65) / 32767;
+            cw_box(r, x - 2, y - 1, w + 4, 7 * z + 2, CW_BLACK);
+            cw_str(r, x, y, "hey", z, late < 80 ? CW_WHITE : fx_grey(strong - late / 8));
+        }
+    }
+    /* the pillar, and Clawd on it */
+    for (int y = SD_FLOOR, row = 0; row < 3; y += 4, row++)
+        for (int x = -25, c = 0; x < 25; x += 6, c++)
+            cw_box(r, middle + x + (row & 1) * 2, y, 5, 3, row == 0 ? FX_LIGHT : cw_hash((unsigned)c, (unsigned)row) > 140 ? CW_GREY : CW_DIM);
     cw_pose p = { 0 };
-    p.eyes = (int8_t)(since < 140u ? CW_EYES_HAPPY : cw_blink(sd_ear.ms / 16) ? CW_EYES_SHUT : CW_EYES_OPEN);
-    if (since < 140u) p.arm_l = p.arm_r = 2;               /* a clap */
-    cw_clawd(r, 24, 58, 4, &p);
+    const int shout = since < 260u;
+    p.eyes = (int8_t)(shout || cw_blink(ms / 16) ? CW_EYES_SHUT : CW_EYES_OPEN);
+    if (shout) { p.arm_l = p.arm_r = 3; p.squash = (int8_t)((260u - since) / 130u); }
+    else if (landed[0] < 700u || landed[1] < 700u) p.lean = p.look = landed[0] < landed[1] ? -1 : 1;     /* it looks where the echo came from */
+    cw_clawd(r, middle - 18, SD_FLOOR - 30, 3, &p);
+    if (shout) {
+        cw_box(r, middle - 5, SD_FLOOR - 15, 10, 8, CW_BLACK);
+        cw_box(r, middle - 19, SD_FLOOR - 52 - (int)since / 40, 38, 18, CW_BLACK);
+        cw_str_mid(r, middle, SD_FLOOR - 50 - (int)since / 40, "HEY", 2, CW_WHITE);
+    }
 
     char val[4][16];
     cw_put(val[0], fxc_length_name[length]);

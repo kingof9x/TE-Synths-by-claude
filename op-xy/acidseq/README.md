@@ -13,10 +13,12 @@ instrument. The line generator is the one in our OP-1 Field and original OP-1 ac
 - **A note in the track's own pattern acts like a held key.** Record or draw long notes into the track and the
   OP-XY's sequencer chains the patterns into a song, in time with everything else.
 - **Shift + a key** chooses that key for the encoders without playing it.
-- **Shift + minus** makes a new line in the chosen key (in every key with *new* set to *all*).
+- **Press an encoder**: the first undoes your last change (up to five back), the second changes page, the third brings
+  back the line this key had before (up to five back) and the fourth makes a new line in the chosen key.
+- **Shift + minus** makes a new line too, in every key with *new* set to *all*.
 - **Shift + plus** opens and closes the edit view.
 
-Press an encoder to change between the two pages; hold Shift for the row under each.
+Press the second encoder to change between the two pages; hold Shift for the row under each.
 
 | Page | Encoder 1 | Encoder 2 | Encoder 3 | Encoder 4 |
 | --- | --- | --- | --- | --- |
@@ -57,12 +59,13 @@ A player can only start and stop notes on the track's instrument, so:
 
 ## The screen
 
-The chosen key's pattern is a level. Every step is a platform: higher for a higher note, wider for a longer one,
-white for an accent, with a stair to the next where it slides. Clawd hops from step to step as the line plays (a
-bigger hop on an accent) and walks the ground when the key playing is not the one shown. The strip above is the 24
-keys: orange for the chosen one, underlined for the one playing. A line of more than 16 steps shows the 16 playing, and the
-text at the bottom says which (`17-32`). The header follows what the encoders do. Nothing
-moves at rest.
+The chosen key's pattern is a level that goes past Clawd as the line plays. Every step is a platform: higher for a higher note, wider for a longer one,
+white for an accent, on dashed stilts, with a stair to the next where it slides; a rest is water. Behind it stand a
+skyline in halftone dots and stars, as on the two OP-1 screens, but still, to keep the redraw small. Clawd hops from step to step (a
+bigger hop on an accent). The line's end is joined to its start, where a post stands. The strip above is a map of the
+whole line, up to 64 steps, with a line every 16 and an orange mark under Clawd's step. In the edit view the picture
+follows the cursor. The text at the bottom names the chosen key, and the key playing when it is another. The header
+follows what the encoders do. Nothing moves at rest.
 
 ## Putting it on an OP-XY
 

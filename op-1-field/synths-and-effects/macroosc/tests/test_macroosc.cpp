@@ -67,6 +67,34 @@ int main(int argc, char** argv) {
             host_paint_file = 0;
         }
     }
+    {   // the page while notes play and the knobs turn: 150 pictures, 40 ms apart
+        static unsigned char memory[10240] __attribute__((aligned(32)));
+        static const int LINE[8] = {48, 60, 55, 51, 48, 63, 58, 46}, MODEL_AT[5] = {0, 3, 14, 22, 31};
+        int out[128];
+        bool fresh = true;
+        for (int k = 0; k < 150; ++k) {
+            int* v = host_values[0];
+            const double turn = k / 150.0 * 6.2831853;
+            v[0] = MODEL_AT[k / 30];
+            v[1] = (int)(16384 - 14000 * cos(turn * 2));
+            v[2] = (int)(16384 - 14000 * cos(turn * 3));
+            v[3] = k > 90 && k < 120 ? 22000 : 0;
+            v[4] = 2979; v[5] = v[6] = 32767; v[7] = 6000;
+            for (int b = 0; b < 28; ++b) {
+                Op1fVoiceBlock blk = {52, 0, 0, 128, 88200, out, v, host_step(LINE[(k / 10) & 7]), 100 << 24, 0, 0, 0, memory};
+                if (fresh) { blk.events |= OP1F_VOICE_FRESH; fresh = false; }
+                if (b == 0 && k % 10 == 0) blk.events |= OP1F_VOICE_BEGINS;
+                macroosc_render(&blk);
+            }
+            char name[32];
+            snprintf(name, sizeof name, "/macroosc_film_%03d.page", k);
+            host_paint_file = fopen((dir + name).c_str(), "w");
+            Op1fFrame fr = {40, 1, 20000u + (unsigned)k * 40u, 0, 0, 0, 0, &op1f_card_clawd_braids, 0, (void*)1};
+            macroosc_frame(&fr);
+            fclose(host_paint_file);
+            host_paint_file = 0;
+        }
+    }
     {
         Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_braids, 0, (void*)1};
         host_check_page(macroosc_frame, fr, 400, 900, "macroosc");

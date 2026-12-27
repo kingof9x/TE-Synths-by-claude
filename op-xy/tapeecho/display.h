@@ -11,6 +11,7 @@ struct DisplayState {
     fxpage::Heard heard;
     fxpage::Hits hits;
     clawd::Lean lean;
-    opxy::i32 angle;        // the reels', tenths of a degree
+    opxy::i32 angle;        // the clock everything sways by: 1024 a second while the tape sounds
+    opxy::u32 turn;         // which half of the coils moves this frame
 };
 }

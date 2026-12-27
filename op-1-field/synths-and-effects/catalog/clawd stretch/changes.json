@@ -1,11 +1,19 @@
 {
   "changes": [
     {
-      "version": 3,
+      "version": 4,
       "date": "2026-12-27",
       "items": [
         "New name: clawd stretch.",
         "Five sounds in its folder: half speed, octave up, one shot, slice, back loop."
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "Louder, by about 9 dB.",
+        "The line \"timestretch sample drop 1\" no longer shows at the top of the screen."
       ]
     },
     {

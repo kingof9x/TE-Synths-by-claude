@@ -6,9 +6,9 @@ engine list (**shift + T1** on a drum sound), beside the unit's own engines.
 
 | Folder | Engine | What it is |
 | --- | --- | --- |
-| [acidrain](acidrain) | acid rain | A TB-303 voice (Open303, from Acid Rain for the OP-XY), with accent and slide. Its page is Clawd in the rain under a smiley umbrella |
-| [macroosc](macroosc) | macro osc | Mutable Instruments Braids' 47 models (Macro Osc for the OP-XY), with FM, bits, rate and drift |
-| [timestretch](timestretch) | timestretch | Plays a clip lifted from the tape: like a tape, or timestretched to the project tempo |
+| [acidrain](acidrain) | clawd acid rain | A TB-303 voice (Open303, from Acid Rain for the OP-XY), with accent and slide. Its page is Clawd in the rain under a smiley umbrella |
+| [macroosc](macroosc) | clawd macro osc | Mutable Instruments Braids' 47 models (Macro Osc for the OP-XY), with FM, bits, rate and drift |
+| [timestretch](timestretch) | clawd stretch | Plays a clip lifted from the tape: like a tape, or timestretched to the project tempo |
 | [playloopkit](playloopkit) | playloop kit | A drum kit: 24 synthesized drums in the style of PlayLoop FM, with crush kept per key. Not yet tried on a unit |
 
 Each folder's README lists its knobs and where it came from.
@@ -19,9 +19,9 @@ Three effects in time with the tempo, in the unit's effect lists (**shift + T3**
 
 | Folder | Effect | What it is |
 | --- | --- | --- |
-| [syncdelay](syncdelay) | sync delay | Clean repeats that bounce left and right |
-| [tapeecho](tapeecho) | tape echo | A tape echo: repeats that darken, pitch slides, a little wobble |
-| [spew](spew) | spew | A glitch delay that jumps on every step to a metallic ring or a stutter |
+| [syncdelay](syncdelay) | clawd syncdelay | Clean repeats that bounce left and right |
+| [tapeecho](tapeecho) | clawd tape echo | A tape echo: repeats that darken, pitch slides, a little wobble |
+| [spew](spew) | clawd spew | A glitch delay that jumps on every step to a metallic ring or a stutter |
 
 Their sound code is `common/fxcore.h`, shared with the original OP-1 and OP-XY builds in
 [`op-1`](../../op-1) and [`op-xy`](../../op-xy).

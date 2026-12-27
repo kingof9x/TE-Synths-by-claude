@@ -12,25 +12,9 @@ open-field's [catalog guide](https://github.com/LaP0573/open-field/blob/main/doc
 | `make_icons.py` | Makes the pictures again from each `screen.png` (`python3 catalog/make_icons.py`, needs Pillow) |
 | [`../packs/`](../packs) | The built `.pack` files the entries point at |
 
-The packs here: acidrain, macroosc, timestretch, syncdelay, tapeecho, spew.
+The packs here: clawd acid rain, clawd macro osc, clawd stretch, clawd syncdelay, clawd tape echo and clawd spew.
 
-## Before sending them in
-
-1. **Try each pack on an OP-1 Field.** None has run on a unit yet. open-field asks every author to say what was
-   tested on hardware, and its reviewer tests on a unit too. Each manual carries a "not yet tried" note: take it out
-   of a manual once its pack works.
-2. **Merge this to `main`.** The entries follow `main`, so the install page reads the pack, picture, manual and notes
-   from there. Nothing can be listed from a branch that is not merged.
-3. Check the entries against the packs, from a copy of open-field:
-
-   ```
-   cp <this repo>/catalog/entries/*.json <open-field>/catalog/packs/
-   python -I tools/catalog_check.py --files <this repo>/packs
-   ```
-
-   Every entry should say `ok`. (They did on 26 December 2026, against open-field as it stood that day.)
-4. Open one pull request on [LaP0573/open-field](https://github.com/LaP0573/open-field) for each pack, adding only
-   `catalog/packs/<pack>.json`. Say what the pack does, what you tested on your unit and that the source is here.
+How to send them in: [SUBMITTING.md](../../SUBMITTING.md).
 
 ## What the entries say
 
@@ -38,7 +22,7 @@ The packs here: acidrain, macroosc, timestretch, syncdelay, tapeecho, spew.
   That fits a pack that is new on hardware. Take the line out (and `report`) in a later pull request to go stable.
 - `"follow": "main"`: a new `.pack` pushed to `main` with a higher version reaches owners with no pull request there.
   Add a note for the version to the pack's `changes.json` in the same push.
-- `timestretch` is AGPL-3.0-only: say so in its pull request.
+- `clawd stretch` is AGPL-3.0-only: say so in its pull request.
 
 ## Keeping `packs/` right
 

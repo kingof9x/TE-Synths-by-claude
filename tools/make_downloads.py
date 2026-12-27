@@ -41,7 +41,10 @@ keep its steps for going back to the stock firmware at hand.
 3. Restart the unit.
 4. Synths: shift + T1 on a synth sound. Drums: shift + T1 on a drum sound that
    uses the drum sampler. Effects: shift + T3 on a sound, or the master's
-   effect on the mixer. acid seq: the synth sequencer list.
+   effect on the mixer. clawd-acid-seq: the synth sequencer list.
+5. Every name starts with clawd. Older packs without it (acidrain.pack and so
+   on) are other packs to the unit: delete them from packs/ in disk mode.
+   Sounds saved with them stay tied to the old names.
 The effects' track sends need open-field base 71 or later, the drum kits base
 63, timestretch base 39.
 """,
@@ -56,7 +59,7 @@ the stock firmware can be put back.
 2. Press Connect OP-1. In section 3, under "Own plugin files", choose the
    .op1p files.
 3. The OP-1 asks before anything changes: T1 restarts and applies, T2 cancels.
-4. Synths and drums: shift + T1 on a synth slot. acid seq: the sequencer list.
+4. Synths and drums: shift + T1 on a synth slot. clawd acid seq: the sequencer list.
    Effects: a sound's effect list or the master's.
 Sounds: in disk mode, copy the folders in presets/ into the OP-1's synth folder.
 """,

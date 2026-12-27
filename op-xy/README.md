@@ -6,16 +6,16 @@ and what each one does on the screen). Pictures of the screens are in [pictures]
 
 | Folder | Kind | What it is |
 | --- | --- | --- |
-| [acidrain](acidrain) | synth | Acid Rain (TB-303 voice) with a new screen, sound unchanged (see below) |
-| [macroosc](macroosc) | synth | Macro Osc (Mutable Instruments Braids) with a new screen, sound unchanged (see below) |
-| [bass808](bass808) | synth | 808 Bass: a long sine bass, port of the original OP-1 808 bass |
-| [drums808](drums808) | drum | 808 Drums: 24 synthesized sounds on 24 keys |
-| [drums909](drums909) | drum | 909 Drums: 24 synthesized sounds on 24 keys |
-| [stretch](stretch) | sample | Stretch: a tempo-following loop on the single sampler, port of the original OP-1 timestretch |
-| [syncdelay](syncdelay) | effect | Sync Delay: tempo-synced ping-pong on a send |
-| [tapeecho](tapeecho) | effect | Tape Echo: tempo-synced tape echo on a send |
-| [spew](spew) | effect | Spew: a glitch delay that jumps on the beat; the send is the punch-in |
-| [acidseq](acidseq) | player | Acid Seq: a note player with a generated 303-style line on every key |
+| [acidrain](acidrain) | synth | Clawd Acid Rain (TB-303 voice) with a new screen, sound unchanged (see below) |
+| [macroosc](macroosc) | synth | Clawd Macro Osc (Mutable Instruments Braids) with a new screen, sound unchanged (see below) |
+| [bass808](bass808) | synth | Clawd 808 Bass: a long sine bass, port of the original OP-1 808 bass |
+| [drums808](drums808) | drum | Clawd 808 Drums: 24 synthesized sounds on 24 keys |
+| [drums909](drums909) | drum | Clawd 909 Drums: 24 synthesized sounds on 24 keys |
+| [stretch](stretch) | sample | Clawd Stretch: a tempo-following loop on the single sampler, port of the original OP-1 timestretch |
+| [syncdelay](syncdelay) | effect | Clawd Syncdelay: tempo-synced ping-pong on a send |
+| [tapeecho](tapeecho) | effect | Clawd Tape Echo: tempo-synced tape echo on a send |
+| [spew](spew) | effect | Clawd Spew: a glitch delay that jumps on the beat; the send is the punch-in |
+| [acidseq](acidseq) | player | Clawd Acid Seq: a note player with a generated 303-style line on every key |
 
 **None of these has run on an OP-XY.** All pass the SDK's machine checks (`sdk.py test`). The SDK's notes on
 [drawing on the device](https://github.com/etcetc000/open-xy/blob/staging/docs/display.md#drawing-on-the-device)
@@ -39,8 +39,8 @@ Both draw correctly in the SDK's browser preview.
 
 Acid Rain, Macro Osc, Stretch and 808 Bass each ship five presets in their `presets` folder: the same five, by
 name, as on the OP-1 Field and the original OP-1. The builder installs them beside the machine's init preset.
-[`tools/make_presets.py`](tools/make_presets.py) writes them from the SDK's own init preset. Acid Rain keeps the six
-presets it came with; its earlier `drizzle` is now `shower`.
+[`tools/make_presets.py`](tools/make_presets.py) writes them from the SDK's own init preset. The six presets Acid Rain came
+with are left out, so every synth has the same five.
 
 ## How the pixel art fits an OP-XY screen
 

@@ -12,27 +12,9 @@ open-field's [catalog guide](https://github.com/LaP0573/open-field/blob/main/doc
 | `make_icons.py` | Makes the pictures again from each `screen.png` (`python3 catalog/make_icons.py`, needs Pillow) |
 | `../bass808`, `../drums808`, `../drums909`, `../seq` | Each holds its built `.pack` file, which its entry points at |
 
-The packs here: 808 bass, 808 drums, drums909 (909 drums) and acid seq.
+The packs here: clawd 808 bass, clawd 808 drums, clawd 909 drums and clawd acid seq.
 
-## Before sending them in
-
-1. **Try each pack on an OP-1 Field.** None has run on a unit yet. open-field asks every author to say what was
-   tested on hardware, and its reviewer tests on a unit too. Each manual carries a "not yet tried" note: take it out
-   of a manual once its pack works.
-2. **Make this repository public.** The install page downloads a pack from its author's public GitHub repository;
-   it cannot read a private one. This repository was private on 26 December 2026.
-3. **Merge this to `main`.** The entries follow `main`, so the install page reads the pack, picture, manual and notes
-   from there. Nothing can be listed from a branch that is not merged.
-4. Check the entries against the packs, from a copy of open-field:
-
-   ```
-   cp <this repo>/catalog/entries/*.json <open-field>/catalog/packs/
-   python -I tools/catalog_check.py --files <a folder holding the four .pack files>
-   ```
-
-   Every entry should say `ok`. (They did on 26 December 2026, against open-field as it stood that day.)
-5. Open one pull request on [LaP0573/open-field](https://github.com/LaP0573/open-field) for each pack, adding only
-   `catalog/packs/<pack>.json`. Say what the pack does, what you tested on your unit and that the source is here.
+How to send them in: [SUBMITTING.md](../../SUBMITTING.md).
 
 ## What the entries say
 

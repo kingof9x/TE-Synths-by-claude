@@ -58,7 +58,8 @@ A player can only start and stop notes on the track's instrument, so:
 ## The screen
 
 The chosen key's pattern is a level that goes past Clawd as the line plays. Every step is a platform: higher for a higher note, wider for a longer one,
-white for an accent, with a stair to the next where it slides. Clawd hops from step to step (a
+white for an accent, on dashed stilts, with a stair to the next where it slides; a rest is water. Behind it stand a
+skyline in halftone dots and stars, as on the two OP-1 screens, but still, to keep the redraw small. Clawd hops from step to step (a
 bigger hop on an accent). The line's end is joined to its start, where a post stands. The strip above is a map of the
 whole line, up to 64 steps, with a line every 16 and an orange mark under Clawd's step. In the edit view the picture
 follows the cursor. The text at the bottom names the chosen key, and the key playing when it is another. The header

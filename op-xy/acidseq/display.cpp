@@ -3,7 +3,8 @@
 // The chosen key's pattern as a level that goes past Clawd as the line plays.
 //
 // Every step is a platform: higher for a higher note, wider for a longer note, white for an
-// accent; a slide reaches the next step by a stair, a rest has none. The step that plays comes
+// accent; it stands on dashed stilts (the artwork's black bars cut them), a slide reaches the
+// next step by a stair, and a rest is water. The step that plays comes
 // to Clawd's place and he lands on it, higher for an accent. The loop's end is joined to its
 // start, where a post stands. In "rand" he leaps about the steps in sight, and the picture moves
 // only when a leap goes out of it. In the edit view the picture follows the cursor. Above, a map
@@ -173,8 +174,10 @@ inline void display(DisplayState& state, const State& player, const opxy::player
         const i32 u = state.since * 1024 / hop_time;                     // 0..1024 across the hop
         const i32 e = clawd::ease_out(u);
         state.at_x = (state.from_x + ((to_x - state.from_x) * e >> 10)) / 2 * 2;
-        state.at_y = (state.from_y + ((to_y - state.from_y) * e >> 10) - (state.arc * 4 * u / 1024 * (1024 - u) >> 10)) / 2 * 2;
-        state.slip = (state.from_slip * (1024 - e) >> 10) / 2 * 2;       // in steps of 2 px
+        state.at_y = (state.from_y + ((to_y - state.from_y) * e >> 10) - (state.arc * 4 * u / 1024 * (1024 - u) >> 10)) / 2 * 2;      // in steps of 2 px
+        // The picture moves in steps of 6 px: it is most of the nodes, and settles a frame sooner so.
+        const i32 left = state.from_slip * (1024 - e) / 1024;
+        state.slip = u == 0 ? left : (left + (left < 0 ? -3 : 3)) / 6 * 6;
     }
 
     // The map.
@@ -212,6 +215,10 @@ inline void display(DisplayState& state, const State& player, const opxy::player
             if (shown && g == width) place(frame, node, x * unit, y * unit, unit, shade, Paint::fill_and_stroke);
             else hide(frame, node);
         }
+        if (shown && y + sc::thick + 4 < sc::floor_y) place(frame, sc::stilts + static_cast<u32>(slot), (x + 2) * unit, (y + 2) * unit, unit, 0, Paint::keep);
+        else hide(frame, sc::stilts + static_cast<u32>(slot));
+        if (on_screen && step.gate == gate_rest) place(frame, sc::water + static_cast<u32>(slot), (x + 6) * unit, (sc::floor_y - 7) * unit, unit, 0, Paint::keep);
+        else hide(frame, sc::water + static_cast<u32>(slot));
         // A slide's stair to the next step, halfway between the two heights.
         if (shown && step.gate == gate_slide && next.gate != gate_rest)
             place(frame, sc::link + static_cast<u32>(slot), (x + sc::long_width) * unit, ((y + top(i + 1 < length ? i + 1 : 0)) / 4 * 2) * unit,

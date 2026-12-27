@@ -4,8 +4,9 @@
  *   Hold a key and its line plays. Press another key and the line changes to that key's; let it go with the first
  *   still down and the first key's line is back; let go of every key and it stops. With play set to latch a tap
  *   starts a line and shift + a key stops it. Shift + a key in hold mode chooses the key for the knobs, silently.
- * Press the blue encoder for a new line in the chosen key (with shift: in every key), any other encoder for the next
- * of four pages:
+ * Press the red encoder for a new line in the chosen key, the white one for the line it had before (up to five back),
+ * and the blue one to undo the last change, a turn or a press (up to five; with shift: a new line in every key). The
+ * green encoder's press turns to the next of four pages:
  *   make    blue type 1..64   green density 0..100 %   white steps 1..64   red octaves (0, 0/+1, -1/+1, 0/+2, -1/+2)
  *           these four are the chosen key's own
  *   feel    blue accent 0..100   green slide 0..100 (how many; 50 is the type's own)   white gate 10..200 %
@@ -26,7 +27,8 @@
 #include "../../common/clawd.h"
 #include "../../common/acidgen.h"
 
-enum { AQ_STEPS = AG_STEPS, AQ_VIEW = 16, AQ_KEYS = 24, AQ_PAGES = 4, AQ_SCALES = 7, AQ_NONE = 0xFF, AQ_TIED = 0xFFFF };
+enum { AQ_STEPS = AG_STEPS, AQ_VIEW = 16, AQ_KEYS = 24, AQ_PAGES = 4, AQ_SCALES = 7, AQ_NONE = 0xFF, AQ_TIED = 0xFFFF,
+       AQ_KEPT = 5 /* changes to undo, lines a key goes back to */, AQ_TURN_FRAMES = 40 /* a rest this long ends a turn */ };
 enum { AQ_CHANGE_STEP, AQ_CHANGE_BAR, AQ_CHANGE_START };
 static const uint8_t aq_rate_ticks[3] = { 48, 24, 12 };              /* 1/8 1/16 1/32 at 96 ticks per beat */
 static const uint8_t aq_auto_bars[5] = { 0, 1, 2, 4, 8 };
@@ -48,13 +50,17 @@ typedef struct {                          /* a line, made from a key and the set
     int8_t  semi[AQ_STEPS];               /* semitones above the root */
     uint8_t gate[AQ_STEPS], acc[AQ_STEPS];  /* AG_REST to AG_SLIDE; accented */
 } aq_line_t;
-typedef struct {
-    aq_key_t keys[AQ_KEYS];
-    /* settings for every key */
+typedef struct {                          /* settings for every key */
     uint8_t accent, slide, gate, swing;   /* % */
     uint8_t root, rate, scale;            /* root: 0 the key held, 1..12 = C2..B2 */
     int8_t  trans;
-    uint8_t change, autob, latch, chosen; /* chosen: the key the knobs and the screen are on */
+    uint8_t change, autob, latch;
+} aq_set_t;
+typedef struct { aq_key_t keys[AQ_KEYS]; aq_set_t set; } aq_moment_t;       /* what undo goes back to */
+typedef struct {
+    aq_key_t keys[AQ_KEYS];
+    aq_set_t set;
+    uint8_t chosen;                       /* the key the knobs and the screen are on */
     uint8_t page, ready;
     /* keys (UI thread) */
     uint32_t held;                        /* a bit per key held and playing */
@@ -71,6 +77,12 @@ typedef struct {
     uint16_t t, len, bar_steps;           /* ticks since the step started, its length with swing; steps toward auto */
     uint16_t pair_left, left;             /* ticks the pair's second step gets; ticks the note still has (AQ_TIED: to the next) */
     int32_t turn[4];                      /* encoder accumulators: one value per 1024 */
+    /* the last changes (UI thread), the newest last */
+    aq_moment_t undo[AQ_KEPT];
+    aq_key_t before[AQ_KEYS][AQ_KEPT];    /* the lines each key had before the one it has */
+    uint8_t undo_count, before_count[AQ_KEYS];
+    uint8_t turning;                      /* the knob under way (its place + 1): its whole turn is one change */
+    uint32_t turned_at;                   /* the frame it last moved */
 } aq_seq_t;
 static aq_seq_t aq[2];
 static uint32_t aq_frames, aq_clock;
@@ -100,7 +112,7 @@ static aq_seq_t *aq_get(int m)
         for (int k = 0; k < AQ_KEYS; k++) {
             s->keys[k].line = (uint8_t)(k + 1); s->keys[k].type = 10; s->keys[k].density = 70; s->keys[k].steps = 16; s->keys[k].octaves = 2;
         }
-        s->accent = 50; s->slide = 50; s->gate = 100; s->swing = 50; s->rate = 1; s->root = 1;
+        s->set.accent = 50; s->set.slide = 50; s->set.gate = 100; s->set.swing = 50; s->set.rate = 1; s->set.root = 1;
         s->playing = AQ_NONE; s->step = 0xFF;
         s->ready = 1;
     }
@@ -115,16 +127,16 @@ static void aq_make(const aq_seq_t *s, int key, aq_line_t *l)
     const unsigned seed = 0xac1d0000u + k->line * 0x101u;
     const unsigned notes = ag_mix(seed + AG_SEED_NOTES), accents = ag_mix(seed + AG_SEED_ACCENTS);
     const unsigned gates = ag_mix(seed + AG_SEED_GATES), octaves = ag_mix(seed + AG_SEED_OCTAVES);
-    const int n = aq_scale_len[s->scale];
+    const int n = aq_scale_len[s->set.scale];
     int degree = 0;
     for (int i = 0; i < AQ_STEPS; i++) {
         degree = ag_degree(notes, (unsigned)i, k->type, degree);
         int d = degree, oct = ag_octave(octaves, (unsigned)i, k->type, aq_oct_low[k->octaves], aq_oct_high[k->octaves]);
         while (d < 0) { d += n; oct--; }
         while (d >= n) { d -= n; oct++; }
-        l->semi[i] = (int8_t)(aq_scale[s->scale][d] + 12 * oct);
-        l->acc[i] = (uint8_t)ag_accent(accents, (unsigned)i, k->type, s->accent);
-        l->gate[i] = (uint8_t)ag_gate(gates, (unsigned)i, k->type, k->density, s->slide);
+        l->semi[i] = (int8_t)(aq_scale[s->set.scale][d] + 12 * oct);
+        l->acc[i] = (uint8_t)ag_accent(accents, (unsigned)i, k->type, s->set.accent);
+        l->gate[i] = (uint8_t)ag_gate(gates, (unsigned)i, k->type, k->density, s->set.slide);
     }
 }
 
@@ -146,9 +158,46 @@ static void aq_start(aq_seq_t *s)
 }
 static void aq_stop(int m) { aq[m & 1].running = 0; aq_silence(m & 1); }
 
-/* another line for a key: a number it does not have now */
+/* before a change: what there is now goes on the undo pile, the oldest of five off it (loops: a plugin links no memmove) */
+static void aq_remember(aq_seq_t *s)
+{
+    if (s->undo_count == AQ_KEPT) {
+        for (int i = 0; i + 1 < AQ_KEPT; i++) s->undo[i] = s->undo[i + 1];
+        s->undo_count--;
+    }
+    aq_moment_t *now = &s->undo[s->undo_count++];
+    for (int k = 0; k < AQ_KEYS; k++) now->keys[k] = s->keys[k];
+    now->set = s->set;
+}
+/* the last change taken back */
+static void aq_undo(int m)
+{
+    aq_seq_t *s = &aq[m & 1];
+    if (!s->undo_count) return;
+    const aq_moment_t *was = &s->undo[--s->undo_count];
+    for (int k = 0; k < AQ_KEYS; k++) s->keys[k] = was->keys[k];
+    s->set = was->set;
+    if (!s->set.latch && !s->held) aq_stop(m);
+    s->remake = 1;
+}
+/* the line the chosen key had before the one it has */
+static void aq_previous(aq_seq_t *s)
+{
+    const int k = s->chosen;
+    if (!s->before_count[k]) return;
+    aq_remember(s);
+    s->keys[k] = s->before[k][--s->before_count[k]];
+    s->remake = 1;
+}
+
+/* another line for a key: a number it does not have now. The one it had is kept, to go back to. */
 static void aq_new_line(aq_seq_t *s, int key)
 {
+    if (s->before_count[key] == AQ_KEPT) {
+        for (int i = 0; i + 1 < AQ_KEPT; i++) s->before[key][i] = s->before[key][i + 1];
+        s->before_count[key]--;
+    }
+    s->before[key][s->before_count[key]++] = s->keys[key];
     unsigned n = 1u + ((cw_hash(aq_clock + (unsigned)key * 7u, aq_frames + s->keys[key].line) * 99u) >> 8);
     if (n == s->keys[key].line) n = n % 99u + 1u;
     s->keys[key].line = (uint8_t)n;
@@ -163,7 +212,7 @@ int acidseq_key_down(int m, int note, int key, int shift)
     if (key < 0 || key >= AQ_KEYS) return 0;
     s->chosen = (uint8_t)key;
     if (shift) {
-        if (s->latch) aq_stop(m);
+        if (s->set.latch) aq_stop(m);
         return 1;
     }
     s->held |= 1u << key;
@@ -179,7 +228,7 @@ void acidseq_key_up(int m, int key)
     aq_seq_t *s = aq_get(m);
     if (key < 0 || key >= AQ_KEYS || !(s->held & (1u << key))) return;
     s->held &= ~(1u << key);
-    if (s->latch) return;
+    if (s->set.latch) return;
     if (!s->held) { aq_stop(m); return; }
     int best = -1;
     for (int k = 0; k < AQ_KEYS; k++)
@@ -187,12 +236,17 @@ void acidseq_key_up(int m, int key)
     s->asked_note = s->note[best]; s->asked = (uint8_t)best; s->chosen = (uint8_t)best;
 }
 void acidseq_page(int m) { aq_seq_t *s = aq_get(m); s->page = (uint8_t)((s->page + 1) % AQ_PAGES); }
-/* an encoder's press: blue makes a new line in the chosen key (with shift, in every key), the others turn the page */
+/* an encoder's press: blue undoes the last change (with shift: a new line in every key), green turns the page, white
+ * brings back the chosen key's line before, red makes it a new one */
 void acidseq_press(int m, int knob, int shift)
 {
     aq_seq_t *s = aq_get(m);
-    if (knob != 0) { acidseq_page(m); return; }
-    if (shift) for (int k = 0; k < AQ_KEYS; k++) aq_new_line(s, k);
+    if (knob == 1) { acidseq_page(m); return; }
+    s->turning = 0;
+    if (knob == 0 && !shift) { aq_undo(m); return; }
+    if (knob == 2) { aq_previous(s); return; }
+    aq_remember(s);
+    if (knob == 0) for (int k = 0; k < AQ_KEYS; k++) aq_new_line(s, k);
     else aq_new_line(s, s->chosen);
 }
 
@@ -208,24 +262,27 @@ void acidseq_turn(int m, int knob, int delta)
     if (!d) return;
     s->turn[knob] -= d * 1024;
     aq_key_t *k = &s->keys[s->chosen];
+    const uint8_t place = (uint8_t)(s->page * 4 + knob + 1);
+    if (s->turning != place || aq_frames - s->turned_at >= AQ_TURN_FRAMES) aq_remember(s);   /* a whole turn is one change */
+    s->turning = place; s->turned_at = aq_frames;
     switch (s->page * 4 + knob) {
     case 0: k->type = (uint8_t)aq_clamp(k->type + d, 1, AG_TYPES); break;
     case 1: k->density = (uint8_t)aq_clamp(k->density + d * 2, 0, 100); break;
     case 2: k->steps = (uint8_t)aq_clamp(k->steps + d, 1, AQ_STEPS); aq_look = 45; break;
     case 3: k->octaves = (uint8_t)aq_clamp(k->octaves + d, 0, 4); break;
-    case 4: s->accent = (uint8_t)aq_clamp(s->accent + d * 5, 0, 100); break;
-    case 5: s->slide = (uint8_t)aq_clamp(s->slide + d * 5, 0, 100); break;
-    case 6: s->gate = (uint8_t)aq_clamp(s->gate + d * 5, 10, 200); break;
-    case 7: s->swing = (uint8_t)aq_clamp(s->swing + d, 0, 100); break;
-    case 8: s->root = (uint8_t)aq_clamp(s->root + d, 0, 12); break;
-    case 9: s->trans = (int8_t)aq_clamp(s->trans + d, -12, 12); break;
-    case 10: s->rate = (uint8_t)aq_clamp(s->rate + d, 0, 2); break;
-    case 11: s->scale = (uint8_t)aq_clamp(s->scale + d, 0, AQ_SCALES - 1); break;
-    case 12: s->change = (uint8_t)aq_clamp(s->change + d, 0, 2); break;
-    case 13: s->autob = (uint8_t)aq_clamp(s->autob + d, 0, 4); break;
+    case 4: s->set.accent = (uint8_t)aq_clamp(s->set.accent + d * 5, 0, 100); break;
+    case 5: s->set.slide = (uint8_t)aq_clamp(s->set.slide + d * 5, 0, 100); break;
+    case 6: s->set.gate = (uint8_t)aq_clamp(s->set.gate + d * 5, 10, 200); break;
+    case 7: s->set.swing = (uint8_t)aq_clamp(s->set.swing + d, 0, 100); break;
+    case 8: s->set.root = (uint8_t)aq_clamp(s->set.root + d, 0, 12); break;
+    case 9: s->set.trans = (int8_t)aq_clamp(s->set.trans + d, -12, 12); break;
+    case 10: s->set.rate = (uint8_t)aq_clamp(s->set.rate + d, 0, 2); break;
+    case 11: s->set.scale = (uint8_t)aq_clamp(s->set.scale + d, 0, AQ_SCALES - 1); break;
+    case 12: s->set.change = (uint8_t)aq_clamp(s->set.change + d, 0, 2); break;
+    case 13: s->set.autob = (uint8_t)aq_clamp(s->set.autob + d, 0, 4); break;
     case 14:
-        s->latch = (uint8_t)(d > 0);
-        if (!s->latch && !s->held) aq_stop(m);                       /* back to hold with no key down: stop */
+        s->set.latch = (uint8_t)(d > 0);
+        if (!s->set.latch && !s->held) aq_stop(m);                       /* back to hold with no key down: stop */
         break;
     case 15: k->line = (uint8_t)aq_clamp(k->line + d, 1, 99); break;
     }
@@ -244,12 +301,12 @@ void acidseq_tick(int m)
     if (s->t == 0) {
         /* another key was asked for: its line takes over now, or once this one has played its round */
         int asked = s->asked;
-        if (asked != s->playing && (s->playing == AQ_NONE || s->change != AQ_CHANGE_BAR || s->loop_step == 0)) {
-            if (s->playing == AQ_NONE || s->change != AQ_CHANGE_STEP) { s->step = 0xFF; s->loop_step = 0; }   /* from its first step */
+        if (asked != s->playing && (s->playing == AQ_NONE || s->set.change != AQ_CHANGE_BAR || s->loop_step == 0)) {
+            if (s->playing == AQ_NONE || s->set.change != AQ_CHANGE_STEP) { s->step = 0xFF; s->loop_step = 0; }   /* from its first step */
             s->playing = (uint8_t)asked; s->remake = 1;              /* change "step": it joins in at the same place */
         }
         if (asked == s->playing) s->play_note = s->asked_note;
-        if (s->autob && s->bar_steps >= aq_auto_bars[s->autob] * 16) { s->bar_steps = 0; aq_new_line(s, s->playing); }
+        if (s->set.autob && s->bar_steps >= aq_auto_bars[s->set.autob] * 16) { s->bar_steps = 0; aq_new_line(s, s->playing); }
         if (s->remake) { s->remake = 0; aq_make(s, s->playing, &s->line); }
         const int steps = s->keys[s->playing].steps;
         int prev = s->step;
@@ -259,8 +316,8 @@ void acidseq_tick(int m)
         /* swing moves the second step of a pair: later under 50, earlier over it, half a step at most. The pair keeps
          * its length, so turning the knob while it plays never pushes the line off the beat. */
         if (!s->odd) {
-            int base = aq_rate_ticks[s->rate];
-            s->len = (uint16_t)(base + (50 - s->swing) * base / 100);
+            int base = aq_rate_ticks[s->set.rate];
+            s->len = (uint16_t)(base + (50 - s->set.swing) * base / 100);
             s->pair_left = (uint16_t)(2 * base - s->len);
         } else s->len = s->pair_left;
         s->odd ^= 1;
@@ -270,7 +327,7 @@ void acidseq_tick(int m)
             if (s->left == AQ_TIED) aq_off(m, &s->sounding);         /* a slide ends at a rest */
             return;
         }
-        int n = (s->root ? 35 + s->root : s->play_note) + s->trans + s->line.semi[i];
+        int n = (s->set.root ? 35 + s->set.root : s->play_note) + s->set.trans + s->line.semi[i];
         while (n > 127) n -= 12;
         while (n < 0) n += 12;
         if (!(s->sounding && s->left == AQ_TIED && s->pitch == n)) { /* a slide into the same note: it goes on */
@@ -284,7 +341,7 @@ void acidseq_tick(int m)
         if (gate == AG_SLIDE) s->left = AQ_TIED;
         else {
             static const uint8_t base24[4] = { 0, 6, 12, 20 };       /* short, half and long, in 24ths of the step */
-            int lasts = s->len * base24[gate] * s->gate / 2400;
+            int lasts = s->len * base24[gate] * s->set.gate / 2400;
             s->left = (uint16_t)(lasts < 1 ? 1 : lasts);
         }
     }
@@ -364,7 +421,7 @@ void acidseq_screen_draw(void *r, int m)
         int y = AQ_Y(i), next = i + 1 >= steps ? 0 : i + 1;
         const uint8_t *c = !in ? CW_DIM : l->acc[i] ? CW_RED : i == cur ? CW_WHITE : CW_GREY;
         static const uint8_t wide[5] = { 0, 5, 9, 13, PW - 2 };
-        int w = l->gate[i] == AG_SLIDE ? PW - 2 : wide[l->gate[i]] * s->gate / 100;
+        int w = l->gate[i] == AG_SLIDE ? PW - 2 : wide[l->gate[i]] * s->set.gate / 100;
         cw_box(r, x, y, w < 4 ? 4 : w > PW - 2 ? PW - 2 : w, 4, c);
         for (int yy = y + 7; yy < 100; yy += 6) cw_box(r, x + 3, yy, 1, 3, CW_DIM);      /* what holds the note up */
         if (in && l->gate[i] == AG_SLIDE && AQ_ON(next) && next > i && next < view + AQ_VIEW) cw_ln(r, x + PW - 3, y + 2, x + PW + 1, AQ_Y(next) + 2, 2, c);
@@ -399,24 +456,24 @@ void acidseq_screen_draw(void *r, int m)
     char val[4][16], tag[32], *q = tag;
     switch (s->page) {
     case 0: cw_put(cw_put(cw_num(val[0], k->type), " "), ag_type_name(k->type)); cw_put(cw_num(val[1], k->density), "%"); cw_num(val[2], k->steps); cw_put(val[3], aq_oct_name[k->octaves]); break;
-    case 1: cw_num(val[0], s->accent); cw_num(val[1], s->slide); cw_put(cw_num(val[2], s->gate), "%");
-            cw_num(val[3], s->swing); break;
-    case 2: cw_put(val[0], aq_root_name[s->root]);
-            { char *q = val[1]; if (s->trans > 0) *q++ = '+'; cw_num(q, s->trans); }
-            cw_put(val[2], aq_rate_name[s->rate]); cw_put(val[3], aq_scale_name[s->scale]); break;
-    default: cw_put(val[0], aq_change_name[s->change]); cw_put(val[1], aq_auto_name[s->autob]); cw_put(val[2], s->latch ? "latch" : "hold");
+    case 1: cw_num(val[0], s->set.accent); cw_num(val[1], s->set.slide); cw_put(cw_num(val[2], s->set.gate), "%");
+            cw_num(val[3], s->set.swing); break;
+    case 2: cw_put(val[0], aq_root_name[s->set.root]);
+            { char *q = val[1]; if (s->set.trans > 0) *q++ = '+'; cw_num(q, s->set.trans); }
+            cw_put(val[2], aq_rate_name[s->set.rate]); cw_put(val[3], aq_scale_name[s->set.scale]); break;
+    default: cw_put(val[0], aq_change_name[s->set.change]); cw_put(val[1], aq_auto_name[s->set.autob]); cw_put(val[2], s->set.latch ? "latch" : "hold");
             cw_num(val[3], k->line);
     }
     int16_t fill[4];
     {
         const int f[AQ_PAGES][4] = { { (k->type - 1) * 520, k->density * 327, (k->steps - 1) * 520, k->octaves * 8191 },
-                                     { s->accent * 327, s->slide * 327, (s->gate - 10) * 172, s->swing * 327 },
-                                     { s->root * 2730, (s->trans + 12) * 1365, s->rate * 16383, s->scale * 5461 },
-                                     { s->change * 16383, s->autob * 8191, s->latch ? 32767 : 0, (k->line - 1) * 334 } };
+                                     { s->set.accent * 327, s->set.slide * 327, (s->set.gate - 10) * 172, s->set.swing * 327 },
+                                     { s->set.root * 2730, (s->set.trans + 12) * 1365, s->set.rate * 16383, s->set.scale * 5461 },
+                                     { s->set.change * 16383, s->set.autob * 8191, s->set.latch ? 32767 : 0, (k->line - 1) * 334 } };
         for (int i = 0; i < 4; i++) fill[i] = (int16_t)(f[s->page][i] > 32767 ? 32767 : f[s->page][i]);
     }
     if (steps > AQ_VIEW) q = cw_put(cw_num(cw_put(cw_num(q, view + 1), "-"), view + AQ_VIEW < steps ? view + AQ_VIEW : steps), "  ");
-    cw_put(cw_put(cw_put(cw_put(q, "key "), aq_key_name[chosen % 12]), chosen < 12 ? "1 " : "2 "), s->latch ? "latch" : "hold");
+    cw_put(cw_put(cw_put(cw_put(q, "key "), aq_key_name[chosen % 12]), chosen < 12 ? "1 " : "2 "), s->set.latch ? "latch" : "hold");
     cw_frame_draw(r, "acid seq", tag, lab[s->page], (const char (*)[16])val, fill);
 }
 

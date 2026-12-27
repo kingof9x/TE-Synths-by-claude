@@ -176,18 +176,35 @@ int main(int argc, char **argv)
     acidseq_turn(0, 2, -1024);
     acidseq_page(0);
 
-    /* generate: blue press gives the chosen key another line and leaves the others; with shift, every key */
+    /* generate: red press gives the chosen key another line and leaves the others; blue with shift, every key */
     acidseq_key_down(0, 60, 3, 0); na = bar(0, a); acidseq_key_up(0, 3);
     acidseq_key_down(0, 60, 5, 0); nb = bar(0, b); acidseq_key_up(0, 5);
     acidseq_key_down(0, 60, 3, 1); acidseq_key_up(0, 3);
-    acidseq_press(0, 0, 0);
+    acidseq_press(0, 3, 0);
     acidseq_key_down(0, 60, 3, 0); nc = bar(0, c); acidseq_key_up(0, 3);
-    CHECK(!same(a, na, c, nc), "blue press: the chosen key kept its line");
+    CHECK(!same(a, na, c, nc), "red press: the chosen key kept its line");
     acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
-    CHECK(same(b, nb, c, nc), "blue press changed another key's line");
+    CHECK(same(b, nb, c, nc), "red press changed another key's line");
     acidseq_press(0, 0, 1);
     acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
     CHECK(!same(b, nb, c, nc), "shift + blue press: key 5 kept its line");
+    /* undo: blue press takes the last change back; previous: white press brings back the line before */
+    acidseq_press(0, 0, 0);
+    acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
+    CHECK(same(b, nb, c, nc), "undo: key 5 did not get its line back");
+    acidseq_press(0, 3, 0);
+    acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
+    CHECK(!same(b, nb, c, nc), "red press: key 5 kept its line");
+    acidseq_press(0, 2, 0);
+    acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
+    CHECK(same(b, nb, c, nc), "white press: key 5's line before did not come back");
+    for (int i = 0; i < 4; i++) acidseq_press(0, 3, 0);          /* four new lines and a whole turn of steps: five changes */
+    acidseq_turn(0, 2, -3 * 1024); acidseq_turn(0, 2, -5 * 1024);
+    acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
+    CHECK(!same(b, nb, c, nc), "four presses and a turn left the line as it was");
+    for (int i = 0; i < 9; i++) acidseq_press(0, 0, 0);
+    acidseq_key_down(0, 60, 5, 0); nc = bar(0, c); acidseq_key_up(0, 5);
+    CHECK(same(b, nb, c, nc), "five undos did not take back the last five changes, and only those");
     /* root "key": the line plays from the held key's note */
     acidseq_key_down(0, 60, 5, 0); nb = bar(0, b); acidseq_key_up(0, 5);
     acidseq_page(0); acidseq_page(0);

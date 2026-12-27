@@ -20,7 +20,7 @@ mkdir -p "$tmp/open-xy/local"
 cp -r "$of/open-xy/tooling" "$tmp/open-xy/tooling"
 cp -r "$of/open-xy/local/toolchain" "$tmp/open-xy/local/toolchain"
 mkdir "$tmp/bass808"
-cp "$here"/bass808.cpp "$here"/bass808_tables.h "$here"/recipe.json "$here"/long_boom.json "$here"/trap_slide.json "$here"/../common/*.h "$tmp/bass808/"
+cp "$here"/bass808.cpp "$here"/bass808_tables.h "$here"/*.json "$here"/../common/*.h "$tmp/bass808/"
 cd "$tmp"
 python -I tools/pack_build.py card --recipe bass808/recipe.json --out bass808/bass808_card.s
 cp bass808/bass808_card.s "$here/bass808_card.s"

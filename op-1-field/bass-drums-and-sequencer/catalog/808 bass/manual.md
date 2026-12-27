@@ -10,7 +10,7 @@ A boomy, melodic sine bass. Every key plays the bass at that key's pitch, with a
 
 `shift` + `T1`
 
-On a synth sound, choose **808 bass** in the engine list. After the next restart its sounds are in the sound browser, in the folder **808 bass**: long boom and trap slide.
+On a synth sound, choose **808 bass** in the engine list. After the next restart its sounds are in the sound browser, in the folder **808 bass**: long boom, trap slide, short thump, dirty, sub only, kick bass and endless.
 
 ## The knobs
 

@@ -81,6 +81,11 @@ called `808 bass` to the sound browser, which shows up after the next restart.
 - **trap slide**: distorted, punchy, with a sub. It is set to legato play mode
   with glide, so overlapping notes slide into each other. Play one note, then
   press the next before letting go of the first to hear the slide.
+- **short thump**: a short, clicky hit.
+- **dirty**: heavy drive with an open tone.
+- **sub only**: soft and low, mostly the octave below.
+- **kick bass**: a hard pitch punch and click, like a tuned kick.
+- **endless**: the longest decay.
 
 To get slides on any sound: set the play mode to legato and turn up
 portamento (glide) on the OP-1's play settings, then play overlapping notes.

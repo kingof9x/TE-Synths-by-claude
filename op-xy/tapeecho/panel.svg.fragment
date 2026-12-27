@@ -1,118 +1,154 @@
 <g id="tapeecho_panel">
-<!-- The floor. -->
-<path d="M11,203 L13,203 L13,205 L11,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M27,203 L29,203 L29,205 L27,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M43,203 L45,203 L45,205 L43,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M59,203 L61,203 L61,205 L59,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M75,203 L77,203 L77,205 L75,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M91,203 L93,203 L93,205 L91,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M107,203 L109,203 L109,205 L107,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M123,203 L125,203 L125,205 L123,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M139,203 L141,203 L141,205 L139,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M155,203 L157,203 L157,205 L155,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M171,203 L173,203 L173,205 L171,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M187,203 L189,203 L189,205 L187,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M203,203 L205,203 L205,205 L203,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M219,203 L221,203 L221,205 L219,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M235,203 L237,203 L237,205 L235,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M251,203 L253,203 L253,205 L251,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M267,203 L269,203 L269,205 L267,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M283,203 L285,203 L285,205 L283,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M299,203 L301,203 L301,205 L299,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M315,203 L317,203 L317,205 L315,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M331,203 L333,203 L333,205 L331,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M347,203 L349,203 L349,205 L347,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M363,203 L365,203 L365,205 L363,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M379,203 L381,203 L381,205 L379,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M395,203 L397,203 L397,205 L395,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M411,203 L413,203 L413,205 L411,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M427,203 L429,203 L429,205 L427,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M443,203 L445,203 L445,205 L443,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M459,203 L461,203 L461,205 L459,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M475,203 L477,203 L477,205 L475,205 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M3,211 L5,211 L5,213 L3,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M19,211 L21,211 L21,213 L19,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M35,211 L37,211 L37,213 L35,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M51,211 L53,211 L53,213 L51,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M67,211 L69,211 L69,213 L67,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M83,211 L85,211 L85,213 L83,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M99,211 L101,211 L101,213 L99,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M115,211 L117,211 L117,213 L115,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M131,211 L133,211 L133,213 L131,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M147,211 L149,211 L149,213 L147,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M163,211 L165,211 L165,213 L163,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M179,211 L181,211 L181,213 L179,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M195,211 L197,211 L197,213 L195,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M211,211 L213,211 L213,213 L211,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M227,211 L229,211 L229,213 L227,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M243,211 L245,211 L245,213 L243,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M259,211 L261,211 L261,213 L259,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M275,211 L277,211 L277,213 L275,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M291,211 L293,211 L293,213 L291,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M307,211 L309,211 L309,213 L307,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M323,211 L325,211 L325,213 L323,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M339,211 L341,211 L341,213 L339,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M355,211 L357,211 L357,213 L355,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M371,211 L373,211 L373,213 L371,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M387,211 L389,211 L389,213 L387,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M403,211 L405,211 L405,213 L403,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M419,211 L421,211 L421,213 L419,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M435,211 L437,211 L437,213 L435,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M451,211 L453,211 L453,213 L451,213 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M467,211 L469,211 L469,213 L467,213 Z" fill="#5A5A5A" stroke="none"/>
-<!-- The tape machine: its case, the reels' discs and the two heads. -->
-<path d="M216,54 L450,54 L450,57 L216,57 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M216,189 L450,189 L450,192 L216,192 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M216,54 L219,54 L219,192 L216,192 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M447,54 L450,54 L450,192 L447,192 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M240,87 L243,87 L243,84 L246,84 L246,78 L252,78 L252,75 L255,75 L255,72 L261,72 L261,69 L279,69 L279,72 L285,72 L285,75 L288,75 L288,78 L294,78 L294,84 L297,84 L297,87 L300,87 L300,117 L297,117 L297,120 L294,120 L294,126 L288,126 L288,129 L285,129 L285,132 L279,132 L279,135 L261,135 L261,132 L255,132 L255,129 L252,129 L252,126 L246,126 L246,120 L243,120 L243,117 L240,117 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M366,87 L369,87 L369,84 L372,84 L372,78 L378,78 L378,75 L381,75 L381,72 L387,72 L387,69 L405,69 L405,72 L411,72 L411,75 L414,75 L414,78 L420,78 L420,84 L423,84 L423,87 L426,87 L426,117 L423,117 L423,120 L420,120 L420,126 L414,126 L414,129 L411,129 L411,132 L405,132 L405,135 L387,135 L387,132 L381,132 L381,129 L378,129 L378,126 L372,126 L372,120 L369,120 L369,117 L366,117 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M249,153 L267,153 L267,162 L264,162 L264,168 L252,168 L252,162 L249,162 Z" fill="#707070" stroke="none"/>
-<path d="M399,153 L417,153 L417,162 L414,162 L414,168 L402,168 L402,162 L399,162 Z" fill="#707070" stroke="none"/>
-<!-- The tape from each reel down to the heads. -->
-<path d="M237,102 L240,102 L240,108 L237,108 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M239.625,108 L242.625,108 L242.625,114 L239.625,114 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M242.25,114 L245.25,114 L245.25,120 L242.25,120 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M244.875,120 L247.875,120 L247.875,126 L244.875,126 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M247.5,126 L250.5,126 L250.5,132 L247.5,132 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M250.125,132 L253.125,132 L253.125,138 L250.125,138 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M252.75,138 L255.75,138 L255.75,144 L252.75,144 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M255.375,144 L258.375,144 L258.375,150 L255.375,150 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M429,102 L432,102 L432,108 L429,108 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M426.375,108 L429.375,108 L429.375,114 L426.375,114 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M423.75,114 L426.75,114 L426.75,120 L423.75,120 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M421.125,120 L424.125,120 L424.125,126 L421.125,126 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M418.5,126 L421.5,126 L421.5,132 L418.5,132 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M415.875,132 L418.875,132 L418.875,138 L415.875,138 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M413.25,138 L416.25,138 L416.25,144 L413.25,144 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M410.625,144 L413.625,144 L413.625,150 L410.625,150 Z" fill="#5A5A5A" stroke="none"/>
-<!-- Clawd's legs stand still behind the body: a dip hides more of them, a rise shows more. -->
-<path d="M48,172 L54,172 L54,196 L48,196 Z" fill="#D97757" stroke="none"/>
-<path d="M60,172 L66,172 L66,196 L60,196 Z" fill="#D97757" stroke="none"/>
-<path d="M90,172 L96,172 L96,196 L90,196 Z" fill="#D97757" stroke="none"/>
-<path d="M102,172 L108,172 L108,196 L102,196 Z" fill="#D97757" stroke="none"/>
-<!-- Clawd: the body, the eyes and the headphones. All share the pivot at the feet. -->
-<path id="tapeecho_node_0" transform="matrix(1 0 0 1 78 196)" d="M-48,-36 L-36,-36 L-36,-60 L36,-60 L36,-36 L48,-36 L48,-24 L36,-24 L36,-12 L-36,-12 L-36,-24 L-48,-24 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="tapeecho_node_1" transform="matrix(1 0 0 1 78 196)" d="M-24,-48 L-18,-48 L-18,-36 L-24,-36 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="tapeecho_node_3" transform="matrix(1 0 0 1 640 320)" d="M-27,-42 L-15,-42 L-15,-39 L-27,-39 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="tapeecho_node_2" transform="matrix(1 0 0 1 78 196)" d="M18,-48 L24,-48 L24,-36 L18,-36 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="tapeecho_node_4" transform="matrix(1 0 0 1 640 320)" d="M15,-42 L27,-42 L27,-39 L15,-39 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="tapeecho_node_5" transform="matrix(1 0 0 1 78 196)" d="M-45,-54 L-42,-54 L-42,-66 L42,-66 L42,-54 L45,-54 L45,-39 L36,-39 L36,-54 L39,-54 L39,-63 L-39,-63 L-39,-54 L-36,-54 L-36,-39 L-45,-39 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
-<!-- The reels' spokes: display.cpp turns them while the tape sounds. -->
-<path id="tapeecho_node_6" transform="matrix(1 0 0 1 270 102)" d="M-30,-4.5 L-4.5,-4.5 L-4.5,-30 L4.5,-30 L4.5,-4.5 L30,-4.5 L30,4.5 L4.5,4.5 L4.5,30 L-4.5,30 L-4.5,4.5 L-30,4.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
-<path id="tapeecho_node_7" transform="matrix(1 0 0 1 396 102)" d="M-30,-4.5 L-4.5,-4.5 L-4.5,-30 L4.5,-30 L4.5,-4.5 L30,-4.5 L30,4.5 L4.5,4.5 L4.5,30 L-4.5,30 L-4.5,4.5 L-30,4.5 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
-<!-- The tape past the heads: Tone sets its shade. Then the play head's flash and the marks. -->
-<path id="tapeecho_node_8" transform="matrix(1 0 0 1 0 0)" d="M240,168 L426,168 L426,171 L240,171 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="tapeecho_node_9" transform="matrix(1 0 0 1 640 320)" d="M399,144 L417,144 L417,150 L399,150 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
-<path id="tapeecho_node_10" transform="matrix(1 0 0 1 640 320)" d="M-3,-9 L3,-9 L3,0 L-3,0 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="tapeecho_node_11" transform="matrix(1 0 0 1 640 320)" d="M-3,-9 L3,-9 L3,0 L-3,0 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="tapeecho_node_12" transform="matrix(1 0 0 1 640 320)" d="M-3,-9 L3,-9 L3,0 L-3,0 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="tapeecho_node_13" transform="matrix(1 0 0 1 640 320)" d="M-3,-9 L3,-9 L3,0 L-3,0 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<circle id="tapeecho_palette_0" cx="640" cy="0" r="1" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
-<circle id="tapeecho_palette_1" cx="640" cy="0" r="1" fill="#707070" stroke="#707070" stroke-width="0.5"/>
-<circle id="tapeecho_palette_2" cx="640" cy="0" r="1" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<circle id="tapeecho_palette_3" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
-<circle id="tapeecho_palette_4" cx="640" cy="0" r="1" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<circle id="tapeecho_palette_5" cx="640" cy="0" r="1" fill="#94513B" stroke="#94513B" stroke-width="0.5"/>
-<circle id="tapeecho_palette_6" cx="640" cy="0" r="1" fill="#5D3325" stroke="#5D3325" stroke-width="0.5"/>
+<!-- The haze behind the heap, which thumps with each sound, and the machine's case, under a grid that makes dots of them. -->
+<path d="M148,92 L160,92 L160,80 L184,80 L184,68 L208,68 L208,56 L244,56 L244,44 L364,44 L364,56 L400,56 L400,68 L424,68 L424,80 L448,80 L448,92 L460,92 L460,164 L448,164 L448,176 L424,176 L424,188 L400,188 L400,200 L364,200 L364,212 L244,212 L244,200 L208,200 L208,188 L184,188 L184,176 L160,176 L160,164 L148,164 Z" fill="#1A1A1A" stroke="none"/>
+<path id="tapeecho_node_0" transform="matrix(1 0 0 1 304 122)" d="M-102,-18 L-96,-18 L-96,-30 L-90,-30 L-90,-36 L-78,-36 L-78,-42 L-66,-42 L-66,-48 L-54,-48 L-54,-54 L-30,-54 L-30,-60 L30,-60 L30,-54 L54,-54 L54,-48 L66,-48 L66,-42 L78,-42 L78,-36 L90,-36 L90,-30 L96,-30 L96,-18 L102,-18 L102,18 L96,18 L96,30 L90,30 L90,36 L78,36 L78,42 L66,42 L66,48 L54,48 L54,54 L30,54 L30,60 L-30,60 L-30,54 L-54,54 L-54,48 L-66,48 L-66,42 L-78,42 L-78,36 L-90,36 L-90,30 L-96,30 L-96,18 L-102,18 Z" fill="#303030" stroke="#303030" stroke-width="0.5"/>
+<path d="M8,56 L136,56 L136,72 L8,72 Z" fill="#8A8A8A" stroke="none"/>
+<path d="M8,72 L136,72 L136,96 L8,96 Z" fill="#6A6A6A" stroke="none"/>
+<path d="M8,96 L136,96 L136,128 L8,128 Z" fill="#545454" stroke="none"/>
+<path d="M8,128 L136,128 L136,160 L8,160 Z" fill="#404040" stroke="none"/>
+<path d="M0,40 L3,40 L3,220 L0,220 Z" fill="#000000" stroke="none"/>
+<path d="M8,40 L11,40 L11,220 L8,220 Z" fill="#000000" stroke="none"/>
+<path d="M16,40 L19,40 L19,220 L16,220 Z" fill="#000000" stroke="none"/>
+<path d="M24,40 L27,40 L27,220 L24,220 Z" fill="#000000" stroke="none"/>
+<path d="M32,40 L35,40 L35,220 L32,220 Z" fill="#000000" stroke="none"/>
+<path d="M40,40 L43,40 L43,220 L40,220 Z" fill="#000000" stroke="none"/>
+<path d="M48,40 L51,40 L51,220 L48,220 Z" fill="#000000" stroke="none"/>
+<path d="M56,40 L59,40 L59,220 L56,220 Z" fill="#000000" stroke="none"/>
+<path d="M64,40 L67,40 L67,220 L64,220 Z" fill="#000000" stroke="none"/>
+<path d="M72,40 L75,40 L75,220 L72,220 Z" fill="#000000" stroke="none"/>
+<path d="M80,40 L83,40 L83,220 L80,220 Z" fill="#000000" stroke="none"/>
+<path d="M88,40 L91,40 L91,220 L88,220 Z" fill="#000000" stroke="none"/>
+<path d="M96,40 L99,40 L99,220 L96,220 Z" fill="#000000" stroke="none"/>
+<path d="M104,40 L107,40 L107,220 L104,220 Z" fill="#000000" stroke="none"/>
+<path d="M112,40 L115,40 L115,220 L112,220 Z" fill="#000000" stroke="none"/>
+<path d="M120,40 L123,40 L123,220 L120,220 Z" fill="#000000" stroke="none"/>
+<path d="M128,40 L131,40 L131,220 L128,220 Z" fill="#000000" stroke="none"/>
+<path d="M136,40 L139,40 L139,220 L136,220 Z" fill="#000000" stroke="none"/>
+<path d="M144,40 L147,40 L147,220 L144,220 Z" fill="#000000" stroke="none"/>
+<path d="M152,40 L155,40 L155,220 L152,220 Z" fill="#000000" stroke="none"/>
+<path d="M160,40 L163,40 L163,220 L160,220 Z" fill="#000000" stroke="none"/>
+<path d="M168,40 L171,40 L171,220 L168,220 Z" fill="#000000" stroke="none"/>
+<path d="M176,40 L179,40 L179,220 L176,220 Z" fill="#000000" stroke="none"/>
+<path d="M184,40 L187,40 L187,220 L184,220 Z" fill="#000000" stroke="none"/>
+<path d="M192,40 L195,40 L195,220 L192,220 Z" fill="#000000" stroke="none"/>
+<path d="M200,40 L203,40 L203,220 L200,220 Z" fill="#000000" stroke="none"/>
+<path d="M208,40 L211,40 L211,220 L208,220 Z" fill="#000000" stroke="none"/>
+<path d="M216,40 L219,40 L219,220 L216,220 Z" fill="#000000" stroke="none"/>
+<path d="M224,40 L227,40 L227,220 L224,220 Z" fill="#000000" stroke="none"/>
+<path d="M232,40 L235,40 L235,220 L232,220 Z" fill="#000000" stroke="none"/>
+<path d="M240,40 L243,40 L243,220 L240,220 Z" fill="#000000" stroke="none"/>
+<path d="M248,40 L251,40 L251,220 L248,220 Z" fill="#000000" stroke="none"/>
+<path d="M256,40 L259,40 L259,220 L256,220 Z" fill="#000000" stroke="none"/>
+<path d="M264,40 L267,40 L267,220 L264,220 Z" fill="#000000" stroke="none"/>
+<path d="M272,40 L275,40 L275,220 L272,220 Z" fill="#000000" stroke="none"/>
+<path d="M280,40 L283,40 L283,220 L280,220 Z" fill="#000000" stroke="none"/>
+<path d="M288,40 L291,40 L291,220 L288,220 Z" fill="#000000" stroke="none"/>
+<path d="M296,40 L299,40 L299,220 L296,220 Z" fill="#000000" stroke="none"/>
+<path d="M304,40 L307,40 L307,220 L304,220 Z" fill="#000000" stroke="none"/>
+<path d="M312,40 L315,40 L315,220 L312,220 Z" fill="#000000" stroke="none"/>
+<path d="M320,40 L323,40 L323,220 L320,220 Z" fill="#000000" stroke="none"/>
+<path d="M328,40 L331,40 L331,220 L328,220 Z" fill="#000000" stroke="none"/>
+<path d="M336,40 L339,40 L339,220 L336,220 Z" fill="#000000" stroke="none"/>
+<path d="M344,40 L347,40 L347,220 L344,220 Z" fill="#000000" stroke="none"/>
+<path d="M352,40 L355,40 L355,220 L352,220 Z" fill="#000000" stroke="none"/>
+<path d="M360,40 L363,40 L363,220 L360,220 Z" fill="#000000" stroke="none"/>
+<path d="M368,40 L371,40 L371,220 L368,220 Z" fill="#000000" stroke="none"/>
+<path d="M376,40 L379,40 L379,220 L376,220 Z" fill="#000000" stroke="none"/>
+<path d="M384,40 L387,40 L387,220 L384,220 Z" fill="#000000" stroke="none"/>
+<path d="M392,40 L395,40 L395,220 L392,220 Z" fill="#000000" stroke="none"/>
+<path d="M400,40 L403,40 L403,220 L400,220 Z" fill="#000000" stroke="none"/>
+<path d="M408,40 L411,40 L411,220 L408,220 Z" fill="#000000" stroke="none"/>
+<path d="M416,40 L419,40 L419,220 L416,220 Z" fill="#000000" stroke="none"/>
+<path d="M424,40 L427,40 L427,220 L424,220 Z" fill="#000000" stroke="none"/>
+<path d="M432,40 L435,40 L435,220 L432,220 Z" fill="#000000" stroke="none"/>
+<path d="M440,40 L443,40 L443,220 L440,220 Z" fill="#000000" stroke="none"/>
+<path d="M448,40 L451,40 L451,220 L448,220 Z" fill="#000000" stroke="none"/>
+<path d="M456,40 L459,40 L459,220 L456,220 Z" fill="#000000" stroke="none"/>
+<path d="M464,40 L467,40 L467,220 L464,220 Z" fill="#000000" stroke="none"/>
+<path d="M472,40 L475,40 L475,220 L472,220 Z" fill="#000000" stroke="none"/>
+<path d="M0,40 L480,40 L480,43 L0,43 Z" fill="#000000" stroke="none"/>
+<path d="M0,48 L480,48 L480,51 L0,51 Z" fill="#000000" stroke="none"/>
+<path d="M0,56 L480,56 L480,59 L0,59 Z" fill="#000000" stroke="none"/>
+<path d="M0,64 L480,64 L480,67 L0,67 Z" fill="#000000" stroke="none"/>
+<path d="M0,72 L480,72 L480,75 L0,75 Z" fill="#000000" stroke="none"/>
+<path d="M0,80 L480,80 L480,83 L0,83 Z" fill="#000000" stroke="none"/>
+<path d="M0,88 L480,88 L480,91 L0,91 Z" fill="#000000" stroke="none"/>
+<path d="M0,96 L480,96 L480,99 L0,99 Z" fill="#000000" stroke="none"/>
+<path d="M0,104 L480,104 L480,107 L0,107 Z" fill="#000000" stroke="none"/>
+<path d="M0,112 L480,112 L480,115 L0,115 Z" fill="#000000" stroke="none"/>
+<path d="M0,120 L480,120 L480,123 L0,123 Z" fill="#000000" stroke="none"/>
+<path d="M0,128 L480,128 L480,131 L0,131 Z" fill="#000000" stroke="none"/>
+<path d="M0,136 L480,136 L480,139 L0,139 Z" fill="#000000" stroke="none"/>
+<path d="M0,144 L480,144 L480,147 L0,147 Z" fill="#000000" stroke="none"/>
+<path d="M0,152 L480,152 L480,155 L0,155 Z" fill="#000000" stroke="none"/>
+<path d="M0,160 L480,160 L480,163 L0,163 Z" fill="#000000" stroke="none"/>
+<path d="M0,168 L480,168 L480,171 L0,171 Z" fill="#000000" stroke="none"/>
+<path d="M0,176 L480,176 L480,179 L0,179 Z" fill="#000000" stroke="none"/>
+<path d="M0,184 L480,184 L480,187 L0,187 Z" fill="#000000" stroke="none"/>
+<path d="M0,192 L480,192 L480,195 L0,195 Z" fill="#000000" stroke="none"/>
+<path d="M0,200 L480,200 L480,203 L0,203 Z" fill="#000000" stroke="none"/>
+<path d="M0,208 L480,208 L480,211 L0,211 Z" fill="#000000" stroke="none"/>
+<path d="M0,216 L480,216 L480,219 L0,219 Z" fill="#000000" stroke="none"/>
+<!-- The spools: what is wound on each, a black hub and its spokes, which turn while the tape sounds. -->
+<path d="M20,88 L23,88 L23,82 L26,82 L26,79 L32,79 L32,76 L38,76 L38,73 L50,73 L50,76 L56,76 L56,79 L62,79 L62,82 L65,82 L65,88 L68,88 L68,112 L65,112 L65,118 L62,118 L62,121 L56,121 L56,124 L50,124 L50,127 L38,127 L38,124 L32,124 L32,121 L26,121 L26,118 L23,118 L23,112 L20,112 Z" fill="#9A9A9A" stroke="none"/>
+<path d="M23,88 L26,88 L26,85 L29,85 L29,82 L32,82 L32,79 L38,79 L38,76 L50,76 L50,79 L56,79 L56,82 L59,82 L59,85 L62,85 L62,88 L65,88 L65,112 L62,112 L62,115 L59,115 L59,118 L56,118 L56,121 L50,121 L50,124 L38,124 L38,121 L32,121 L32,118 L29,118 L29,115 L26,115 L26,112 L23,112 Z" fill="#000000" stroke="none"/>
+<path id="tapeecho_node_1" transform="matrix(1 0 0 1 44 100)" d="M-18,-12 L-15,-12 L-15,-15 L-12,-15 L-12,-18 L-6,-18 L-6,-21 L6,-21 L6,-18 L12,-18 L12,-15 L15,-15 L15,-12 L18,-12 L18,12 L15,12 L15,15 L12,15 L12,18 L6,18 L6,21 L-6,21 L-6,18 L-12,18 L-12,15 L-15,15 L-15,12 L-18,12 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path d="M38,94 L41,94 L41,91 L47,91 L47,94 L50,94 L50,106 L47,106 L47,109 L41,109 L41,106 L38,106 Z" fill="#000000" stroke="none"/>
+<path d="M78,88 L81,88 L81,82 L84,82 L84,79 L90,79 L90,76 L96,76 L96,73 L108,73 L108,76 L114,76 L114,79 L120,79 L120,82 L123,82 L123,88 L126,88 L126,112 L123,112 L123,118 L120,118 L120,121 L114,121 L114,124 L108,124 L108,127 L96,127 L96,124 L90,124 L90,121 L84,121 L84,118 L81,118 L81,112 L78,112 Z" fill="#9A9A9A" stroke="none"/>
+<path d="M81,88 L84,88 L84,85 L87,85 L87,82 L90,82 L90,79 L96,79 L96,76 L108,76 L108,79 L114,79 L114,82 L117,82 L117,85 L120,85 L120,88 L123,88 L123,112 L120,112 L120,115 L117,115 L117,118 L114,118 L114,121 L108,121 L108,124 L96,124 L96,121 L90,121 L90,118 L87,118 L87,115 L84,115 L84,112 L81,112 Z" fill="#000000" stroke="none"/>
+<path id="tapeecho_node_2" transform="matrix(1 0 0 1 102 100)" d="M-18,-12 L-15,-12 L-15,-15 L-12,-15 L-12,-18 L-6,-18 L-6,-21 L6,-21 L6,-18 L12,-18 L12,-15 L15,-15 L15,-12 L18,-12 L18,12 L15,12 L15,15 L12,15 L12,18 L6,18 L6,21 L-6,21 L-6,18 L-12,18 L-12,15 L-15,15 L-15,12 L-18,12 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path d="M96,94 L99,94 L99,91 L105,91 L105,94 L108,94 L108,106 L105,106 L105,109 L99,109 L99,106 L96,106 Z" fill="#000000" stroke="none"/>
+<path id="tapeecho_node_3" transform="matrix(1 0 0 1 44 100)" d="M1.49,-2.6 L8.87,-1.52 L8.87,1.52 L1.51,2.59 L-3.12,8.44 L-5.75,6.92 L-3,0.01 L-5.75,-6.92 L-3.12,-8.44 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="tapeecho_node_4" transform="matrix(1 0 0 1 102 100)" d="M1.49,-2.6 L8.87,-1.52 L8.87,1.52 L1.51,2.59 L-3.12,8.44 L-5.75,6.92 L-3,0.01 L-5.75,-6.92 L-3.12,-8.44 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<!-- The meter and the slot, and their lights. -->
+<path d="M26,136 L120,136 L120,150 L26,150 Z" fill="#000000" stroke="none"/>
+<path d="M30,139 L37,139 L37,147 L30,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M40,139 L47,139 L47,147 L40,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M50,139 L57,139 L57,147 L50,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M60,139 L67,139 L67,147 L60,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M70,139 L77,139 L77,147 L70,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M80,139 L87,139 L87,147 L80,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M90,139 L97,139 L97,147 L90,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M100,139 L107,139 L107,147 L100,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M110,139 L117,139 L117,147 L110,147 Z" fill="#3A3A3A" stroke="none"/>
+<path d="M132,122 L142,122 L142,142 L132,142 Z" fill="#9A9A9A" stroke="none"/>
+<path id="tapeecho_node_5" transform="matrix(1 0 0 1 640 320)" d="M30,139 L37,139 L37,142.5 L40,142.5 L40,139 L47,139 L47,142.5 L50,142.5 L50,139 L57,139 L57,142.5 L60,142.5 L60,139 L67,139 L67,142.5 L70,142.5 L70,139 L77,139 L77,142.5 L80,142.5 L80,139 L87,139 L87,142.5 L90,142.5 L90,139 L97,139 L97,147 L90,147 L90,143 L87,143 L87,147 L80,147 L80,143 L77,143 L77,147 L70,147 L70,143 L67,143 L67,147 L60,147 L60,143 L57,143 L57,147 L50,147 L50,143 L47,143 L47,147 L40,147 L40,143 L37,143 L37,147 L30,147 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="tapeecho_node_6" transform="matrix(1 0 0 1 640 320)" d="M132,122 L142,122 L142,142 L132,142 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<!-- The coils behind Clawd. -->
+<path id="tapeecho_node_7" transform="matrix(1 0 0 1 304 195)" d="M-141.07,15.34 L-147.29,14.26 L-143.74,7.36 L-124.83,-3.56 L-97.18,-9.31 L-73.35,-6.67 L-63.86,0.03 L-66.35,3.57 L-74.71,4.87 L-78.06,2.76 L-71.06,-5.38 L-49.06,-13.55 L-21.16,-14.62 L-0.09,-8.24 L5.66,-1.37 L1.54,1.26 L-6.61,0.49 L-8.34,-2.84 L2.52,-10.83 L27.06,-15.33 L54.44,-11.72 L72.24,-2.54 L74.81,3.28 L69.18,4.78 L61.87,2.16 L62.17,-2.16 L76.92,-8.63 L103.36,-8.78 L129.47,-0.81 L143.62,10.04 L143.82,14.02 L135.55,13.91 L135.96,20.29 L148,18.87 L148.75,6.2 L132.21,-6.6 L104.3,-15.11 L75.85,-14.94 L57.83,-6.85 L56.7,5.93 L69.03,11.18 L80.75,5.67 L76.41,-7.4 L56.2,-17.87 L26.95,-21.73 L0.3,-16.83 L-13.89,-6.03 L-10.1,5.85 L3.24,7.43 L12.05,-1.76 L2.98,-13.86 L-20.46,-20.98 L-50.23,-19.84 L-74.35,-10.87 L-84.37,1.68 L-76.23,11.09 L-62.88,8.95 L-58.11,-2.77 L-71.48,-12.79 L-97.56,-15.7 L-127,-9.58 L-147.98,2.57 L-153.47,15.93 L-143.42,21.29 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<path id="tapeecho_node_8" transform="matrix(1 0 0 1 304 178)" d="M-140.56,15.76 L-125.77,5.86 L-105.92,-1.8 L-85.35,-4.88 L-69.04,-3.12 L-60.68,1.24 L-59.95,3.71 L-62.4,5.36 L-66.02,5.58 L-66.82,5.09 L-63.54,-0.02 L-51.79,-7.3 L-33.38,-12.68 L-12.53,-13.72 L5.74,-10.19 L17.23,-4.18 L20.24,0.29 L19.15,1.16 L15.47,1.32 L13.35,0.19 L14.29,-2.61 L22.97,-7.95 L39.42,-11.34 L60,-10.31 L79.74,-4.67 L94.01,3.47 L100.02,10.41 L99.97,11.69 L97.35,11.66 L93.82,9.78 L93.28,7.96 L99.53,3.79 L95.8,-1.41 L87.83,4.6 L88.62,13.51 L95.97,17.91 L104.3,16.41 L105.81,7.67 L97.87,-1.63 L82.15,-10.6 L61.04,-16.63 L39.01,-17.73 L20.82,-13.98 L9.69,-7.05 L7.19,1.92 L13.71,7.48 L22.08,6.85 L26.59,-0.54 L21.18,-9.21 L7.71,-16.28 L-12.12,-20.1 L-34.42,-18.99 L-54.28,-13.2 L-67.75,-4.83 L-73.15,4.14 L-68.54,11.46 L-60.15,11.35 L-53.82,5.52 L-56.27,-3.4 L-67.44,-9.32 L-85.57,-11.27 L-107.56,-7.98 L-128.66,0.14 L-144.11,10.44 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<!-- Clawd: the body, the eyes and the headphones. All share the pivot at the feet, on top of the heap. -->
+<path id="tapeecho_node_9" transform="matrix(1 0 0 1 304 178)" d="M-40,-30 L-30,-30 L-30,-50 L30,-50 L30,-30 L40,-30 L40,-20 L30,-20 L30,-10 L25,-10 L25,0 L20,0 L20,-10 L15,-10 L15,0 L10,0 L10,-10 L-10,-10 L-10,0 L-15,0 L-15,-10 L-20,-10 L-20,0 L-25,0 L-25,-10 L-30,-10 L-30,-20 L-40,-20 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="tapeecho_node_10" transform="matrix(1 0 0 1 304 178)" d="M-20,-40 L-15,-40 L-15,-30 L-20,-30 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="tapeecho_node_12" transform="matrix(1 0 0 1 640 320)" d="M-22.5,-35 L-12.5,-35 L-12.5,-32.5 L-22.5,-32.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="tapeecho_node_11" transform="matrix(1 0 0 1 304 178)" d="M15,-40 L20,-40 L20,-30 L15,-30 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="tapeecho_node_13" transform="matrix(1 0 0 1 640 320)" d="M12.5,-35 L22.5,-35 L22.5,-32.5 L12.5,-32.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="tapeecho_node_14" transform="matrix(1 0 0 1 304 178)" d="M-38,-45 L-35,-45 L-35,-55 L35,-55 L35,-45 L38,-45 L38,-32 L30,-32 L30,-45 L32,-45 L32,-52 L-32,-52 L-32,-45 L-30,-45 L-30,-32 L-38,-32 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<!-- The loop overhead: a ring of tape, open by a hair so that it is one outline. -->
+<path id="tapeecho_node_15" transform="matrix(1 0 0 1 640 320)" d="M44.49,0.55 L43.65,2.31 L41.07,3.79 L36.46,5.03 L30.15,5.81 L22.45,6.1 L13.75,5.95 L4.43,5.47 L-5.1,4.78 L-14.42,4 L-23.11,3.22 L-30.79,2.48 L-37.11,1.78 L-41.76,1.1 L-44.35,0.45 L-44.3,1.13 L-44.13,1.5 L-41.49,0.34 L-36.86,-1.12 L-30.58,-2.72 L-22.95,-4.34 L-14.32,-5.82 L-5.07,-6.98 L4.39,-7.68 L13.65,-7.81 L22.29,-7.29 L29.94,-6.14 L36.23,-4.47 L40.85,-2.44 L43.54,-0.39 L44.46,1.65 L47.52,0.16 L46.08,-2.65 L42.53,-5.4 L37.33,-7.69 L30.61,-9.48 L22.64,-10.67 L13.73,-11.2 L4.25,-11.08 L-5.4,-10.37 L-14.81,-9.18 L-23.58,-7.68 L-31.35,-6.04 L-37.78,-4.39 L-42.65,-2.85 L-45.89,-1.41 L-47.7,1.13 L-45.66,3.59 L-42.39,4.44 L-37.53,5.15 L-31.14,5.86 L-23.42,6.6 L-14.71,7.39 L-5.37,8.17 L4.22,8.86 L13.63,9.35 L22.48,9.5 L30.4,9.2 L37.09,8.38 L42.31,6.95 L45.97,4.79 L47.49,2.16 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1"/>
+<path id="tapeecho_node_16" transform="matrix(1 0 0 1 640 320)" d="M-4,-3 L4,-3 L4,3 L-4,3 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<!-- The coils in front, and the tape's flight over. -->
+<path id="tapeecho_node_17" transform="matrix(1 0 0 1 304 161)" d="M-92.8,4.06 L-77.08,2.76 L-68.76,5.34 L-67.79,7.32 L-70,9.47 L-74.19,10.69 L-75.17,10.93 L-73.82,7.52 L-65.19,-0.09 L-50.01,-7.23 L-31.77,-10.73 L-15.02,-9.5 L-3.83,-4.98 L-0.36,-0.89 L-1.17,0.09 L-4.79,0.82 L-7.59,-0.05 L-7.7,-1.49 L-2.07,-6.44 L11.01,-10.74 L28.62,-11.25 L46.44,-7.09 L60.07,0.11 L66.52,6.87 L66.81,8.48 L64.76,8.47 L60.67,6.82 L59.38,5.13 L61.97,2.42 L72.52,0.23 L89.06,2.38 L107.76,9.82 L110.12,3.87 L90.72,-3.8 L72.47,-6.17 L59.31,-3.4 L53.12,3.78 L56.44,11.61 L64.04,14.83 L71.89,12.38 L72.07,3.68 L63.76,-5.11 L48.62,-13.11 L29.28,-17.62 L10,-17.06 L-4.99,-12.13 L-13.21,-4.75 L-12.68,3.84 L-5.24,7.2 L2.65,5.22 L5.81,-2.59 L-0.39,-10.38 L-13.71,-15.77 L-32.18,-17.12 L-51.95,-13.33 L-68.58,-5.52 L-78.85,3.56 L-81.39,12.41 L-74.51,17.08 L-66.59,14.88 L-61.45,8.2 L-65.2,0.03 L-76.64,-3.63 L-93.32,-2.32 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<path id="tapeecho_node_18" transform="matrix(1 0 0 1 304 144)" d="M-68.31,11.47 L-70.77,15.79 L-75.47,18.59 L-77.08,19.31 L-76.51,18.34 L-70.64,10.65 L-58.52,1.51 L-42.99,-5.01 L-28.07,-6.71 L-17.63,-4.23 L-14.08,-0.99 L-14.69,0.05 L-18.24,1.46 L-21.77,1.21 L-22.26,0.89 L-19.15,-3.32 L-9.27,-8.59 L5.29,-11.02 L20.84,-8.82 L33.4,-2.96 L39.92,3.31 L40.5,5.15 L38.97,5.1 L34.59,3.82 L32.5,1.92 L33.24,0.32 L40.41,-2.15 L53.67,-1.07 L69.52,5.24 L83.79,15.36 L92.92,25.48 L95.47,31.96 L101.39,29.54 L98.15,21.8 L87.98,10.52 L72.58,-0.38 L55.23,-7.27 L39.88,-8.53 L29.48,-4.86 L26.2,3.05 L31.28,9.29 L38.9,11.5 L46.13,8.19 L45.26,-0.23 L36.87,-8.34 L22.6,-14.97 L5.24,-17.42 L-11.21,-14.69 L-23.09,-8.36 L-28.5,-0.55 L-25,6.74 L-17.26,7.79 L-10.09,4.5 L-8.17,-3.44 L-14.97,-10.05 L-27.85,-13.1 L-44.65,-11.19 L-61.67,-4.06 L-75.04,6 L-82.27,15.55 L-81.49,23.95 L-73.47,24.67 L-66.35,20.41 L-62.82,14.76 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<path id="tapeecho_node_19" transform="matrix(1 0 0 1 304 212)" d="M-133.85,-0.38 L-131.74,6.65 L-139.19,9.73 L-145.16,8.29 L-142.28,1.64 L-122.77,-8.9 L-92.62,-14.01 L-65.17,-10.51 L-52.34,-2.37 L-53.82,1.81 L-62.24,3.24 L-66.55,0.69 L-60.08,-7.42 L-36.95,-15.76 L-6.15,-16.8 L18.58,-9.89 L27.1,-1.46 L23.65,1.64 L15.03,1.15 L12.52,-2.49 L23.17,-10.94 L49.35,-16.22 L79.94,-13.12 L101.31,-3.56 L105.89,3.93 L100.74,5.94 L92.72,3.63 L92.4,-1.05 L107.39,-8.58 L135.93,-10.16 L165.44,-3.12 L183.57,8.64 L187.03,3.27 L167.79,-9.08 L136.53,-16.54 L106.02,-14.83 L87.73,-5.43 L87.92,7.86 L101.2,12.33 L112.22,4.85 L105.07,-8.74 L81.46,-19.33 L49.1,-22.61 L20.83,-16.89 L6.74,-5.25 L11.89,6.73 L25.89,7.63 L33.27,-3.16 L21.4,-15.64 L-5.47,-23.16 L-38.06,-22.06 L-63.37,-12.91 L-72.93,0.23 L-63.58,9.5 L-49.82,6.81 L-47.08,-6.02 L-63.31,-16.64 L-92.79,-20.41 L-124.71,-15 L-146.5,-3.17 L-151.11,10.63 L-138.8,16.12 L-126.25,9.93 L-127.55,-1.54 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<path id="tapeecho_node_20" transform="matrix(1 0 0 1 136 132)" d="M2.32,2.21 L8.82,-4.63 L15.24,-10.2 L21.74,-15.15 L28.35,-20.02 L35.01,-25.1 L41.64,-30.39 L48.18,-35.57 L54.55,-40.07 L60.68,-43.33 L66.54,-44.99 L72.3,-45 L78.25,-43.48 L84.5,-40.7 L90.99,-37.2 L97.65,-33.56 L104.39,-30.21 L111.09,-27.28 L117.65,-24.54 L124.04,-21.52 L130.31,-17.68 L136.61,-12.54 L143,-5.94 L149.53,2.03 L154.47,-2.03 L147.78,-10.18 L140.95,-17.24 L134.03,-22.88 L127.09,-27.14 L120.26,-30.39 L113.61,-33.17 L107.09,-36.01 L100.61,-39.23 L94.05,-42.82 L87.32,-46.45 L80.36,-49.52 L73.09,-51.35 L65.64,-51.32 L58.28,-49.26 L51.19,-45.52 L44.34,-40.69 L37.66,-35.4 L31.07,-30.15 L24.52,-25.14 L17.91,-20.28 L11.2,-15.16 L4.39,-9.25 L-2.32,-2.21 Z" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<!-- The sounds on their way, and scraps of tape in the air. -->
+<path id="tapeecho_node_21" transform="matrix(1 0 0 1 640 320)" d="M-18,-1 L-13,-1 L-13,-3 L-6,-3 L-6,-5 L6,-5 L6,5 L-6,5 L-6,3 L-13,3 L-13,1 L-18,1 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="tapeecho_node_22" transform="matrix(1 0 0 1 640 320)" d="M-18,-1 L-13,-1 L-13,-3 L-6,-3 L-6,-5 L6,-5 L6,5 L-6,5 L-6,3 L-13,3 L-13,1 L-18,1 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="tapeecho_node_23" transform="matrix(1 0 0 1 640 320)" d="M-18,-1 L-13,-1 L-13,-3 L-6,-3 L-6,-5 L6,-5 L6,5 L-6,5 L-6,3 L-13,3 L-13,1 L-18,1 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="tapeecho_node_24" transform="matrix(1 0 0 1 640 320)" d="M-18,-1 L-13,-1 L-13,-3 L-6,-3 L-6,-5 L6,-5 L6,5 L-6,5 L-6,3 L-13,3 L-13,1 L-18,1 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="tapeecho_node_25" transform="matrix(1 0 0 1 640 320)" d="M-7,-4 L0,-4 L0,1 L7,1 L7,4 L-3,4 L-3,-1 L-7,-1 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="tapeecho_node_26" transform="matrix(1 0 0 1 640 320)" d="M-7,-4 L0,-4 L0,1 L7,1 L7,4 L-3,4 L-3,-1 L-7,-1 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="tapeecho_node_27" transform="matrix(1 0 0 1 640 320)" d="M-7,-4 L0,-4 L0,1 L7,1 L7,4 L-3,4 L-3,-1 L-7,-1 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="tapeecho_node_28" transform="matrix(1 0 0 1 640 320)" d="M-7,-4 L0,-4 L0,1 L7,1 L7,4 L-3,4 L-3,-1 L-7,-1 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<circle id="tapeecho_palette_0" cx="640" cy="0" r="1" fill="#747474" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_1" cx="640" cy="0" r="1" fill="#525252" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_2" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_3" cx="640" cy="0" r="1" fill="#8A8A8A" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_4" cx="640" cy="0" r="1" fill="#9A9A9A" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_5" cx="640" cy="0" r="1" fill="#6A6A6A" stroke="#0E0E0E" stroke-width="1.5"/>
+<circle id="tapeecho_palette_6" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1"/>
+<circle id="tapeecho_palette_7" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#0E0E0E" stroke-width="1"/>
+<circle id="tapeecho_palette_8" cx="640" cy="0" r="1" fill="#9A9A9A" stroke="#0E0E0E" stroke-width="1"/>
+<circle id="tapeecho_palette_9" cx="640" cy="0" r="1" fill="#707070" stroke="#0E0E0E" stroke-width="1"/>
 </g>

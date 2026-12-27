@@ -92,8 +92,8 @@ def frames(sdk, name, scratch):
 def picture(name, nodes):
     """The artwork with its nodes where one frame put them."""
     art = (HERE / name / "panel.svg.fragment").read_text()
-    palette = {int(i): (colour, width) for i, colour, width in
-               re.findall(name + r'_palette_(\d+)" [^>]*fill="([^"]+)"[^>]*stroke-width="([^"]+)"', art)}
+    palette = {int(i): (colour, line, width) for i, colour, line, width in
+               re.findall(name + r'_palette_(\d+)" [^>]*fill="([^"]+)"[^>]*stroke="([^"]+)"[^>]*stroke-width="([^"]+)"', art)}
 
     def moved(match):
         tag, index = match.group(0), int(match.group(1))
@@ -101,8 +101,8 @@ def picture(name, nodes):
         a, b = scale * cos / 1024 ** 2, scale * sin / 1024 ** 2
         tag = re.sub(r'transform="[^"]*"', f'transform="matrix({a:.4f} {b:.4f} {-b:.4f} {a:.4f} {x / 1024:.2f} {y / 1024:.2f})"', tag)
         if paint and shade in palette:
-            colour, width = palette[shade]
-            tag = re.sub(r'stroke="[^"]*"', f'stroke="{colour}"', tag)
+            colour, line, width = palette[shade]
+            tag = re.sub(r'stroke="[^"]*"', f'stroke="{line}"', tag)
             tag = re.sub(r'stroke-width="[^"]*"', f'stroke-width="{width}"', tag)
             if paint == 2:
                 tag = re.sub(r'fill="[^"]*"', f'fill="{colour}"', tag)

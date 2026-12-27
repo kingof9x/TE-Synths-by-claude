@@ -1,0 +1,27 @@
+{
+  "id": "blot",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "synths"
+  ],
+  "description": "The original OP-1's acid synth: a saw or square into a 303 style filter, with accent.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "archive/op-1-field/blot/blot.pack",
+  "version": 2,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "archive/op-1-field/blot/catalog/picture.png"
+  },
+  "changes": {
+    "path": "archive/op-1-field/blot/catalog/changes.json"
+  },
+  "manual": {
+    "path": "archive/op-1-field/blot/catalog/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

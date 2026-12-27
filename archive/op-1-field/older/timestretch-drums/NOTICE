@@ -1,0 +1,79 @@
+timestretch for the OP-1 Field (open-field pack)
+=================================================
+
+The files in this folder (timestretch.cpp, ts_dsp.h, build.py, recipe.json, tests/stretch_test.cpp, README.md)
+are new work, released under the MIT License below. timestretch_card.s is generated from recipe.json by
+open-field's tools/pack_build.py; timestretch.pack is built from these files with open-field's tools and headers.
+
+No firmware, firmware fragment, device asset, sound, font or image from Teenage Engineering is in this folder.
+
+
+Where the ideas came from
+-------------------------
+
+1. open-xy-core-machines, machines/timestretch (the OP-XY "Timestretch" sample engine)
+   https://github.com/etcetc000/open-xy-core-machines
+
+   The feature set and controls copied as a design only: repitch or timestretch mode, tempo sync to a bar
+   length of 1/4, 1/2, 1, 2, 4 or 8 bars of 4/4, start, end, loop or play once, reverse, per-pad pitch.
+
+   No source code was copied from it. Its machines/timestretch source files carry
+   "SPDX-License-Identifier: AGPL-3.0-only", and its analysis.h and stretch.h are adapted from Capicola
+   (heavylight-industries/capicola, GNU AGPL version 3). The rest of that repository is MIT, under this notice:
+
+       MIT License
+
+       Copyright (c) 2026 Open-XY contributors
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy
+       of this software and associated documentation files (the "Software"), to deal
+       in the Software without restriction, including without limitation the rights
+       to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+       copies of the Software, and to permit persons to whom the Software is
+       furnished to do so, subject to the following conditions:
+
+       The above copyright notice and this permission notice shall be included in all
+       copies or substantial portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+       IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+       AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+       SOFTWARE.
+
+   The time-stretch method in ts_dsp.h is not Capicola's (no keyframe analysis, no sparse line, no leash). It is the
+   textbook two-grain overlap-add with a waveform-similarity splice (the WSOLA idea, Verhelst and Roelands, 1993),
+   written from scratch in whole-number arithmetic.
+
+2. open-field, https://github.com/LaP0573/open-field (MIT, Copyright (c) 2026 open-field contributors)
+
+   timestretch.cpp includes open-field's module/build_r6e_card.h at build time (it is not copied here), and follows
+   the patterns of its examples `thump` and `pluck` (the shift-and-subtract quotient, the painted page). The pack is
+   built with open-field's tools and open-xy's pinned Blackfin toolchain (MIT). The MIT notice above applies to
+   open-field with "open-field contributors" as the copyright holder.
+
+
+MIT License for this folder
+---------------------------
+
+Copyright (c) 2026 timestretch port contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

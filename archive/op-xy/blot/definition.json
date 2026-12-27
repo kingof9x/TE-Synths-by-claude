@@ -1,0 +1,216 @@
+{
+  "schema": 2,
+  "id": "blot",
+  "name": "Blot",
+  "parameters": [
+    {
+      "id": "cutoff",
+      "label": "cutoff",
+      "default": 0.5,
+      "mapping": {
+        "kind": "exponential",
+        "minimum": 30,
+        "maximum": 15360
+      },
+      "unit": "hz",
+      "caption": "value",
+      "slot": 0
+    },
+    {
+      "id": "reso",
+      "label": "reso",
+      "default": 0.55,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 1
+    },
+    {
+      "id": "envmod",
+      "label": "env mod",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "unit": "none",
+      "caption": "value",
+      "precision": 1,
+      "slot": 2
+    },
+    {
+      "id": "decay",
+      "label": "decay ms",
+      "default": 0.35,
+      "mapping": {
+        "kind": "exponential",
+        "minimum": 40,
+        "maximum": 640
+      },
+      "unit": "ms",
+      "caption": "value",
+      "slot": 3
+    },
+    {
+      "id": "wave",
+      "label": "wave",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 0,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 4
+    },
+    {
+      "id": "accent",
+      "label": "accent",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 1,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 5
+    },
+    {
+      "id": "drive",
+      "label": "drive",
+      "default": 0.2,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 2,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 6
+    }
+  ],
+  "presets": {
+    "Init": {
+      "cutoff": 0.5,
+      "reso": 0.55,
+      "envmod": 0.5,
+      "decay": 0.35,
+      "wave": 0,
+      "accent": 0,
+      "drive": 0.2
+    },
+    "Squelch": {
+      "cutoff": 0.38,
+      "reso": 0.88,
+      "envmod": 0.7,
+      "decay": 0.3,
+      "wave": 0,
+      "accent": 0.6,
+      "drive": 0.45
+    },
+    "Square": {
+      "cutoff": 0.45,
+      "reso": 0.6,
+      "envmod": 0.55,
+      "decay": 0.45,
+      "wave": 1,
+      "accent": 0.3,
+      "drive": 0.3
+    },
+    "Rubber": {
+      "cutoff": 0.3,
+      "reso": 0.75,
+      "envmod": 0.9,
+      "decay": 0.15,
+      "wave": 0.5,
+      "accent": 0,
+      "drive": 0.1
+    },
+    "Scream": {
+      "cutoff": 0.55,
+      "reso": 0.97,
+      "envmod": 0.8,
+      "decay": 0.6,
+      "wave": 0,
+      "accent": 1,
+      "drive": 1
+    },
+    "Deep": {
+      "cutoff": 0.25,
+      "reso": 0.3,
+      "envmod": 0.35,
+      "decay": 0.7,
+      "wave": 1,
+      "accent": 0,
+      "drive": 0
+    }
+  },
+  "resources": {
+    "voiceBytes": 28,
+    "voiceAlignment": 4,
+    "voiceCapacity": 8,
+    "sharedBytes": 0,
+    "outputPeakQ31": 1073741824,
+    "outputGainDb": 12,
+    "display": {
+      "stateBytes": 52,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 48,
+      "texts": 16,
+      "palette": 4
+    }
+  },
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "cutoff",
+        false,
+        []
+      ],
+      [
+        "reso",
+        false,
+        []
+      ],
+      [
+        "envmod",
+        false,
+        []
+      ],
+      [
+        "decay",
+        false,
+        []
+      ],
+      [
+        "wave",
+        false,
+        []
+      ],
+      [
+        "accent",
+        false,
+        []
+      ],
+      [
+        "drive",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

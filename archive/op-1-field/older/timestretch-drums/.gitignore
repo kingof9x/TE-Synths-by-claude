@@ -1,0 +1,5 @@
+out/
+tests/*.exe
+tests/*.obj
+tests/stretch_test
+__pycache__/

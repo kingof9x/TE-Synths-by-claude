@@ -1,0 +1,101 @@
+{
+  "about": "blot for the OP-1 Field: op1r's TB-303 style synth (saw .. square into Open303's TB-303 ladder with a decaying filter envelope and accent) as an open-field synth engine of levels 9 and 10. Eight values, 0 to 32767 each (the knob words op1r's blot read): cutoff, reso, env mod, decay; with shift wave, accent, drive, level. About 1 KiB of working memory a voice, cleared by its reset on the display thread. Two sounds of its own, acid and rubber, written into a folder blot of the unit's sound list where the unit has room for them and 20 more. T1 shows the base's blank page, on which it paints the eight values in their units as the sound plays them. It changes no place of the firmware and needs the base. GPL-3.0-or-later (see NOTICE).",
+  "name": "blot",
+  "version": 1,
+  "interface": 1,
+  "build": "build_blot",
+  "sources": [
+    "blot/blot.cpp",
+    "blot/blot_dsp.s",
+    "blot/blot_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "blot_frame",
+    "pick": null,
+    "pictures": false,
+    "input": null,
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "blot",
+        "stereo": false,
+        "cycles": 36000,
+        "voice_bytes": 1024,
+        "voice_align": 32,
+        "render": "blot_render",
+        "reset": "blot_reset",
+        "shown": "blot_shown",
+        "params": [
+          {
+            "name": "cutoff",
+            "low": 0,
+            "high": 32767,
+            "start": 9000
+          },
+          {
+            "name": "reso",
+            "low": 0,
+            "high": 32767,
+            "start": 22000
+          },
+          {
+            "name": "env mod",
+            "low": 0,
+            "high": 32767,
+            "start": 18000
+          },
+          {
+            "name": "decay",
+            "low": 0,
+            "high": 32767,
+            "start": 9000
+          },
+          {
+            "name": "wave",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "accent",
+            "low": 0,
+            "high": 32767,
+            "start": 20000
+          },
+          {
+            "name": "drive",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "level",
+            "low": 0,
+            "high": 32767,
+            "start": 32767
+          }
+        ],
+        "sounds": [
+          {
+            "name": "acid",
+            "file": "acid.json"
+          },
+          {
+            "name": "rubber",
+            "file": "rubber.json"
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

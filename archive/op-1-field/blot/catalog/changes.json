@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Five more sounds: ink bass, rubber, smear, scream and hollow."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "The original OP-1's acid synth in the synth engine list, with three sounds.",
+        "Its page shows Clawd painting an ink blot."
+      ]
+    }
+  ]
+}

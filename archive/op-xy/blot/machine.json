@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "synth",
+  "description": "A TB-303 style synth after blot by pcppcp: saw to square into Open303's ladder, with a decaying filter envelope, accent and drive. Clawd paints the blot.",
+  "presetDefaults": {
+    "amp": {
+      "release": 16384
+    }
+  },
+  "presets": "presets"
+}

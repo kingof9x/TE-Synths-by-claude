@@ -1,0 +1,20 @@
+{
+  "name": "clawd blot",
+  "author": "pcppcp; screen by Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_clawdblot",
+  "sources": [
+    "blot.c",
+    "blot_dsp.S"
+  ],
+  "defaults": [
+    9000,
+    22000,
+    18000,
+    9000
+  ],
+  "screen": {
+    "svg": "blot.svg",
+    "symbol": "SCREEN_clawdblot"
+  }
+}

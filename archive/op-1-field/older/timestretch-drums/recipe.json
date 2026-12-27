@@ -1,0 +1,44 @@
+{
+  "about": "timestretch: a drum engine that sounds (open-field base 63, with base 65's more values and base 39's sample reading). Picked in the drum engine list (shift and T1 on a drum sound playing the drum sampler), each of the 24 keys plays its own slice of the kit's sample, with the key's own start, end, pitch, play mode, direction, pan and gain, either repitched or timestretched (pitch kept), made to last 1/4 to 8 bars at the unit's tempo or played at its own speed. Two more values kept with the sound: mode and length, set by clicking the blue and red knobs on its page (T1). 128 bytes of working memory a voice, eight voices. It changes no place of the firmware and needs the base. Ported from the OP-XY Timestretch machine's design; its sound-making is written fresh (ts_dsp.h), MIT. Not tested on an OP-1 Field.",
+  "name": "timestretch",
+  "version": 1,
+  "interface": 1,
+  "build": "build_ts_timestretch",
+  "sources": [
+    "timestretch/timestretch.cpp",
+    "timestretch/timestretch_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "ts_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "ts_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "drum engine",
+        "name": "timestretch",
+        "shown": "ts_shown",
+        "render": "ts_render",
+        "reset": null,
+        "cycles": 32000,
+        "voice_bytes": 128,
+        "voice_align": 4,
+        "stereo": true,
+        "more": [
+          {"name": "mode", "low": 0, "high": 1, "start": 0},
+          {"name": "length", "low": 0, "high": 6, "start": 0}
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

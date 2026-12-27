@@ -20,7 +20,7 @@ instruments, each on the **OP-1 Field**, the **original OP-1** and the **OP-XY**
 | [Original OP-1](#original-op-1) | [op1r](https://github.com/pcppcp/op1r#readme) | **[op1r web patcher](https://pcppcp.github.io/op1r/web/)** (Chrome or Edge) | [All ten plugins and sounds](docs/dl/clawd-original-op-1.zip) |
 | [OP-XY](#op-xy) | Built with [Open-XY](https://github.com/etcetc000/open-xy) for OS 1.2.1 | **[Open-XY build guide](https://github.com/etcetc000/open-xy/blob/staging/docs/build.md)** | [All ten machine folders](docs/dl/clawd-op-xy-machines.zip) |
 
-The [web page](https://kingof9x.github.io/TE-Synths-by-claude/#downloads) also has a zip for each instrument.
+The [web page](https://kingof9x.github.io/TE-Synths-by-claude/) also has a zip for each instrument.
 
 ### OP-1 Field
 

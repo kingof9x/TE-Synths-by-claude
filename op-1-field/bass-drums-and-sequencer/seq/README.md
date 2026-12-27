@@ -37,12 +37,13 @@ How it talks to acid rain (with acid rain's accent and slide set to *auto*):
 
 ## The page and the knobs
 
-Along the top are the 24 keys, laid out as the keyboard is (it begins at F). The key the knobs are on is orange,
-the key playing is white with a red foot, and a key waiting for the loop's end blinks. Under them the chosen key's
-pattern is drawn as rooftops: each step's height is its pitch (spread over the pattern's own range), its width
-the note length, red steps are accented, a slope joins a slide to the next note, water is a rest and dim steps are
-outside the loop. Clawd runs along the step playing. Sixteen steps show at a time: in a longer pattern the page follows
-the ones playing, and the top right says which they are (`17-32`). Turning **steps** shows the loop's end for a moment.
+Along the top is a map of the chosen key's whole pattern, all of its steps up to 64, with a line every 16. The steps in
+the picture below are lighter, and the one playing has an orange foot. The picture shows the pattern close up, as
+rooftops that go past Clawd while Clawd hops from step to step: each step's height is its pitch (spread over the
+pattern's own range), its width the note length, red steps are accented, a slope joins a slide to the next note and
+water is a rest. The loop's end is joined to its start, where a dashed post stands. With direction on `rand` Clawd leaps
+about the steps in sight, and the picture moves only when a leap goes out of it. The top right names the chosen key,
+and the key playing when it is another one (`key g1  plays b1`).
 
 ![The acid seq page](../docs/screens/seq.gif)
 

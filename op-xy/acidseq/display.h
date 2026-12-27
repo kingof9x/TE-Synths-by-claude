@@ -10,12 +10,14 @@ using Frame = opxy::draw::Frame<0, 0, screen::node_count, screen::text_count, sc
 
 struct DisplayState {
     opxy::u32 started;
+    opxy::u32 key;                 // the key shown
     opxy::u32 serial;              // the player's step count when Clawd last moved
     opxy::i32 since;               // Q10 s since then
+    opxy::i32 base, stand;         // the step at Clawd's usual place, and the one he stands on
+    opxy::u32 gone;                // steps the picture has moved on: which nodes show which step
     opxy::i32 from_x, from_y;      // where the hop began, px
-    opxy::i32 at_x, at_y;          // where Clawd stands, or lands, px
+    opxy::i32 from_slip;           // how far off its place the picture was then, px
+    opxy::i32 at_x, at_y, slip;    // the same now
     opxy::i32 arc;                 // how high this hop goes, px
-    opxy::u32 line;                // the chosen key and its length when last drawn
-    opxy::i32 look;                // Q10 s the page still shows the line's end, after its length changed
 };
 }

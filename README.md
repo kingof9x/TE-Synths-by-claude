@@ -144,7 +144,7 @@ Makes 303-style lines of up to 64 steps, in 64 types, and keeps a different one 
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/acidseq.gif" alt="acid seq on the OP-1 Field" width="320"> | <img src="docs/og/acidseq.png" alt="acid seq on the Original OP-1" width="320"> | <img src="docs/xy/acidseq.gif" alt="acid seq on the OP-XY" width="320"> |
+| <img src="docs/field/acidseq.gif" alt="acid seq on the OP-1 Field" width="320"> | <img src="docs/og/acidseq.gif" alt="acid seq on the Original OP-1" width="320"> | <img src="docs/xy/acidseq.gif" alt="acid seq on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-acidseq.zip) · [Code](op-1-field/bass-drums-and-sequencer/seq) | [Download](docs/dl/clawd-og-acidseq.zip) · [Code](op-1/plugins/acidseq) | [Download](docs/dl/clawd-xy-acidseq.zip) · [Code](op-xy/acidseq) |
 
 - **OP-1 Field:** A pattern on every one of the 24 keys. Hold a key to play its pattern, press another to change at the next step, bar or pattern start. Root is a knob or follows the key. Shift + key picks a key for the knobs without playing it. Generate fills the chosen key, Shift + generate fills all. Up to 64 steps, 64 types of line in eight families, density in percent, swing around 50 like the OP-1's own.

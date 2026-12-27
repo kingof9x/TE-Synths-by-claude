@@ -128,9 +128,9 @@ From 17 on, the eight types of a family differ in rhythm and in how many steps t
 
 **Change** says when another key's line takes over: on the next step at the same place in the bar, when the line
 playing ends its round, or on the next step from its first step. The keys choose lines, so they no longer sound
-their own notes or set the root unless root is "key". The screen shows the 24 keys along the top (chosen key
-orange, playing key white) over the chosen key's line, sixteen steps at a time: in a longer line it follows the ones
-playing and names them at the top right. Accented notes are sent at full velocity and slides are
+their own notes or set the root unless root is "key". The screen shows a map of the chosen key's whole
+line along the top, up to 64 steps, over the line close up, which goes past Clawd as it plays; a dashed post stands
+where the line begins. The top right names the chosen key, and the key playing when it is another. Accented notes are sent at full velocity and slides are
 tied notes, so with acid rain they come out as 303 accents and slides. Settings and lines are not saved
 across a restart; a line is fixed by its number, so it can be dialled in again. The numbers give other lines than in the first version,
 which had one kind of line: they now come from the same generator as on the OP-1 Field and the OP-XY.

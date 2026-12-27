@@ -13,7 +13,7 @@ using opxy::u16;
 using opxy::u32;
 using opxy::u8;
 
-enum { steps_most = AG_STEPS, types_most = AG_TYPES, view_steps = 16, key_count = 24, scale_count = 12 };
+enum { steps_most = AG_STEPS, types_most = AG_TYPES, key_count = 24, scale_count = 12 };
 enum Gate { gate_rest = AG_REST, gate_short = AG_SHORT, gate_half = AG_HALF, gate_long = AG_LONG, gate_slide = AG_SLIDE, gate_count };
 
 struct Scale { u8 count; u8 tones[12]; char name[8]; };

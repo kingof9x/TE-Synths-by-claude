@@ -26,7 +26,7 @@
 #include "../../common/clawd.h"
 #include "../../common/acidgen.h"
 
-enum { AQ_STEPS = AG_STEPS, AQ_VIEW = 16, AQ_KEYS = 24, AQ_PAGES = 4, AQ_SCALES = 7, AQ_NONE = 0xFF, AQ_TIED = 0xFFFF };
+enum { AQ_STEPS = AG_STEPS, AQ_KEYS = 24, AQ_PAGES = 4, AQ_SCALES = 7, AQ_NONE = 0xFF, AQ_TIED = 0xFFFF };
 enum { AQ_CHANGE_STEP, AQ_CHANGE_BAR, AQ_CHANGE_START };
 static const uint8_t aq_rate_ticks[3] = { 48, 24, 12 };              /* 1/8 1/16 1/32 at 96 ticks per beat */
 static const uint8_t aq_auto_bars[5] = { 0, 1, 2, 4, 8 };
@@ -74,7 +74,8 @@ typedef struct {
 } aq_seq_t;
 static aq_seq_t aq[2];
 static uint32_t aq_frames, aq_clock;
-static uint8_t aq_look;                   /* frames the screen still shows the loop's end, after the steps knob turned */
+static uint32_t aq_gone;                  /* steps the screen's picture has moved on, for the skyline behind */
+static uint8_t aq_was;                    /* the step it stood on last */
 
 #ifdef OP1_HOST
 void host_seq_note_on(int mode, int note, int vel);
@@ -211,7 +212,7 @@ void acidseq_turn(int m, int knob, int delta)
     switch (s->page * 4 + knob) {
     case 0: k->type = (uint8_t)aq_clamp(k->type + d, 1, AG_TYPES); break;
     case 1: k->density = (uint8_t)aq_clamp(k->density + d * 2, 0, 100); break;
-    case 2: k->steps = (uint8_t)aq_clamp(k->steps + d, 1, AQ_STEPS); aq_look = 45; break;
+    case 2: k->steps = (uint8_t)aq_clamp(k->steps + d, 1, AQ_STEPS); break;
     case 3: k->octaves = (uint8_t)aq_clamp(k->octaves + d, 0, 4); break;
     case 4: s->accent = (uint8_t)aq_clamp(s->accent + d * 5, 0, 100); break;
     case 5: s->slide = (uint8_t)aq_clamp(s->slide + d * 5, 0, 100); break;
@@ -298,13 +299,29 @@ void acidseq_midi_start(void)
 }
 
 /* ======================= screen (GUI thread) =======================
- * The 24 keys run along the top as the keyboard lies (it begins at F): the chosen key orange, the key playing white
- * with a red foot, a key waiting for the loop's end blinking. Under them a night street: the chosen key's line is
- * ledges at the height of their notes, red where accented, joined to the next where they slide, sixteen at a time: the
- * ones playing, which the top right names in a longer line. Clawd stands
- * on the step that plays and hops from note to note. Steps past the line's length are dim, rests are water. The four
- * pages are tabs under the name. */
+ * A map of the chosen key's whole line, up to 64 steps, runs along the top; the steps in the picture below are lighter
+ * there and the one playing has an orange foot. Under it a night street: the line close up, ledges at the height of
+ * their notes, red where accented, joined to the next where they slide, water for a rest. Clawd hops from note to note
+ * in one place while the street goes past. The line's end is joined to its start, where a dashed post stands. The top
+ * right names the chosen key, and the key playing when it is another. The four pages are tabs under the name. */
 static aq_line_t aq_shown;
+
+enum { AQ_HOME = 113, AQ_PITCH = 25, AQ_MAP_X = 10, AQ_MAP_Y = 33, AQ_MAP_W = 300, AQ_MAP_H = 17 };
+
+/* a box that may begin left of the screen or end right of it */
+static void aq_across(void *r, int x, int y, int w, int h, const uint8_t *c)
+{
+    if (x < 0) { w += x; x = 0; }
+    if (x + w > 320) w = 320 - x;
+    if (w > 0) cw_box(r, x, y, w, h, c);
+}
+/* how wide a step is drawn that has `room`: by its gate and the gate knob */
+static int aq_wide(const aq_seq_t *s, int gate, int room)
+{
+    static const uint8_t part[4] = { 0, 82, 146, 201 };              /* of 256 */
+    int w = gate == AG_SLIDE ? room : room * part[gate] * s->gate / 25600, most = room > 3 && gate != AG_SLIDE ? room - 1 : room;
+    return w > most ? most : w < 2 ? 2 : w;
+}
 
 void acidseq_screen_draw(void *r, int m)
 {
@@ -316,83 +333,95 @@ void acidseq_screen_draw(void *r, int m)
     const int chosen = s->chosen, playing = s->running ? s->playing : AQ_NONE, steps = s->keys[chosen].steps;
     aq_make(s, chosen, &aq_shown);
     aq_frames++;
-    const int X = 16, PW = 18;
     /* the pages, as tabs */
     for (int i = 0; i < AQ_PAGES; i++) {
         int on = i == s->page;
         cw_str_mid(r, 46 + 76 * i, 21, aq_page_name[i], 1, on ? CW_WHITE : CW_DIM);
         if (on) cw_box(r, 46 + 76 * i - 10, 30, 20, 1, CW_CLAWD);
     }
-    /* the 24 keys */
-    for (int k = 0; k < AQ_KEYS; k++) {
-        int black = (0x54A >> ((k + 5) % 12)) & 1, x = 16 + k * 12, y = black ? 34 : 37;
-        int waits = playing != AQ_NONE && k == s->asked && k != playing && (aq_frames / 6) & 1;
-        cw_box(r, x, y, 10, 5, k == chosen ? CW_CLAWD : k == playing ? CW_WHITE : waits ? CW_GREY : black ? CW_FAINT : CW_DIM);
-        if (k == playing) cw_box(r, x, 44, 10, 1, CW_RED);
-    }
+    int cur = playing == chosen && s->step != 0xFF ? s->step : -1;   /* Clawd runs on the key playing only */
+    if (cur >= steps) cur = -1;                                      /* the line was just made shorter */
+    const int at = cur >= 0 ? cur : 0, len = s->len ? s->len : 24;
+    /* In the second half of a step Clawd leaps to the next one, and the street moves on by a step under it. */
+    int32_t fr = cur >= 0 && s->t != 0xFFFF ? (int32_t)s->t * 32767 / len : 0;             /* how far through the step */
+    if (fr > 32767) fr = 32767;
+    int32_t leap = fr < 14746 ? 0 : (fr - 14746) * 20 / 11;                              /* the leap, 0..32767 */
+    if (leap > 32767) leap = 32767;
+    const int slip = (int)(AQ_PITCH * cw_ease_out2(leap) >> 15);
+    if (at != aq_was) { if (cur >= 0) aq_gone++; aq_was = (uint8_t)at; }
     /* night: stars in letters, and a skyline of dots drifting past */
     for (int i = 0; i < 30; i++) {
-        int x = 4 + (int)(cw_hash((unsigned)i, 11) % 52u) * 6, y = 46 + (int)(cw_hash((unsigned)i, 12) % 4u) * 6;
+        int x = 4 + (int)(cw_hash((unsigned)i, 11) % 52u) * 6, y = 52 + (int)(cw_hash((unsigned)i, 12) % 4u) * 6;
         if (cw_hash((unsigned)i, aq_frames / 44 + (unsigned)i) < 50) cw_str(r, x, y, "+", 1, CW_DIM);
         else cw_box(r, x + 2, y + 5, 1, 1, CW_DIM);
     }
-    for (int y = 48; y < 104; y += 7)
+    const unsigned drift = aq_frames / 24u + (aq_gone * AQ_PITCH + (unsigned)slip) / 8u;
+    for (int y = 55; y < 104; y += 7)
         for (int x = 4; x < 320; x += 7) {
-            unsigned u = (unsigned)x + aq_frames / 24u, bld = u / 27u, q = u % 27u;
+            unsigned u = (unsigned)x + drift, bld = u / 27u, q = u % 27u;
             int h = 18 + (int)(cw_hash(bld, 21) % 6u) * 7;
             if (q > 3 && y > 104 - h) cw_box(r, x, y, 1, 1, cw_hash(bld * 9u + q / 7u, (unsigned)y) < 30 ? CW_GREY : CW_DIM);
         }
-    int cur = playing == chosen && s->step != 0xFF ? s->step : -1;     /* Clawd runs on the key playing only */
-    if (cur >= steps) cur = -1;                                      /* the line was just made shorter */
-    const int view = (aq_look ? steps - 1 : cur >= 0 ? cur : 0) & ~(AQ_VIEW - 1);        /* the first step shown */
-    if (aq_look) aq_look--;
     int low = 127, high = -128;                                      /* heights are spread over the whole line's range */
-    for (int i = 0; i < AQ_STEPS && i < ((steps + AQ_VIEW - 1) & ~(AQ_VIEW - 1)); i++) {
+    for (int i = 0; i < steps; i++) {
         if (l->gate[i] == AG_REST) continue;
         if (l->semi[i] < low) low = l->semi[i];
         if (l->semi[i] > high) high = l->semi[i];
     }
     const int spread = high - low < 12 ? 12 : high - low;
 #define AQ_ON(i) (l->gate[i] != AG_REST)
-#define AQ_Y(i) (92 - (l->semi[i] - low) * 40 / spread)
-    for (int i = view; i < view + AQ_VIEW; i++) {
-        int x = X + (i - view) * PW, in = i < steps;
+#define AQ_Y(i) (94 - (l->semi[i] - low) * 24 / spread)
+#define AQ_TOP(j) (AQ_ON(j) ? AQ_Y(j) : 100)
+    /* the map: the whole loop, a post every 16 steps */
+    cw_box(r, AQ_MAP_X - 2, AQ_MAP_Y, AQ_MAP_W + 4, AQ_MAP_H, CW_FAINT);
+    const int each = AQ_MAP_W * 256 / steps > 18 * 256 ? 18 * 256 : AQ_MAP_W * 256 / steps;
+    for (int i = 0; i < steps; i++) {
+        const int x = AQ_MAP_X + (i * each >> 8), room = AQ_MAP_X + ((i + 1) * each >> 8) - x;
+        int off = i - at;                                            /* from Clawd, the shorter way round the loop */
+        if (off * 2 > steps) off -= steps;
+        if (off * 2 <= -steps) off += steps;
+        if (i && !(i & 15)) cw_box(r, x - 1, AQ_MAP_Y + 2, 1, AQ_MAP_H - 4, CW_DIM);
+        if (i == at) cw_box(r, x, AQ_MAP_Y + AQ_MAP_H - 2, room > 3 ? room - 1 : room, 2, CW_CLAWD);
+        if (AQ_ON(i)) cw_box(r, x, AQ_MAP_Y + 12 - (l->semi[i] - low) * 10 / spread, aq_wide(s, l->gate[i], room), 1,
+                             l->acc[i] ? CW_RED : off >= -4 && off <= 7 ? CW_WHITE : CW_GREY);
+    }
+    /* the street */
+    for (int k = -5; k <= 9; k++) {
+        int i = at + k;
+        while (i < 0) i += steps;
+        while (i >= steps) i -= steps;
+        const int x = AQ_HOME + k * AQ_PITCH - slip, next = i + 1 >= steps ? 0 : i + 1;
+        if (x <= -AQ_PITCH || x >= 320) continue;
+        if (i == 0 && x >= 4) for (int y = 52; y < 104; y += 4) cw_box(r, x - 3, y, 1, 2, CW_GREY);
         if (!AQ_ON(i)) {                                             /* a rest: water */
-            for (int q = 0; q < 2; q++) cw_str(r, x + 1 + q * 7, 97, (q + (int)(aq_frames / 18)) & 1 ? "~" : "-", 1, in ? CW_BLUE : CW_DIM);
+            for (int q = 0; q < 2; q++)
+                if (x + 4 + q * 7 >= 0 && x + 10 + q * 7 < 320)
+                    cw_str(r, x + 4 + q * 7, 97, (q + (int)(aq_frames / 18)) & 1 ? "~" : "-", 1, CW_BLUE);
             continue;
         }
-        int y = AQ_Y(i), next = i + 1 >= steps ? 0 : i + 1;
-        const uint8_t *c = !in ? CW_DIM : l->acc[i] ? CW_RED : i == cur ? CW_WHITE : CW_GREY;
-        static const uint8_t wide[5] = { 0, 5, 9, 13, PW - 2 };
-        int w = l->gate[i] == AG_SLIDE ? PW - 2 : wide[l->gate[i]] * s->gate / 100;
-        cw_box(r, x, y, w < 4 ? 4 : w > PW - 2 ? PW - 2 : w, 4, c);
-        for (int yy = y + 7; yy < 100; yy += 6) cw_box(r, x + 3, yy, 1, 3, CW_DIM);      /* what holds the note up */
-        if (in && l->gate[i] == AG_SLIDE && AQ_ON(next) && next > i && next < view + AQ_VIEW) cw_ln(r, x + PW - 3, y + 2, x + PW + 1, AQ_Y(next) + 2, 2, c);
+        const int y = AQ_Y(i), wide = aq_wide(s, l->gate[i], AQ_PITCH), w = wide < 7 ? 7 : wide;
+        const uint8_t *c = l->acc[i] ? CW_RED : k == 0 && cur >= 0 ? CW_WHITE : CW_GREY;
+        aq_across(r, x, y, w, 5, c);
+        for (int yy = y + 8; yy < 101; yy += 6) {                    /* what holds the note up */
+            aq_across(r, x + 3, yy, 1, 3, CW_DIM);
+            if (w > 11) aq_across(r, x + 9, yy, 1, 3, CW_DIM);
+        }
+        if (l->gate[i] == AG_SLIDE && AQ_ON(next) && x >= 0 && x + AQ_PITCH + 2 < 320)
+            cw_ln(r, x + AQ_PITCH - 4, y + 2, x + AQ_PITCH + 1, AQ_Y(next) + 2, 3, c);
     }
-    cw_box(r, X, 105, PW * AQ_VIEW - 2, 1, CW_FAINT);
-    if (cur < view || cur >= view + AQ_VIEW) cur = -1;
-    if (cur >= 0) cw_box(r, X + (cur - view) * PW, 105, PW - 2, 1, CW_RED);
-    /* Clawd runs the line. In the second half of a step it leaps to the next one: a squash, up on a sine ease-out,
-     * down on a cubic ease-in, a squash on landing, leaning the way it goes. Rests are swum. */
+    cw_box(r, AQ_MAP_X, 105, AQ_MAP_W, 1, CW_FAINT);
+    /* Clawd runs the line: a squash, up on a sine ease-out, down on a cubic ease-in, a squash on landing, leaning the
+     * way it goes. Rests are swum. */
     {
-        int i = cur >= 0 ? cur : view, len = s->len ? s->len : 24;
-        int next = i + 1 >= steps ? 0 : i + 1;
-        int32_t fr = cur >= 0 && s->t != 0xFFFF ? (int32_t)s->t * 32767 / len : 0;         /* how far through the step */
-        if (fr > 32767) fr = 32767;
-        int32_t m = fr < 14746 ? 0 : (fr - 14746) * 20 / 11;                             /* the leap, 0..32767 */
-        if (m > 32767) m = 32767;
-#define AQ_TOP(j) (AQ_ON(j) ? AQ_Y(j) : 100)
-        int wrap = next != i + 1 || next == view + AQ_VIEW;         /* the next step is not beside this one: a leap on the spot */
-        int x0 = X + (i - view) * PW - 4, x1 = wrap ? x0 : x0 + PW;
-        int x = x0 + (int)((x1 - x0) * cw_ease_out2(m) >> 15);
-        int y = AQ_TOP(i) + (int)((AQ_TOP(wrap ? i : next) - AQ_TOP(i)) * (m >> 3) >> 12) - (int)((wrap ? 16 : 9) * cw_arc(m) >> 15);
+        const int next = at + 1 >= steps ? 0 : at + 1;
+        int y = AQ_TOP(at) + (int)((AQ_TOP(next) - AQ_TOP(at)) * (leap >> 3) >> 12) - (int)(9 * cw_arc(leap) >> 15);
         cw_pose p = { 0 };
-        p.eyes = (int8_t)(cur >= 0 && AQ_ON(i) && l->acc[i] && fr < 16384 ? CW_EYES_HAPPY : cw_blink(aq_frames) ? CW_EYES_SHUT : CW_EYES_OPEN);
-        p.squash = (int8_t)(cur < 0 ? 0 : fr < 5000 || (fr > 11000 && m == 0) ? 2 : 0);
-        p.arm_l = p.arm_r = (int8_t)(m > 0 && m < 30000 ? 2 : 0);
-        p.lean = (int8_t)(m > 0 && !wrap ? 1 : 0);
-        p.step = (int8_t)(m > 0 ? 1 + ((m >> 13) & 1) : 0);
-        cw_clawd(r, x < 6 ? 6 : x, y - 20 + (AQ_ON(i) ? 0 : 4), 2, &p);
+        p.eyes = (int8_t)(cur >= 0 && AQ_ON(at) && l->acc[at] && fr < 16384 ? CW_EYES_HAPPY : cw_blink(aq_frames) ? CW_EYES_SHUT : CW_EYES_OPEN);
+        p.squash = (int8_t)(cur < 0 ? 0 : fr < 5000 || (fr > 11000 && leap == 0) ? 2 : 0);
+        p.arm_l = p.arm_r = (int8_t)(leap > 0 && leap < 30000 ? 2 : 0);
+        p.lean = (int8_t)(leap > 0 ? 1 : 0);
+        p.step = (int8_t)(leap > 0 ? 1 + ((leap >> 13) & 1) : 0);
+        cw_clawd(r, AQ_HOME, y - 20 + (AQ_ON(at) ? 0 : 4), 2, &p);
     }
 
     const aq_key_t *k = &s->keys[chosen];
@@ -415,8 +444,9 @@ void acidseq_screen_draw(void *r, int m)
                                      { s->change * 16383, s->autob * 8191, s->latch ? 32767 : 0, (k->line - 1) * 334 } };
         for (int i = 0; i < 4; i++) fill[i] = (int16_t)(f[s->page][i] > 32767 ? 32767 : f[s->page][i]);
     }
-    if (steps > AQ_VIEW) q = cw_put(cw_num(cw_put(cw_num(q, view + 1), "-"), view + AQ_VIEW < steps ? view + AQ_VIEW : steps), "  ");
-    cw_put(cw_put(cw_put(cw_put(q, "key "), aq_key_name[chosen % 12]), chosen < 12 ? "1 " : "2 "), s->latch ? "latch" : "hold");
+    q = cw_put(cw_put(cw_put(q, "key "), aq_key_name[chosen % 12]), chosen < 12 ? "1" : "2");
+    if (playing != AQ_NONE && playing != chosen) cw_put(cw_put(cw_put(q, " plays "), aq_key_name[playing % 12]), playing < 12 ? "1" : "2");
+    else cw_put(q, s->latch ? " latch" : " hold");
     cw_frame_draw(r, "acid seq", tag, lab[s->page], (const char (*)[16])val, fill);
 }
 

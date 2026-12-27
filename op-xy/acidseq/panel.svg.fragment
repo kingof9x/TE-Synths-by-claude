@@ -9,128 +9,375 @@
 <text id="acidseq_text_5" transform="matrix(1 0 0 1 125 31)" fill="#FFFFFF" font-family="UniversNextPro-Light" font-size="17.4px">-</text>
 <text id="acidseq_text_6" transform="matrix(1 0 0 1 245 31)" fill="#FFFFFF" font-family="UniversNextPro-Light" font-size="17.4px">-</text>
 <text id="acidseq_text_7" transform="matrix(1 0 0 1 365 31)" fill="#FFFFFF" font-family="UniversNextPro-Light" font-size="17.4px">-</text>
-<text id="acidseq_text_8" transform="matrix(1 0 0 1 5 214)" fill="#707070" font-family="UniversNextPro-Light" font-size="10px">-</text>
-<!-- The 24 keys: still boxes, the two octaves a little apart. -->
-<path d="M48,44 L60,44 L60,50 L48,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M64,44 L76,44 L76,50 L64,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M80,44 L92,44 L92,50 L80,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M96,44 L108,44 L108,50 L96,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M112,44 L124,44 L124,50 L112,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M128,44 L140,44 L140,50 L128,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M144,44 L156,44 L156,50 L144,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M160,44 L172,44 L172,50 L160,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M176,44 L188,44 L188,50 L176,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M192,44 L204,44 L204,50 L192,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M208,44 L220,44 L220,50 L208,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M224,44 L236,44 L236,50 L224,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M244,44 L256,44 L256,50 L244,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M260,44 L272,44 L272,50 L260,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M276,44 L288,44 L288,50 L276,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M292,44 L304,44 L304,50 L292,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M308,44 L320,44 L320,50 L308,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M324,44 L336,44 L336,50 L324,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M340,44 L352,44 L352,50 L340,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M356,44 L368,44 L368,50 L356,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M372,44 L384,44 L384,50 L372,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M388,44 L400,44 L400,50 L388,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M404,44 L416,44 L416,50 L404,50 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M420,44 L432,44 L432,50 L420,50 Z" fill="#3A3A3A" stroke="none"/>
-<!-- The ground, and a tick under every step. -->
+<!-- The map's ground. -->
+<path d="M12,42 L468,42 L468,71 L12,71 Z" fill="#161616" stroke="none"/>
+<!-- The map: a dash a step, a line before steps 17, 33 and 49, and the mark under Clawd's step. -->
+<path id="acidseq_node_0" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_1" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_2" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_3" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_4" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_5" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_6" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_7" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_8" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_9" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_10" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_11" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_12" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_13" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_14" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_15" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_16" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_17" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_18" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_19" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_20" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_21" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_22" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_23" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_24" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_25" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_26" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_27" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_28" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_29" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_30" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_31" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_32" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_33" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_34" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_35" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_36" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_37" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_38" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_39" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_40" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_41" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_42" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_43" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_44" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_45" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_46" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_47" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_48" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_49" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_50" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_51" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_52" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_53" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_54" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_55" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_56" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_57" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_58" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_59" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_60" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_61" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_62" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_63" transform="matrix(1 0 0 1 640 320)" d="M0,0 L5,0 L5,2 L0,2 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_64" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,22 L0,22 Z" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="0.5"/>
+<path id="acidseq_node_65" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,22 L0,22 Z" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="0.5"/>
+<path id="acidseq_node_66" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,22 L0,22 Z" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="0.5"/>
+<path id="acidseq_node_67" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,2 L0,2 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<!-- Night: blocks of flats in halftone dots. Black bars cut each column into its dots; a few windows are lit. -->
+<path d="M3,151 L5,151 L5,193 L3,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M11,151 L13,151 L13,193 L11,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M27,183 L29,183 L29,193 L27,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M35,183 L37,183 L37,193 L35,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M43,183 L45,183 L45,193 L43,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M59,159 L61,159 L61,193 L59,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M67,159 L69,159 L69,193 L67,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M75,159 L77,159 L77,193 L75,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M91,159 L93,159 L93,193 L91,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M99,159 L101,159 L101,193 L99,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M107,159 L109,159 L109,193 L107,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,175 L125,175 L125,193 L123,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M131,175 L133,175 L133,193 L131,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M139,175 L141,175 L141,193 L139,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M155,159 L157,159 L157,193 L155,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M163,159 L165,159 L165,193 L163,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M171,159 L173,159 L173,193 L171,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M187,119 L189,119 L189,193 L187,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M195,119 L197,119 L197,193 L195,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M203,119 L205,119 L205,193 L203,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M219,135 L221,135 L221,193 L219,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M227,135 L229,135 L229,193 L227,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M235,135 L237,135 L237,193 L235,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M251,175 L253,175 L253,193 L251,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M259,175 L261,175 L261,193 L259,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M267,175 L269,175 L269,193 L267,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M283,151 L285,151 L285,193 L283,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M291,151 L293,151 L293,193 L291,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M299,151 L301,151 L301,193 L299,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M315,183 L317,183 L317,193 L315,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M323,183 L325,183 L325,193 L323,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M331,183 L333,183 L333,193 L331,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M347,175 L349,175 L349,193 L347,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M355,175 L357,175 L357,193 L355,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M363,175 L365,175 L365,193 L363,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,159 L381,159 L381,193 L379,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,159 L389,159 L389,193 L387,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,159 L397,159 L397,193 L395,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M411,119 L413,119 L413,193 L411,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M419,119 L421,119 L421,193 L419,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M427,119 L429,119 L429,193 L427,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M443,151 L445,151 L445,193 L443,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M451,151 L453,151 L453,193 L451,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M459,151 L461,151 L461,193 L459,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M475,159 L477,159 L477,193 L475,193 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M0,113 L480,113 L480,119 L0,119 Z" fill="#000000" stroke="none"/>
+<path d="M0,121 L480,121 L480,127 L0,127 Z" fill="#000000" stroke="none"/>
+<path d="M0,129 L480,129 L480,135 L0,135 Z" fill="#000000" stroke="none"/>
+<path d="M0,137 L480,137 L480,143 L0,143 Z" fill="#000000" stroke="none"/>
+<path d="M0,145 L480,145 L480,151 L0,151 Z" fill="#000000" stroke="none"/>
+<path d="M0,153 L480,153 L480,159 L0,159 Z" fill="#000000" stroke="none"/>
+<path d="M0,161 L480,161 L480,167 L0,167 Z" fill="#000000" stroke="none"/>
+<path d="M0,169 L480,169 L480,175 L0,175 Z" fill="#000000" stroke="none"/>
+<path d="M0,177 L480,177 L480,183 L0,183 Z" fill="#000000" stroke="none"/>
+<path d="M0,185 L480,185 L480,191 L0,191 Z" fill="#000000" stroke="none"/>
+<path d="M3,151 L6,151 L6,154 L3,154 Z" fill="#707070" stroke="none"/>
+<path d="M11,191 L14,191 L14,194 L11,194 Z" fill="#707070" stroke="none"/>
+<path d="M43,183 L46,183 L46,186 L43,186 Z" fill="#707070" stroke="none"/>
+<path d="M139,183 L142,183 L142,186 L139,186 Z" fill="#707070" stroke="none"/>
+<path d="M155,159 L158,159 L158,162 L155,162 Z" fill="#707070" stroke="none"/>
+<path d="M171,191 L174,191 L174,194 L171,194 Z" fill="#707070" stroke="none"/>
+<path d="M195,159 L198,159 L198,162 L195,162 Z" fill="#707070" stroke="none"/>
+<path d="M203,119 L206,119 L206,122 L203,122 Z" fill="#707070" stroke="none"/>
+<path d="M203,191 L206,191 L206,194 L203,194 Z" fill="#707070" stroke="none"/>
+<path d="M219,167 L222,167 L222,170 L219,170 Z" fill="#707070" stroke="none"/>
+<path d="M219,175 L222,175 L222,178 L219,178 Z" fill="#707070" stroke="none"/>
+<path d="M227,191 L230,191 L230,194 L227,194 Z" fill="#707070" stroke="none"/>
+<path d="M259,191 L262,191 L262,194 L259,194 Z" fill="#707070" stroke="none"/>
+<path d="M291,167 L294,167 L294,170 L291,170 Z" fill="#707070" stroke="none"/>
+<path d="M299,183 L302,183 L302,186 L299,186 Z" fill="#707070" stroke="none"/>
+<path d="M315,183 L318,183 L318,186 L315,186 Z" fill="#707070" stroke="none"/>
+<path d="M347,175 L350,175 L350,178 L347,178 Z" fill="#707070" stroke="none"/>
+<path d="M419,135 L422,135 L422,138 L419,138 Z" fill="#707070" stroke="none"/>
+<path d="M419,167 L422,167 L422,170 L419,170 Z" fill="#707070" stroke="none"/>
+<path d="M427,143 L430,143 L430,146 L427,146 Z" fill="#707070" stroke="none"/>
+<!-- Where the loop begins, and the stilts: long enough for the highest platform. -->
+<path id="acidseq_node_124" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_125" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_126" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_127" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_128" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_129" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_130" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_131" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_132" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_133" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_134" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_135" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_136" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_137" transform="matrix(1 0 0 1 640 320)" d="M0,0 L1,0 L1,118 L0,118 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_138" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_139" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_140" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_141" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_142" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_143" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_144" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_145" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_146" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_147" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_148" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_149" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_150" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidseq_node_151" transform="matrix(1 0 0 1 640 320)" d="M0,0 L10,0 L10,84 L8,84 L8,2 L2,2 L2,84 L0,84 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<!-- Black bars cut them into dashes, and a black ground hides what reaches below it. -->
+<path d="M0,82 L480,82 L480,86 L0,86 Z" fill="#000000" stroke="none"/>
+<path d="M0,90 L480,90 L480,94 L0,94 Z" fill="#000000" stroke="none"/>
+<path d="M0,98 L480,98 L480,102 L0,102 Z" fill="#000000" stroke="none"/>
+<path d="M0,106 L480,106 L480,110 L0,110 Z" fill="#000000" stroke="none"/>
+<path d="M0,114 L480,114 L480,118 L0,118 Z" fill="#000000" stroke="none"/>
+<path d="M0,122 L480,122 L480,126 L0,126 Z" fill="#000000" stroke="none"/>
+<path d="M0,130 L480,130 L480,134 L0,134 Z" fill="#000000" stroke="none"/>
+<path d="M0,138 L480,138 L480,142 L0,142 Z" fill="#000000" stroke="none"/>
+<path d="M0,146 L480,146 L480,150 L0,150 Z" fill="#000000" stroke="none"/>
+<path d="M0,154 L480,154 L480,158 L0,158 Z" fill="#000000" stroke="none"/>
+<path d="M0,162 L480,162 L480,166 L0,166 Z" fill="#000000" stroke="none"/>
+<path d="M0,170 L480,170 L480,174 L0,174 Z" fill="#000000" stroke="none"/>
+<path d="M0,178 L480,178 L480,182 L0,182 Z" fill="#000000" stroke="none"/>
+<path d="M0,186 L480,186 L480,190 L0,190 Z" fill="#000000" stroke="none"/>
+<path d="M0,194 L480,194 L480,198 L0,198 Z" fill="#000000" stroke="none"/>
+<path d="M0,198 L480,198 L480,220 L0,220 Z" fill="#000000" stroke="none"/>
 <path d="M16,198 L464,198 L464,199 L16,199 Z" fill="#3A3A3A" stroke="none"/>
-<path d="M19,201 L25,201 L25,203 L19,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M47,201 L49,201 L49,203 L47,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M75,201 L77,201 L77,203 L75,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M103,201 L105,201 L105,203 L103,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M131,201 L137,201 L137,203 L131,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M159,201 L161,201 L161,203 L159,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M187,201 L189,201 L189,203 L187,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M215,201 L217,201 L217,203 L215,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M243,201 L249,201 L249,203 L243,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M271,201 L273,201 L273,203 L271,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M299,201 L301,201 L301,203 L299,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M327,201 L329,201 L329,203 L327,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M355,201 L361,201 L361,203 L355,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M383,201 L385,201 L385,203 L383,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M411,201 L413,201 L413,203 L411,203 Z" fill="#5A5A5A" stroke="none"/>
-<path d="M439,201 L441,201 L441,203 L439,203 Z" fill="#5A5A5A" stroke="none"/>
-<!-- Platforms: three widths a step, only one of them shown. -->
-<path id="acidseq_node_0" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_1" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_2" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_3" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_4" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_5" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_6" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_7" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_8" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_9" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_10" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_11" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_12" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_13" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_14" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_15" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_16" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_17" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_18" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_19" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_20" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_21" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_22" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_23" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_24" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_25" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_26" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_27" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_28" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_29" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_30" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_31" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_32" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_33" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_34" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_35" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_36" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_37" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_38" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_39" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_40" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_41" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_42" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_43" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_44" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_45" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_46" transform="matrix(1 0 0 1 640 320)" d="M0,0 L14,0 L14,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_47" transform="matrix(1 0 0 1 640 320)" d="M0,0 L22,0 L22,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<text id="acidseq_text_8" transform="matrix(1 0 0 1 5 214)" fill="#707070" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<!-- Stars. -->
+<path d="M438,88 L440,88 L440,86 L441,86 L441,88 L443,88 L443,89 L441,89 L441,91 L440,91 L440,89 L438,89 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M446,80 L447,80 L447,81 L446,81 Z" fill="#707070" stroke="none"/>
+<path d="M140,104 L141,104 L141,105 L140,105 Z" fill="#707070" stroke="none"/>
+<path d="M288,112 L290,112 L290,110 L291,110 L291,112 L293,112 L293,113 L291,113 L291,115 L290,115 L290,113 L288,113 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M134,120 L135,120 L135,121 L134,121 Z" fill="#707070" stroke="none"/>
+<path d="M122,104 L123,104 L123,105 L122,105 Z" fill="#707070" stroke="none"/>
+<path d="M162,104 L164,104 L164,102 L165,102 L165,104 L167,104 L167,105 L165,105 L165,107 L164,107 L164,105 L162,105 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M176,104 L177,104 L177,105 L176,105 Z" fill="#707070" stroke="none"/>
+<path d="M242,104 L243,104 L243,105 L242,105 Z" fill="#707070" stroke="none"/>
+<path d="M144,80 L146,80 L146,78 L147,78 L147,80 L149,80 L149,81 L147,81 L147,83 L146,83 L146,81 L144,81 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M212,136 L213,136 L213,137 L212,137 Z" fill="#707070" stroke="none"/>
+<path d="M158,80 L159,80 L159,81 L158,81 Z" fill="#707070" stroke="none"/>
+<path d="M330,96 L332,96 L332,94 L333,94 L333,96 L335,96 L335,97 L333,97 L333,99 L332,99 L332,97 L330,97 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M248,96 L249,96 L249,97 L248,97 Z" fill="#707070" stroke="none"/>
+<path d="M290,88 L291,88 L291,89 L290,89 Z" fill="#707070" stroke="none"/>
+<path d="M144,88 L146,88 L146,86 L147,86 L147,88 L149,88 L149,89 L147,89 L147,91 L146,91 L146,89 L144,89 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M356,120 L357,120 L357,121 L356,121 Z" fill="#707070" stroke="none"/>
+<path d="M236,96 L237,96 L237,97 L236,97 Z" fill="#707070" stroke="none"/>
+<path d="M360,120 L362,120 L362,118 L363,118 L363,120 L365,120 L365,121 L363,121 L363,123 L362,123 L362,121 L360,121 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M338,112 L339,112 L339,113 L338,113 Z" fill="#707070" stroke="none"/>
+<path d="M50,136 L51,136 L51,137 L50,137 Z" fill="#707070" stroke="none"/>
+<path d="M48,96 L50,96 L50,94 L51,94 L51,96 L53,96 L53,97 L51,97 L51,99 L50,99 L50,97 L48,97 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M140,112 L141,112 L141,113 L140,113 Z" fill="#707070" stroke="none"/>
+<path d="M428,112 L429,112 L429,113 L428,113 Z" fill="#707070" stroke="none"/>
+<path d="M384,104 L386,104 L386,102 L387,102 L387,104 L389,104 L389,105 L387,105 L387,107 L386,107 L386,105 L384,105 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M272,136 L273,136 L273,137 L272,137 Z" fill="#707070" stroke="none"/>
+<!-- The name in the pixel letters of the OP-1 screens, and a note. -->
+<path d="M374,212 L376,212 L376,214 L374,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M376,206 L378,206 L378,208 L376,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M376,210 L378,210 L378,212 L376,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M376,214 L378,214 L378,216 L376,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M378,206 L380,206 L380,208 L378,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M378,210 L380,210 L380,212 L378,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M378,214 L380,214 L380,216 L378,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M380,206 L382,206 L382,208 L380,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M380,210 L382,210 L382,212 L380,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M380,214 L382,214 L382,216 L380,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M382,208 L384,208 L384,216 L382,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M386,208 L388,208 L388,214 L386,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M388,206 L390,206 L390,208 L388,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M388,214 L390,214 L390,216 L388,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M390,206 L392,206 L392,208 L390,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M390,214 L392,214 L392,216 L390,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M392,206 L394,206 L394,208 L392,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M392,214 L394,214 L394,216 L392,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M394,212 L396,212 L396,214 L394,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M400,206 L402,206 L402,208 L400,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M400,214 L402,214 L402,216 L400,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M402,202 L404,202 L404,204 L402,204 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M402,206 L404,206 L404,216 L402,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M404,214 L406,214 L406,216 L404,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M410,208 L412,208 L412,214 L410,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M412,206 L414,206 L414,208 L412,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M412,214 L414,214 L414,216 L412,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M414,206 L416,206 L416,208 L414,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M414,214 L416,214 L416,216 L414,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M416,208 L418,208 L418,210 L416,210 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M416,214 L418,214 L418,216 L416,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M418,202 L420,202 L420,216 L418,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M434,208 L436,208 L436,210 L434,210 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M434,214 L436,214 L436,216 L434,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M436,206 L438,206 L438,208 L436,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M436,210 L438,210 L438,212 L436,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M436,214 L438,214 L438,216 L436,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M438,206 L440,206 L440,208 L438,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M438,210 L440,210 L440,212 L438,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M438,214 L440,214 L440,216 L438,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M440,206 L442,206 L442,208 L440,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M440,210 L442,210 L442,212 L440,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M440,214 L442,214 L442,216 L440,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M442,212 L444,212 L444,214 L442,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M446,208 L448,208 L448,214 L446,214 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M448,206 L450,206 L450,208 L448,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M448,210 L450,210 L450,212 L448,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M448,214 L450,214 L450,216 L448,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M450,206 L452,206 L452,208 L450,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M450,210 L452,210 L452,212 L450,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M450,214 L452,214 L452,216 L450,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M452,206 L454,206 L454,208 L452,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M452,210 L454,210 L454,212 L452,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M452,214 L454,214 L454,216 L452,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M454,208 L456,208 L456,212 L454,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M458,208 L460,208 L460,210 L458,210 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M460,206 L462,206 L462,208 L460,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M460,210 L462,210 L462,212 L460,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M462,206 L464,206 L464,208 L462,208 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M462,210 L464,210 L464,212 L462,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M464,208 L466,208 L466,212 L464,212 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M466,206 L468,206 L468,216 L466,216 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M354,211 L358,211 L358,204 L364,204 L364,206 L360,206 L360,214 L358,214 L358,215 L354,215 Z" fill="#D97757" stroke="none"/>
+<!-- Platforms: three widths a slot, only one of them shown. -->
+<path id="acidseq_node_68" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_69" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_70" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_71" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_72" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_73" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_74" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_75" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_76" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_77" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_78" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_79" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_80" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_81" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_82" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_83" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_84" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_85" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_86" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_87" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_88" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_89" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_90" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_91" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_92" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_93" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_94" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_95" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_96" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_97" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_98" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_99" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_100" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_101" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_102" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_103" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_104" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_105" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_106" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_107" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_108" transform="matrix(1 0 0 1 640 320)" d="M0,0 L20,0 L20,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_109" transform="matrix(1 0 0 1 640 320)" d="M0,0 L30,0 L30,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
 <!-- Slides: a stair from a step to the next. -->
-<path id="acidseq_node_48" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_49" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_50" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_51" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_52" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_53" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_54" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_55" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_56" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_57" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_58" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_59" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_60" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_61" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_62" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<path id="acidseq_node_63" transform="matrix(1 0 0 1 640 320)" d="M0,0 L6,0 L6,4 L0,4 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
-<!-- The edit view's cursor, the chosen key and the playing key. -->
-<path id="acidseq_node_64" transform="matrix(1 0 0 1 640 320)" d="M0,0 L26,0 L26,2 L0,2 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="acidseq_node_65" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,6 L0,6 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="acidseq_node_66" transform="matrix(1 0 0 1 640 320)" d="M0,0 L12,0 L12,2 L0,2 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="acidseq_node_110" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_111" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_112" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_113" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_114" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_115" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_116" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_117" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_118" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_119" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_120" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_121" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_122" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<path id="acidseq_node_123" transform="matrix(1 0 0 1 640 320)" d="M0,0 L8,0 L8,6 L0,6 Z" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
+<!-- Water: ~-~ for a rest. -->
+<path id="acidseq_node_152" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_153" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_154" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_155" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_156" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_157" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_158" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_159" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_160" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_161" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_162" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_163" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_164" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path id="acidseq_node_165" transform="matrix(1 0 0 1 640 320)" d="M0,2 L2,2 L2,0 L8,0 L8,2 L14,2 L14,0 L20,0 L20,2 L22,2 L22,4 L18,4 L18,2 L16,2 L16,4 L6,4 L6,2 L4,2 L4,4 L0,4 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<!-- The edit view's cursor. -->
+<path id="acidseq_node_166" transform="matrix(1 0 0 1 640 320)" d="M0,0 L36,0 L36,2 L0,2 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
 <!-- Clawd: the body with its legs, then the eyes. All share the pivot at the feet. -->
-<path id="acidseq_node_67" transform="matrix(1 0 0 1 0 0)" d="M-16,-12 L-12,-12 L-12,-20 L12,-20 L12,-12 L16,-12 L16,-8 L12,-8 L12,-4 L10,-4 L10,0 L8,0 L8,-4 L6,-4 L6,0 L4,0 L4,-4 L-4,-4 L-4,0 L-6,0 L-6,-4 L-8,-4 L-8,0 L-10,0 L-10,-4 L-12,-4 L-12,-8 L-16,-8 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
-<path id="acidseq_node_68" transform="matrix(1 0 0 1 0 0)" d="M-8,-16 L-6,-16 L-6,-12 L-8,-12 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="acidseq_node_70" transform="matrix(1 0 0 1 640 320)" d="M-9,-14 L-5,-14 L-5,-13 L-9,-13 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="acidseq_node_69" transform="matrix(1 0 0 1 0 0)" d="M6,-16 L8,-16 L8,-12 L6,-12 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
-<path id="acidseq_node_71" transform="matrix(1 0 0 1 640 320)" d="M5,-14 L9,-14 L9,-13 L5,-13 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidseq_node_167" transform="matrix(1 0 0 1 0 0)" d="M-24,-18 L-18,-18 L-18,-30 L18,-30 L18,-18 L24,-18 L24,-12 L18,-12 L18,-6 L15,-6 L15,0 L12,0 L12,-6 L9,-6 L9,0 L6,0 L6,-6 L-6,-6 L-6,0 L-9,0 L-9,-6 L-12,-6 L-12,0 L-15,0 L-15,-6 L-18,-6 L-18,-12 L-24,-12 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="acidseq_node_168" transform="matrix(1 0 0 1 0 0)" d="M-12,-24 L-9,-24 L-9,-18 L-12,-18 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidseq_node_170" transform="matrix(1 0 0 1 640 320)" d="M-13.5,-21 L-7.5,-21 L-7.5,-19.5 L-13.5,-19.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidseq_node_169" transform="matrix(1 0 0 1 0 0)" d="M9,-24 L12,-24 L12,-18 L9,-18 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidseq_node_171" transform="matrix(1 0 0 1 640 320)" d="M7.5,-21 L13.5,-21 L13.5,-19.5 L7.5,-19.5 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
 <circle id="acidseq_palette_0" cx="640" cy="0" r="1" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="0.5"/>
 <circle id="acidseq_palette_1" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
-<circle id="acidseq_palette_2" cx="640" cy="0" r="1" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<circle id="acidseq_palette_2" cx="640" cy="0" r="1" fill="#707070" stroke="#707070" stroke-width="0.5"/>
 <circle id="acidseq_palette_3" cx="640" cy="0" r="1" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
 </g>

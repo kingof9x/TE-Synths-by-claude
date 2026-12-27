@@ -76,8 +76,7 @@ static void swing_and_length(int render)
     na = bar(0, a); nb = bar(0, b);
     CHECK(!same(a, na, b, nb), "64 steps: the second bar is the first again");
     if (render) {
-        for (int i = 0; i < 60; i++) { pt_frame_start(); acidseq_screen_draw(host_raster(), 0); }   /* past the look at the loop's end */
-        ticks(0, 40); shot("64 steps: 33 to 48 playing"); ticks(0, 96 * 8 - 40); } else ticks(0, 96 * 8);
+        ticks(0, 40); shot("64 steps"); ticks(0, 96 * 8 - 40); } else ticks(0, 96 * 8);
     nb = bar(0, b);
     CHECK(same(a, na, b, nb), "64 steps: the line does not come round after four bars");
     acidseq_key_up(0, 20);
@@ -223,6 +222,14 @@ int main(int argc, char **argv)
     acidseq_all_off(1);
     CHECK(pt_seq_held[1] == 0, "all off left a note on");
     swing_and_length(render);
+    /* the picture goes past under Clawd: every part of the way, in long and short loops, keeps to the screen */
+    acidseq_key_down(0, 60, 2, 0);
+    for (int steps = 64; steps >= 1; steps = steps * 2 / 3) {
+        acidseq_turn(0, 2, -100 * 1024); acidseq_turn(0, 2, (steps - 1) * 1024);
+        acidseq_turn(0, 1, 100 * 1024);
+        for (int i = 0; i < 24 * 66 / 5; i++) { ticks(0, 5); pt_frame_start(); acidseq_screen_draw(host_raster(), 0); }
+    }
+    acidseq_key_up(0, 2);
     CHECK(pt_lines_on_screen(), "screen: lines off the screen");
     return pt_done();
 }

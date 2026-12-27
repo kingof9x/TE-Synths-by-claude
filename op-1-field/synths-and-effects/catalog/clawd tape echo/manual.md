@@ -2,7 +2,7 @@
 
 A tape echo in time with the tempo: repeats that darken or thin, a pitch slide when the time changes, and a little wow and flutter.
 
-![Clawd on a heap of spilled tape](screen.png)
+![Clawd feeding loops of tape back into the machine](screen.png)
 
 > A beta. An earlier build played on an OP-1 Field; this one has only passed its tests on a computer. Please report what you find.
 
@@ -41,4 +41,4 @@ Hold shift to see them. They work where the whole tape can be heard: on the mast
 
 ## The page
 
-A tape machine whips its tape onto a heap of coils, and Clawd stands on the heap in headphones, whirling a loop overhead. Every sound throws Clawd up and runs down the tape as a bright bulge, one coil for each repeat. More feedback makes a deeper heap, and tone colours the tape: dark brown, tan, or thin blue.
+One strand of tape leaves the machine at the bottom, runs along the floor and up over Clawd, who feeds it back in at the top in loops. The loops are alive: each grows and shrinks and goes from round to wide to tall by itself, and a sound that comes through blows it open. Every sound rides the tape all the way round in the time the echo takes and goes back in as its repeat is heard, then round again, dimmer. Time takes Clawd further from the machine, feedback adds loops, and tone colours the tape: dark brown, tan, or thin blue.

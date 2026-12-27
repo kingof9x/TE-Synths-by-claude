@@ -6,26 +6,20 @@ namespace tapeecho {
 namespace screen {
 using opxy::i32;
 
-// Node numbers, as the artwork names them.
-const unsigned haze = 0, spool = 1, spoke = 3, flash = 5, body = 9, eye_open = 10, eye_shut = 12, phones = 14;
-const unsigned loop = 15, tape = 20, bulge = 21, scrap = 25;
-const unsigned node_count = 29, palette_count = 10, row_count = 5, bulge_count = 4, scrap_count = 4;
-const unsigned row_node[5] = {19, 7, 8, 17, 18};
-const unsigned mark_shade = 6, mark_shades = 4;
+// Node numbers, as the artwork names them. The loops, the line and the arc are also the frame's paths.
+const unsigned loop = 0, line = 4, arc = 5, haze = 6, ring = 7, spool = 8, spoke = 10, flash = 12, floor = 15;
+const unsigned body = 16, eye_open = 17, eye_shut = 19, phones = 21, mark = 22;
+const unsigned node_count = 30, palette_count = 10, loop_count = 4, mark_count = 4, points = 32;
+const unsigned wound_shade = 3, mark_shade = 6, mark_shades = 4;
 
-// Places, px.
-const i32 heap_x = 304, ground = 212, lift = 17, slot_x = 136, slot_y = 132, flight_length = 152, haze_y = 122;
+// Places, px. The line and the arc are drawn about their own middles.
+const i32 feet_x = 304, feet_y = 212, slot_x = 136, in_y = 76, floor_y = 206, floor_end = 326, hand_x = 264, hand_y = 186;
+const i32 line_x = 202, line_y = 128, arc_x = 306, arc_y = 166, haze_y = 164, top = 45;
 const i32 spool_x[2] = {44, 102}, spool_y = 100;
 
-// The way of a sound: along the flight from the slot, then along each coil, in 16 steps.
-const i32 steps = 16;
-const opxy::i16 flight[17][2] = {{0, 0}, {10, -10}, {19, -17}, {28, -24}, {38, -32}, {48, -39}, {57, -45}, {66, -48}, {76, -48}, {86, -44}, {95, -39}, {104, -34}, {114, -30}, {124, -25}, {133, -20}, {142, -11}, {152, 0}};
-const opxy::i16 coil[5][17][2] = {
-    {{-131, -1}, {-138, 13}, {-146, 1}, {-99, -17}, {-52, -7}, {-59, 7}, {-67, -6}, {-20, -21}, {27, -8}, {20, 5}, {12, -8}, {59, -19}, {106, -3}, {99, 9}, {91, -4}, {138, -13}, {185, 6}},
-    {{136, 17}, {147, 9}, {107, -11}, {62, -6}, {66, 8}, {77, -2}, {38, -18}, {-8, -9}, {-3, 5}, {8, -6}, {-32, -18}, {-77, -5}, {-73, 8}, {-62, -3}, {-101, -12}, {-147, 6}, {-142, 18}},
-    {{-142, 13}, {-108, -5}, {-70, -7}, {-57, 4}, {-66, 9}, {-68, 0}, {-42, -14}, {-1, -15}, {22, -3}, {18, 5}, {10, -1}, {27, -12}, {66, -12}, {98, 3}, {102, 14}, {91, 11}, {98, 1}},
-    {{109, 7}, {73, -3}, {56, 4}, {63, 11}, {70, 7}, {53, -8}, {17, -15}, {-8, -6}, {-8, 3}, {2, 1}, {-6, -10}, {-38, -13}, {-70, -1}, {-78, 12}, {-68, 12}, {-67, 2}, {-93, 1}},
-    {{-66, 13}, {-74, 21}, {-80, 18}, {-63, 0}, {-32, -10}, {-12, -4}, {-15, 4}, {-25, 2}, {-16, -9}, {13, -14}, {39, -3}, {42, 8}, {32, 6}, {32, -3}, {56, -4}, {87, 14}, {98, 31}}
-};
+// The tape along the floor, from the lower head, in 16 steps, px; and once round a loop: sine and 1 - cosine, Q10.
+const i32 floor_steps = 16;
+const opxy::i16 floor_at[17][2] = {{141, 146}, {150, 155}, {154, 176}, {160, 197}, {174, 206}, {187, 205}, {199, 204}, {212, 205}, {225, 206}, {237, 205}, {250, 204}, {263, 205}, {275, 206}, {288, 206}, {301, 206}, {313, 206}, {326, 206}};
+const opxy::i16 round_at[32][2] = {{0, 0}, {200, 20}, {392, 78}, {569, 173}, {724, 300}, {851, 455}, {946, 632}, {1004, 824}, {1024, 1024}, {1004, 1224}, {946, 1416}, {851, 1593}, {724, 1748}, {569, 1875}, {392, 1970}, {200, 2028}, {0, 2048}, {-200, 2028}, {-392, 1970}, {-569, 1875}, {-724, 1748}, {-851, 1593}, {-946, 1416}, {-1004, 1224}, {-1024, 1024}, {-1004, 824}, {-946, 632}, {-851, 455}, {-724, 300}, {-569, 173}, {-392, 78}, {-200, 20}};
 }
 }

@@ -2,7 +2,7 @@
 
 47 synthesis models as a synth engine, based on Braids, the open-source module code by Emilie Gillet: from classic waves to plucked strings, bells, vowels and drums, with FM, bit and rate reduction and drift. Ported from Macro Osc for the OP-XY. An independent port: Mutable Instruments has no part in it.
 
-![Clawd between two paisley ornaments](screen.png)
+![Clawd patched to two wheels of paisleys](screen.png)
 
 > A beta. It passes its tests on a computer, and nobody has confirmed it on an OP-1 Field yet. Please report what you find.
 
@@ -45,4 +45,4 @@ Timbre and color do something different in each model, as on Braids.
 
 `T1`
 
-The model's name stands on top. Clawd stands between two mirrored paisley ornaments, after the art printed on the Braids module, on a field of typed characters. A wave runs round inside each ornament: the model gives its shape, timbre raises its overtones and color adds a second wave. FM shakes it, bits step it, rate holds it and drift rocks the ornament. A note swells the wave and makes Clawd hop.
+The model's name stands on top. Clawd is patched with cables to two mirrored wheels, each a pair of paisleys in a scalloped edge, after the art printed on the Braids module. They turn against each other on a field of typed characters. A wave runs round inside each paisley: the model gives its shape, timbre raises its overtones and color adds a second wave. FM shakes it, bits step it, rate holds it and drift rocks the wheels. A note swells the wave and makes Clawd hop.

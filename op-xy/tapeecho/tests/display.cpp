@@ -25,7 +25,7 @@ int main() {
     film_one("longest, most feedback", 7, 1, 1, 22050);
     film_one("shortest, sixteenths", 0, 1, 0.5, 5512);
     film_one("reduced motion", 5, 1, 1, 22050, true);
-    check("the page's state is as declared", sizeof(tapeecho::DisplayState) == 64);
+    check("the page's state is as declared", sizeof(tapeecho::DisplayState) == 68);
     if (!failures) std::puts("tape echo: all page checks passed");
     return failures ? 1 : 0;
 }

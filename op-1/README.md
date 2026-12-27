@@ -103,9 +103,9 @@ the firmware's own peak data for the recording.
 ![clawd braids](docs/screens/macroosc.png)
 
 Model, timbre, color, tone. Models: saw sq, super, sync, fold, fm, vowel, pluck, noise. What timbre and color do in
-each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c). Clawd stands between two paisley ornaments
-after the art printed on Mutable Instruments' Braids module. The model shapes the wave that runs round inside them, timbre
-raises its overtones, color adds a second wave and tone lights the lace.
+each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c). Clawd is patched with cables to two
+turning wheels of paisleys, after the art printed on Mutable Instruments' Braids module. The model shapes the wave that
+runs round inside them, timbre raises its overtones, color adds a second wave and tone lights the lace.
 
 ### clawd acid seq
 ![clawd acid seq](docs/screens/acidseq.png)
@@ -177,8 +177,10 @@ the feedback. On the master, spread sets how far apart the walls stand.
 Time, feedback (to 98 %), tone, mix. Each repeat passes the tone filter (low: darker, high: thinner) and a soft clip.
 Turning time slides the pitch like a tape machine, and the speed wanders a little by itself.
 
-Clawd stands on a heap of tape spilled from the machine. Every sound throws Clawd up and runs down the tape as a bright
-bulge, one coil a repeat. More feedback makes a deeper heap, and tone colours the tape.
+One strand of tape leaves the machine at the bottom, runs along the floor and up over Clawd, who feeds it back in at the
+top in loops. The loops grow, shrink and change shape by themselves, and a sound that comes through blows them open. Each
+sound rides the tape round in the time the echo takes, and again for each repeat, dimmer. Time takes Clawd further from the
+machine, feedback adds loops, and tone colours the tape: dark green, green, or thin blue.
 
 ### clawd spew
 ![clawd spew](docs/screens/spew.png)

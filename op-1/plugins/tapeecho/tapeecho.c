@@ -47,102 +47,95 @@ static void te_render_stereo(int pos, int16_t *l, int16_t *r, const int16_t *p) 
 const op1_fx_t FX_tapeecho = { te_init, te_render, { OP1_PRESS_LIST(FXC_LENGTHS), OP1_PRESS_NONE, OP1_PRESS_NONE, OP1_PRESS_NONE },
                                te_render_stereo };
 
-/* ---- the screen (GUI thread): the tape has got out. The machine at the left whips it over in an arc to a heap that
- * never lies still, as deep as the feedback. Clawd stands on the heap, whirls a loop of it overhead, and is thrown up
- * by every sound. The sound runs down the tape as a bright bulge: to the heap in the time the echo takes, then down one
- * coil of it a repeat, dimmer by the feedback. Tone colours the tape: brown dark, tan open, blue thin. ---- */
+/* ---- the screen (GUI thread): Clawd keeps a loop of tape going. One strand leaves the machine at the bottom, runs along
+ * the floor and up over Clawd, who feeds it back in at the top in loops. The loops are alive: each grows and shrinks and
+ * goes from round to wide to tall by itself, and a sound that comes through blows it open. A sound rides the strand all the
+ * way round in the time the echo takes, and goes back in to be heard; then round again, dimmer by the feedback. Time takes
+ * Clawd further from the machine, feedback adds loops. Tone colours the tape: dark green dark, green open, blue thin. ---- */
 static fx_ear te_ear;
-static const uint8_t TE_BROWN[4] = { 0x8A, 0x65, 0x3C, 0xFF }, TE_UMBER[4] = { 0x5C, 0x43, 0x27, 0xFF }, TE_TAN[4] = { 0xC9, 0xA2, 0x71, 0xFF },
-                     TE_SKY[4] = { 0x7A, 0xA4, 0xCC, 0xFF }, TE_DEEP[4] = { 0x3C, 0x60, 0x87, 0xFF }, TE_EDGE[4] = { 0x14, 0x0E, 0x08, 0xFF };
-enum { TE_X = 202, TE_HALF = 116, TE_TOP = 20, TE_SOUTH = 107, TE_BENDS = 23, TE_RAD = 1304 };
+static const uint8_t TE_DARK[4] = { 0x00, 0x8A, 0x58, 0xFF }, TE_DEEP[4] = { 0x06, 0x2A, 0x1C, 0xFF }, TE_NIGHT[4] = { 0x1B, 0x3B, 0x60, 0xFF };
+enum { TE_TOP = 20, TE_SOUTH = 107, TE_FLOOR = 102, TE_POINTS = 72, TE_LOOPS = 3 };
 
-static struct {
-    int pile, rows, kick, slow, haze, bright, y;            /* the heap; kick: 256 as a sound comes in, dying away */
-    int32_t run, wave_a, wave_b, wave_k;
-    uint32_t run_q8, reel_q8;                               /* how far the tape and the spools have run: 256ths of an angle */
-} te_heap;
-typedef struct { int x, y; } te_dot;
-typedef struct { int row, share, half, lift, ring, loops; int32_t phase; } te_coil;
+/* a sound on its way round: how far along the tape (0 .. 4096), and how strong it still is (0 .. 256) */
+typedef struct { int along, strong; } te_sound;
+/* the strand: a run of points from the machine's lower slot round to its upper one, and how far along each lies, px */
+static struct { int16_t x[TE_POINTS], y[TE_POINTS], far[TE_POINTS]; int count; } te_tape;
+static struct { int cx, cy, glow, ring, ringing, y; uint32_t ms; uint8_t hill[41]; } te_room;
+static uint32_t te_reel_q8;
 
-static int te_bell(int x) { const int u = (x - TE_X) * 256 / TE_HALF; return fx_held(256 - u * u / 256, 0, 256); }
-static int te_wobble(int x)                                 /* in 256ths of a pixel */
-{ return fx_sin(x * 48 + te_heap.wave_a) * 3 + fx_sin(x * 86 - te_heap.wave_b) * 2 + fx_sin(x * 68 + te_heap.wave_k) * te_heap.kick / 48; }
-static int te_crest(int x)
+static void te_put(int x, int y)
 {
-    const int up = te_bell(x);
-    return TE_SOUTH - 3 - te_heap.pile * up / 256 * (2048 + te_heap.slow) / 2048 - te_wobble(x) * up / 65536;
+    const int n = te_tape.count;
+    if (n >= TE_POINTS) return;
+    x = fx_held(x, 4, 315); y = fx_held(y, TE_TOP + 3, TE_FLOOR - 2);
+    te_tape.far[n] = (int16_t)(n ? te_tape.far[n - 1] + fx_far(x - te_tape.x[n - 1], y - te_tape.y[n - 1]) : 0);
+    te_tape.x[n] = (int16_t)x;
+    te_tape.y[n] = (int16_t)y;
+    te_tape.count++;
 }
-/* one coil of the heap, from its feet (row 0) up: `along` runs 0 to 256 from one end to the other */
-static te_coil te_coil_of(int r, uint32_t ms)
+/* a curve on from the last point, pulled towards b and c on its way to d */
+static void te_curve(int bx, int by, int cx, int cy, int dx, int dy, int steps)
 {
-    te_coil c;
-    c.row = r;
-    c.share = r * 256 / te_heap.rows;
-    c.half = 108 - 108 * c.share / 512;
-    c.lift = te_heap.pile * (26 + c.share) / 256;
-    c.ring = (te_heap.pile * 3 / (te_heap.rows * 4) + 6) * (1024 + fx_sin(r * 3000 + fx_turn(ms, 600))) / 1024;
-    c.loops = c.share > 128 ? 3 : 4;
-    c.phase = (r & 1 ? te_heap.run : -te_heap.run) + r * 2217;
-    return c;
-}
-static te_dot te_at(const te_coil *c, int along)
-{
-    te_dot d;
-    const int e = c->row & 1 ? 256 - along : along;
-    const int32_t a = e * 32 * c->loops + c->phase;
-    const int ring = c->ring + c->ring * te_heap.kick / 256 * fx_sin(e * 46 + c->row * TE_RAD) / 512;
-    d.x = TE_X - c->half + 2 * c->half * e / 256 + fx_sin(a + 2048) * ring / 128 + fx_sin(along * 46 + c->row * TE_RAD - te_heap.run) * 3 / 256;
-    d.x = fx_held(d.x, 3, 316);
-    const int up = te_bell(d.x);
-    d.y = TE_SOUTH - 4 - c->lift * (64 + up * 3 / 4) / 256 - ring * 5 / 8 + fx_sin(a) * ring / 256 - te_wobble(d.x) * c->share / 65536;
-    d.y = fx_held(d.y, TE_TOP, TE_SOUTH - 3);
-    return d;
-}
-/* the tape's flight from the machine's slot (from) over to the heap (to) */
-static te_dot te_from, te_to;
-static int te_high;
-static te_dot te_fly(int along)
-{
-    te_dot d;
-    const int arch = along * (256 - along) / 64;
-    d.x = te_from.x + (te_to.x - te_from.x) * along / 256 + fx_sin(along * 41 - te_heap.run * 3 / 2) * 5 / 256 * along / 256;
-    d.y = te_from.y + (te_to.y - te_from.y) * along / 256 - te_high * arch / 256 + fx_sin(along * 56 - 3 * te_heap.run) * 3 / 256 * arch / 256;
-    d.y = fx_held(d.y, TE_TOP + 1, TE_SOUTH - 3);
-    return d;
-}
-static te_dot te_path(const te_coil *c, int along) { return c ? te_at(c, along) : te_fly(along); }
-/* tape along a coil, or along the flight (0): a dark edge under it, then the tape */
-static void te_ribbon(void *r, const te_coil *c, int bends, const uint8_t *tape)
-{
-    te_dot at[TE_BENDS + 1];
-    for (int i = 0; i <= bends; i++) at[i] = te_path(c, i * 256 / bends);
-    for (int i = 1; i <= bends; i++) cw_ln(r, at[i - 1].x, at[i - 1].y, at[i].x, at[i].y, 5, TE_EDGE);
-    for (int i = 1; i <= bends; i++) cw_ln(r, at[i - 1].x, at[i - 1].y, at[i].x, at[i].y, 3, tape);
-}
-/* a sound on its way down the tape: a bright bulge with a tail */
-static void te_bulge(void *r, const te_coil *c, int along, int strong)
-{
-    for (int i = 3; i >= 0; i--) {
-        const int e = along - i * 9, z = (i ? 6 - i : 9) * (140 + strong * 154 / 256) / 256;
-        if (e < 0) continue;
-        const te_dot d = te_path(c, e);
-        cw_box(r, d.x - z / 2, d.y - z / 2, z, z, fx_grey(i > 1 ? strong / 2 : strong < 128 ? 128 : strong));
+    const int ax = te_tape.x[te_tape.count - 1], ay = te_tape.y[te_tape.count - 1];
+    for (int i = 1; i <= steps; i++) {
+        const int q = i * 64 / steps, u = 64 - q, a = u * u * u, b = 3 * u * u * q, c = 3 * u * q * q, d = q * q * q;
+        te_put((a * ax + b * bx + c * cx + d * dx) >> 18, (a * ay + b * by + c * cy + d * dy) >> 18);
     }
 }
-/* the haze over the heap, which thumps with each sound, and the machine's own dots */
-static void te_row(int y) { te_heap.y = y; }
+/* the place `v` px along the strand */
+static void te_at(int v, int *x, int *y)
+{
+    int i = 1;
+    while (i < te_tape.count - 1 && te_tape.far[i] < v) i++;
+    const int wide = te_tape.far[i] - te_tape.far[i - 1], part = wide > 0 ? fx_held(v - te_tape.far[i - 1], 0, wide) * 256 / wide : 0;
+    *x = te_tape.x[i - 1] + (te_tape.x[i] - te_tape.x[i - 1]) * part / 256;
+    *y = te_tape.y[i - 1] + (te_tape.y[i] - te_tape.y[i - 1]) * part / 256;
+}
+/* its points a to b: a black edge where they pass over other tape, then the tape */
+static void te_strip(void *r, int a, int b, int edge, const uint8_t *tape)
+{
+    if (edge) for (int i = a + 1; i <= b; i++) cw_ln(r, te_tape.x[i - 1], te_tape.y[i - 1], te_tape.x[i], te_tape.y[i], 6, CW_BLACK);
+    for (int i = a + 1; i <= b; i++) cw_ln(r, te_tape.x[i - 1], te_tape.y[i - 1], te_tape.x[i], te_tape.y[i], 4, tape);
+}
+/* the sounds on it between its points a and b, and dark ticks across it, which show it running */
+static void te_running(void *r, int a, int b, int run, const uint8_t *dark, const te_sound *sound, int sounds)
+{
+    const int all = te_tape.far[te_tape.count - 1], from = te_tape.far[a], to = te_tape.far[b];
+    int x, y;
+    for (int v = from + 28 - (from + 28000 - run) % 28; v < to; v += 28) { te_at(v, &x, &y); cw_box(r, x - 1, y - 1, 2, 2, dark); }
+    for (int n = 0; n < sounds; n++) {
+        const int v = sound[n].along * all / 4096, strong = sound[n].strong;
+        if (v < from || v >= to) continue;
+        for (int i = 3; i >= 0; i--) {
+            const int e = v - i * 6, z = (i ? 5 - i / 2 : 8) * (150 + strong * 106 / 256) / 256;
+            if (e < from) continue;
+            te_at(e, &x, &y);
+            cw_box(r, x - z / 2, y - z / 2, z, z, fx_grey(i ? strong * 5 / 8 : strong < 128 ? 128 : strong));
+        }
+    }
+}
+/* The room, in halftone: it glows round Clawd, rolls in hills, and every sound sends a ring out through it. The machine's
+ * case is dots too. */
+static void te_row(int y) { te_room.y = y; }
 static int te_dots(int x)
 {
-    if (x < 84 && te_heap.y < 84) return te_heap.y < 30 ? 150 : 100;
-    if (te_heap.y > te_heap.haze + 24) return 0;
-    return fx_held((108 - fx_far((x - TE_X) * 5 / 8, te_heap.y - te_heap.haze) * 3 / 2) * te_heap.bright / 256, 0, 256);
+    const int y = te_room.y;
+    if (x < 91 && y > 24 && y < 91) return y < 33 ? 140 : (x > 7 && x < 87 && y < 78) ? 0 : 60;
+    const int from = fx_far((x - te_room.cx) * 184 / 256, y - te_room.cy), over = fx_size(from - te_room.ring);
+    int v = 45 + fx_held(150 - from * 2, 0, 256) * te_room.glow / 256;
+    if (over < 9) v += (9 - over) * te_room.ringing / 8;
+    const int deep = y - te_room.hill[x >> 3];
+    if (deep > 0) v += 12 + (deep > 10 ? 24 : deep * 2);
+    else {
+        const unsigned k = cw_hash((unsigned)x, (unsigned)y) & 255u;
+        if (k > 246u) v = 128 + fx_sin((int32_t)(te_room.ms * 3u) + (int32_t)k * 1100 + x * 50) * 80 / 256;
+    }
+    return v > 215 ? 215 : v;
 }
 /* a spool: as much tape on it as `wound` (0 .. 256), its three spokes at `turn` */
 static void te_spool(void *r, int cx, int cy, int wound, int32_t turn, const uint8_t *tape)
 {
-    cw_box(r, cx - 10, cy - 15, 20, 30, CW_BLACK);
-    cw_box(r, cx - 15, cy - 10, 30, 20, CW_BLACK);
-    cw_ring(r, cx, cy, 14, 14, 12, CW_Q(1), CW_GREY);
+    cw_ring(r, cx, cy, 15, 15, 12, CW_Q(1), CW_GREY);
     const int R = 6 + wound * 5 / 256;
     cw_ring(r, cx, cy, R, R, 12, CW_Q(4), tape);
     for (int q = 0; q < 3; q++) {
@@ -150,6 +143,8 @@ static void te_spool(void *r, int cx, int cy, int wound, int32_t turn, const uin
         cw_lnq(r, CW_Q(cx) + fx_sin(a + 2048) * 4, CW_Q(cy) + fx_sin(a) * 4, CW_Q(cx) + fx_sin(a + 2048) * 18, CW_Q(cy) + fx_sin(a) * 18, CW_Q(1), CW_WHITE);
     }
 }
+/* a sine on the screen's clock that goes on by a radian every `radian` ms, from `at` thousandths of a radian: -256 .. 256 */
+static int te_sway(uint32_t radian, int at) { return fx_sin(fx_turn(te_room.ms, radian) + at * 1304 / 1000); }
 
 static void te_screen_init(void *scr) { (void)scr; fx_sends_register(&FX_tapeecho); }
 
@@ -166,109 +161,128 @@ static void te_screen_update(void *scr, int dt)
     op1_screen_draw(scr, dt);
     void *r = op1_raster();
 
-    const uint8_t *tape = tone < 13100 ? TE_BROWN : tone > 19700 ? TE_SKY : TE_TAN, *deep = tone < 13100 ? TE_UMBER : tone > 19700 ? TE_DEEP : TE_BROWN;
+    const uint8_t *tape = tone < 13100 ? TE_DARK : tone > 19700 ? CW_BLUE : CW_GREEN, *dark = tone > 19700 ? TE_NIGHT : TE_DEEP;
     const uint32_t step = (uint32_t)(dt > 0 && dt < 200 ? dt : 16);
-    te_heap.run_q8 += step * 333824u / (260u + every / 2u);     /* a radian in 260 ms and half a repeat */
-    te_heap.reel_q8 += step * 333824u / (60u + every * 3u / 8u);
-    te_heap.run = (int32_t)(te_heap.run_q8 >> 8 & 8191u);
-    const int32_t turn = (int32_t)(te_heap.reel_q8 >> 8);
-    te_heap.kick = fx_fade(since, 170u);
-    te_heap.pile = 12 + ((feedback * 37) >> 15);
-    te_heap.rows = 2 + ((feedback * 3 + 16384) >> 15);
-    te_heap.slow = fx_sin(fx_turn(ms, 900));
-    te_heap.wave_a = fx_turn(ms, 420);
-    te_heap.wave_b = fx_turn(ms, 310);
-    te_heap.wave_k = (int32_t)((since < 4000u ? since : 4000u) * 29u);
-    const int top = te_crest(TE_X), wound = 256 - ((feedback * 180) >> 15);
-    te_heap.haze = top - 11;
-    te_heap.bright = 141 + te_heap.kick * 141 / 256;
-    /* the machine shakes when a sound goes in */
-    const int mx = 4 + fx_sin((int32_t)(ms * 93u)) * te_heap.kick / 40000, my = 30 + te_heap.kick / 200;
-    fx_dots(r, 0, 320, TE_TOP, TE_SOUTH, te_row, te_dots);
-    te_spool(r, mx + 21, my + 19, wound, turn, tape);
-    te_spool(r, mx + 57, my + 19, 306 - wound, turn + turn / 8, tape);
-    cw_box(r, mx + 16, my + 39, 47, 9, CW_BLACK);
-    for (int i = 0; i < 7; i++) cw_box(r, mx + 18 + i * 6, my + 41, 4, 5, i * 36 < te_heap.kick ? (i > 4 ? CW_RED : FX_LIGHT) : CW_DIM);
+    const int kick = fx_fade(since, 170u), up = since < 420u;
+    te_reel_q8 += step * 333824u / (60u + every * 3u / 8u);
+    const int32_t turn = (int32_t)(te_reel_q8 >> 8);
+    te_room.ms = ms;
 
-    /* the coils behind Clawd */
-    te_coil coil[6];
-    const int behind = te_heap.rows * 141 / 256;
-    for (int q = 0; q < te_heap.rows; q++) coil[q] = te_coil_of(q, ms);
-    for (int q = 1; q <= behind; q++) te_ribbon(r, &coil[q], TE_BENDS, q & 1 ? tape : deep);
-
-    /* Clawd on the heap, and the loop it whirls */
-    cw_pose p = { 0 };
-    p.phones = 1;
-    const int up = since < 420u;
-    int off_ground = 0;
-    if (up) {
-        const cw_hop h = cw_jump((int)since / 16, 20, 15);
-        off_ground = h.up;
-        p.squash = h.squash;
-        p.arm_l = p.arm_r = 3;
-        p.eyes = CW_EYES_HAPPY;
-    } else {
-        const int swing = fx_sin(fx_turn(ms, 170)) / 128;
-        p.arm_l = (int8_t)(1 + swing);
-        p.arm_r = (int8_t)(1 - swing);
-        p.eyes = (int8_t)(cw_blink(ms / 16) ? CW_EYES_SHUT : CW_EYES_OPEN);
-    }
-    p.lean = (int8_t)(fx_sin(fx_turn(ms, 350)) * 3 / 256);
-    const int cx = TE_X - 18 + fx_sin(fx_turn(ms, 700)) * 11 / 256;
-    const int cy = fx_held(top - 19 - off_ground, TE_TOP + 9, TE_SOUTH - 30);
-    cw_clawd(r, cx, cy, 3, &p);
-    const int32_t whirl = fx_turn(ms, 230);
-    const int wide = 26 + te_heap.kick * 8 / 256, lx = cx + 18, ly = fx_held(cy - 8, TE_TOP + 6, 100);
-    te_dot was = { 0, 0 };
-    for (int i = 0; i <= 18; i++) {
-        const int32_t a = i * 455 + whirl;
-        const te_dot is = { lx + fx_sin(a + 2048) * (wide + fx_sin(3 * i * 455 + whirl) * 3 / 256) / 256, ly + (fx_sin(a) * 5 + fx_sin(2 * i * 455 + whirl)) / 256 };
-        if (i) cw_ln(r, was.x, was.y, is.x, is.y, 2, fx_sin(a) < 0 ? deep : tape);
-        was = is;
-    }
-    cw_ln(r, cx + 40, cy + (up ? 3 : 10), lx + fx_sin(whirl + 2048) * wide / 256, ly + fx_sin(whirl) * 5 / 256, 2, tape);
-
-    /* the coils in front, and the flight over */
-    for (int q = behind + 1; q < te_heap.rows; q++) te_ribbon(r, &coil[q], TE_BENDS, q & 1 ? tape : deep);
-    te_ribbon(r, &coil[0], TE_BENDS, tape);
-    te_from.x = mx + 80; te_from.y = my + 28;
-    te_to.x = TE_X - 7; te_to.y = top;
-    te_high = 17 + fx_sin(fx_turn(ms, 480)) * 8 / 256 + te_heap.kick * 6 / 256;
-    te_ribbon(r, 0, 14, tape);
-    cw_box(r, mx + 77, my + 23, 6, 10, since < 140u ? CW_RED : CW_GREY);
-
-    /* each sound on its way */
+    /* the sounds on their way */
+    te_sound sound[FX_STARTS];
+    int sounds = 0, repeat = 0;
     for (int n = 0; n < FX_STARTS; n++) {
         if (!te_ear.at[n]) continue;
         uint32_t age = ms - te_ear.at[n];
-        int level = 32767;
-        for (int trip = 0; trip <= te_heap.rows && level > 2000; trip++) {
-            if (age < every) {
-                const te_coil *c = trip ? &coil[te_heap.rows - trip] : 0;
-                te_bulge(r, c, (int)(age * 256u / every), level >> 7);
-                if (trip && age < 260u) {                       /* sparks where a repeat sets off */
-                    const te_dot d = te_at(c, 0);
-                    const int open = (int)age * (128 + (level >> 7)) / 2900;
-                    for (int i = 0; i < 6; i++) {
-                        const int x = d.x + fx_sin(4096 + i * 819 + 2048) * open / 256, y = d.y + fx_sin(4096 + i * 819) * open / 256;
-                        if (x > 1 && x < 316 && y > TE_TOP) cw_box(r, x, y, 2, 2, fx_grey(level >> 7));
-                    }
-                }
-                break;
-            }
+        int level = 32767, trips = 0;
+        while (age >= every && level > 2000) {
             age -= every;
-            level = (level * feedback) >> 15;
+            if (trips++) level = (level * feedback) >> 15;
         }
+        if (age >= every) continue;
+        if (trips && age < 200u) {                              /* it has just gone back in, and is heard */
+            const int heard = (level >> 7) * (200 - (int)age) / 200;
+            if (heard > repeat) repeat = heard;
+        }
+        const int strong = (trips ? (level * feedback) >> 15 : level) >> 7;
+        if (strong < 16) continue;
+        sound[sounds].along = (int)(age * 1024u / every) * 4;
+        sound[sounds++].strong = strong;
     }
-    /* snippets of tape in the air after a sound */
-    if (since < 900u)
-        for (unsigned i = 0; i < 6u; i++) {
-            const int far = (int)(since * 73u / 256u), aim = (int)cw_hash(te_ear.last, i) - 128;
-            const int x = TE_X + aim * far * 80 / 32768, y = top - 65 * far / 256 * (384 - far * 346 / 256) / 256;
-            const int32_t a = fx_turn(ms, 90) + (int32_t)i * TE_RAD;
-            const int dx = fx_sin(a + 2048) * 3 / 256, dy = fx_sin(a) * 3 / 256;
-            if (y > TE_TOP + 3 && y < TE_SOUTH - 3) cw_ln(r, x - dx, y - dy, x + dx, y + dy, 2, i & 1u ? tape : deep);
+
+    /* Clawd, thrown up a little by each sound */
+    cw_pose p = { 0 };
+    p.phones = 1;
+    int off_ground = 0;
+    if (up) {
+        const cw_hop h = cw_jump((int)since / 16, 20, 10);
+        off_ground = h.up;
+        p.squash = h.squash;
+        p.arm_l = 3;
+        p.arm_r = 2;
+        p.eyes = CW_EYES_HAPPY;
+    } else {
+        p.arm_l = (int8_t)(2 + te_sway(170, 0) / 200);
+        p.arm_r = 1;
+        p.eyes = (int8_t)(cw_blink(ms / 16) ? CW_EYES_SHUT : CW_EYES_OPEN);
+    }
+    p.lean = (int8_t)(te_sway(350, 0) * 2 / 256);
+    const int cx = 182 + length * 7 + te_sway(900, 0) * 2 / 256, head = TE_FLOOR - 30 - off_ground;
+    const int mx = 4 + fx_sin((int32_t)(ms * 93u)) * kick / 40000, my = 28, slot = mx + 88, out_y = my + 52, in_y = my + 12;
+
+    /* the strand: along the floor, up behind Clawd, over to the hand */
+    te_tape.count = 0;
+    te_put(slot, out_y);
+    te_curve(slot + 11, out_y, slot + 7, TE_FLOOR - 4, slot + 20, TE_FLOOR - 4, 4);
+    const int start = te_tape.x[te_tape.count - 1];
+    for (int i = 1; i <= 5; i++)
+        te_put(start + (cx + 6 - start) * i / 5, TE_FLOOR - 4 - (i < 5 ? fx_size(fx_sin(i * 2450 - fx_turn(ms, 260))) * (2 + kick / 80) / 256 : 0));
+    const int split = te_tape.count + 3;                        /* from here on it lies in front of Clawd */
+    te_curve(cx + 28, TE_FLOOR - 4, cx + 39, TE_FLOOR - 6, cx + 30, head + 12, 4);
+    const int arch = 11 + te_sway(830, 0) * 7 / 256 + kick * 7 / 256, side = 5 + te_sway(620, 1000) * 4 / 256;
+    const int hand_x = cx - 27, hand_y = head + (up ? 2 : 7) + te_sway(170, 0) * 2 / 256;
+    te_curve(cx + 33 + side, head - arch - 5, cx - 20 - side / 2, head - arch - 8, hand_x, hand_y, 6);
+
+    /* the way back: a slack line with whole loops laid in it */
+    const int across = hand_x - slot, room = across / 22;
+    int loops = 1 + ((feedback * 2 + 16384) >> 15), from = 0;
+    if (loops > room) loops = room < 1 ? 1 : room;
+    if (loops > TE_LOOPS) loops = TE_LOOPS;
+    const int bends = loops > 2 ? 9 : 12, bows = loops > 2 ? 2 : 3;     /* fewer points where there are more loops: the screen has a limit */
+    const int all = loops * 256 + 141, gap = across * 256 / all, slack = 9 + 15 * (256 + te_sway(1150, 0)) / 512;
+    for (int l = 0; l <= loops; l++) {
+        const int to = l < loops ? (l * 256 + 159) * 256 / all : 256;
+        int x = 0, y = 0;
+        for (int i = 1; i <= bows; i++) {
+            const int q = from + (to - from) * i / bows, bow = fx_sin(q * 16);
+            x = hand_x - across * q / 256;
+            y = hand_y + (in_y - hand_y) * q / 256 + slack * bow / 256 + fx_sin(q * 36 - fx_turn(ms, 190)) * 2 / 256 * bow / 256;
+            te_put(x, y);
         }
+        if (l == loops) break;
+        int open = 0;                                           /* a sound that comes through */
+        for (int n = 0; n < sounds; n++) {
+            const int near = 56 - fx_size((sound[n].along - 2294) * 145 / 1024 - to);
+            if (near > 0 && near * sound[n].strong > open) open = near * sound[n].strong;
+        }
+        open = open * 5 / 256;
+        const int big = 190 + te_sway(470, -2100 * l) * 77 / 256 + open * 154 / 256 + kick * 51 / 256;
+        const int shape = te_sway(690, 2400 * l), tilt = te_sway(880, 1700 * l) * 77 / 256;
+        const int wide = fx_held(14 * big / 256 * (512 + shape) / 512, 7, gap * 159 / 256);
+        const int tall = fx_held(15 * big / 256 * (569 - shape) / 512, 7, (y - TE_TOP - 5) / 2);
+        for (int i = 1; i <= bends; i++) {
+            const int32_t a = i * 8192 / bends;
+            const int rise = (256 - fx_sin(a + 2048)) * tall / 256;
+            te_put(x - fx_sin(a) * wide / 256 + rise * tilt / 256 - i * 3 / bends, y - rise);
+        }
+        from = to + 3 * 256 / across;
+    }
+
+    te_room.cx = cx; te_room.cy = TE_FLOOR - 20;
+    te_room.glow = 150 + kick * 90 / 256;
+    te_room.ring = since < 900u ? (int)(since * 43u / 256u) : -99;
+    te_room.ringing = since < 900u ? (900 - (int)since) * 84 / 900 : 0;
+    for (int i = 0; i < 41; i++)
+        te_room.hill[i] = (uint8_t)(TE_TOP + 45 + te_sway(5200, i * 210) * 10 / 256 + fx_sin(i * 454 - fx_turn(ms, 3900)) * 6 / 256);
+    fx_dots(r, 0, 320, TE_TOP, TE_SOUTH, te_row, te_dots);
+
+    /* the machine */
+    cw_box(r, mx, my - 2, 87, 1, CW_GREY); cw_box(r, mx, my + 61, 87, 1, CW_GREY);
+    cw_box(r, mx, my - 2, 1, 64, CW_GREY); cw_box(r, mx + 86, my - 2, 1, 64, CW_GREY);
+    te_spool(r, mx + 23, my + 24, 90, turn, tape);
+    te_spool(r, mx + 64, my + 24, 230, turn, tape);
+    for (int i = 0; i < 7; i++) cw_box(r, mx + 23 + i * 6, my + 47, 4, 5, i * 36 < kick ? (i > 4 ? CW_RED : FX_LIGHT) : CW_DIM);
+
+    const int run = (int)(te_reel_q8 / 32768u % 28u);
+    te_strip(r, 0, split, 0, tape);
+    te_running(r, 0, split, run, dark, sound, sounds);
+    cw_clawd(r, cx - 18, TE_FLOOR - 30 - off_ground, 3, &p);
+    for (int a = split; a < te_tape.count - 1; a += 7) te_strip(r, a, a + 7 < te_tape.count - 1 ? a + 7 : te_tape.count - 1, 1, tape);
+    te_running(r, split, te_tape.count - 1, run, dark, sound, sounds);
+
+    /* the two heads: red as a sound goes on, white as its repeat comes off */
+    cw_box(r, slot - 4, out_y - 6, 7, 12, CW_BLACK); cw_box(r, slot - 3, out_y - 5, 5, 10, since < 150u ? CW_RED : CW_GREY);
+    cw_box(r, slot - 4, in_y - 6, 7, 12, CW_BLACK); cw_box(r, slot - 3, in_y - 5, 5, 10, repeat > 30 ? fx_grey(repeat < 128 ? 128 : repeat) : CW_GREY);
 
     char val[4][16];
     cw_put(val[0], fxc_length_name[length]);

@@ -1,8 +1,8 @@
 # Macro Osc
 
 > **Clawd screen.** This copy of Macro Osc (from [etcetc000/open-xy-core-machines](https://github.com/etcetc000/open-xy-core-machines)
-> at `46feb22`) has a new screen: Clawd between two paisley ornaments, after the art printed on the Braids module, with the model's code
-> written over it. The sound engine,
+> at `46feb22`) has a new screen: Clawd patched with cables to two turning wheels of paisleys, after the art
+> printed on the Braids module. The sound engine,
 > controls and presets are unchanged; the 14-segment characters and dials this README mentions are the original screen's.
 > See [../README.md](../README.md).
 
@@ -51,8 +51,8 @@ python ../open-xy/tools/serve_harness.py --preview ../previews/macroosc-001
 | --- | --- |
 | [definition.json](definition.json) | Controls, resource declarations and the display's budget |
 | [core.h](core.h), [engine.cpp](engine.cpp) | Voice/shared state, lifecycle and sound |
-| [display.h](display.h), [display.cpp](display.cpp), [clawd_motion.h](clawd_motion.h), [models.hpp](models.hpp) | The frame: Clawd, the ornaments' waves and header values; the model table |
-| [tools/make_panel.py](tools/make_panel.py) | Writes panel.svg.fragment and display_tables.h. The ornament's shape is in [tools/paisley.py](../../tools/paisley.py) |
+| [display.h](display.h), [display.cpp](display.cpp), [clawd_motion.h](clawd_motion.h), [models.hpp](models.hpp) | The frame: Clawd, the wheels, their waves and header values; the model table |
+| [tools/make_panel.py](tools/make_panel.py) | Writes panel.svg.fragment and display_tables.h. The wheels' shape is in [tools/paisley.py](../../tools/paisley.py) |
 | [fm.h](fm.h) | FM ratio interpolation shared by sound and screen |
 | [lofi.h](lofi.h) | Bits, Rate and Drift scaling shared by sound and screen |
 | [pitch.h](pitch.h), [vendor/braids/resources.cc](vendor/braids/resources.cc) | 44.1 kHz pitch and Braids tables |

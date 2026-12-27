@@ -19,6 +19,10 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parents[1]
 SDK = HERE / ".op1r" / "synth_sdk"
 FRAMES, EACH = 130, 3                 # pictures, and screen updates (16 ms) between two of them
+# The screens' own colours (common/clawd.h, common/fx.h), each also part way to black for the lines' soft edges.
+INKS = Image.new("P", (1, 1))
+INKS.putpalette([round(int(c[i:i + 2], 16) * part) for c in ("FFFFFF", "CDD0C2", "6F7173", "383A3C", "D97757", "4D9EFF", "00ED95", "FF3A5D",
+                 "00784C", "A01F38", "27507F", "C9A271", "8A653C", "7AA4CC", "F5CF3A") for part in (1, .75, .5, .25) for i in (0, 2, 4)] + [0, 0, 0])
 HEAD = '#include "harness/plugin_test.h"\n'
 SYNTH = HEAD + """
 extern const op1_engine_t ENGINE_NAME; extern const op1_screen_t SCREEN_NAME;
@@ -118,7 +122,7 @@ def draw(lines):
 def main():
     for name in sys.argv[1:] or PLUGINS:
         with tempfile.TemporaryDirectory() as folder:
-            shots = [draw(lines).convert("P", palette=Image.ADAPTIVE, colors=24) for lines in film(name, pathlib.Path(folder))]
+            shots = [draw(lines).quantize(palette=INKS, dither=Image.Dither.NONE) for lines in film(name, pathlib.Path(folder))]
         shots[0].save(HERE.parent / "docs" / "og" / f"{name}.gif", save_all=True, append_images=shots[1:], duration=16 * EACH, loop=0)
         print(name, len(shots), "pictures")
 

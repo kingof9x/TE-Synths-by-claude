@@ -76,16 +76,16 @@ A TB-303 style bass voice with a sub, drive and a pH control that corrodes the s
 
 ### clawd braids
 
-One oscillator with many models, from saws and FM to vowels and plucks. Clawd stands between two paisley ornaments, after the art printed on the Mutable Instruments Braids module.
+One oscillator with many models, from saws and FM to vowels and plucks. Clawd is patched with cables to two turning wheels of paisleys, after the art printed on the Mutable Instruments Braids module.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/macroosc.gif" alt="clawd braids on the OP-1 Field" width="320"> | <img src="docs/og/macroosc.gif" alt="clawd braids on the Original OP-1" width="320"> | <img src="docs/xy/macroosc.gif" alt="clawd braids on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-macroosc.zip) · [Code](op-1-field/synths-and-effects/macroosc) | [Download](docs/dl/clawd-og-macroosc.zip) · [Code](op-1/plugins/macroosc) | [Download](docs/dl/clawd-xy-macroosc.zip) · [Code](op-xy/macroosc) |
 
-- **OP-1 Field:** 47 synthesis models based on Braids by Emilie Gillet, plus FM, bits, rate and drift. Clawd stands between two paisley ornaments drawn after the Braids panel, and the sound's wave runs round inside them.
-- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is not the Field's 47-model Braids port. Model, timbre, color, tone. Paisley ornaments after the Braids panel, with the wave running round inside.
-- **OP-XY:** The existing OP-XY Macro Osc (Braids) with a new screen: paisley ornaments after the Braids panel. Timbre raises the wave's overtones, color adds a second wave, FM shakes it.
+- **OP-1 Field:** 47 synthesis models based on Braids by Emilie Gillet, plus FM, bits, rate and drift. Clawd is patched with cables to two turning wheels of paisleys, drawn after the Braids panel, and the sound's wave runs round inside them.
+- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is our own, not a port of Braids like the other two. Model, timbre, color, tone. Clawd is patched with cables to two turning wheels of paisleys, drawn after the Braids panel, with the wave running round inside them.
+- **OP-XY:** The existing OP-XY Macro Osc (Braids) with a new screen: Clawd patched with cables to two turning wheels of paisleys, after the Braids panel. Timbre raises the wave's overtones, color adds a second wave, FM shakes it.
 
 ### clawd stretch
 
@@ -179,16 +179,16 @@ A clean delay that stays on the beat, with repeats that bounce left and right. C
 
 ### clawd tape echo
 
-A tape echo on the beat. Repeats darken, and the pitch slides when you turn the time. Clawd rides a spill of tape.
+A tape echo on the beat. Repeats darken, and the pitch slides when you turn the time. Clawd feeds the tape back into the machine in loops that grow, shrink and change shape.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
 | <img src="docs/field/tapeecho.gif" alt="clawd tape echo on the OP-1 Field" width="320"> | <img src="docs/og/tapeecho.gif" alt="clawd tape echo on the Original OP-1" width="320"> | <img src="docs/xy/tapeecho.gif" alt="clawd tape echo on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-tapeecho.zip) · [Code](op-1-field/synths-and-effects/tapeecho) | [Download](docs/dl/clawd-og-tapeecho.zip) · [Code](op-1/plugins/tapeecho) | [Download](docs/dl/clawd-xy-tapeecho.zip) · [Code](op-xy/tapeecho) |
 
-- **OP-1 Field:** A tape echo in time with the tempo: repeats darken, the pitch slides when time moves, and the speed wobbles a little. Clawd rides a spill of tape, and every sound runs down it as a bright bulge.
+- **OP-1 Field:** A tape echo in time with the tempo: repeats darken, the pitch slides when time moves, and the speed wobbles a little. Clawd feeds a long loop of tape back into the machine. Its loops grow, shrink and change shape, and every sound rides them round.
 - **Original OP-1:** Repeats pass a tone filter and a soft clip, so they darken or thin instead of running away. Turning time slides the pitch like tape, and the speed wanders a little.
-- **OP-XY:** A send effect. Feedback to 0.98 through a soft clip, tone darkens or thins each repeat, wow and flutter move the pitch by about 0.3 %. Each sound is a bright bulge that runs down a heap of spilled tape.
+- **OP-XY:** A send effect. Feedback to 0.98 through a soft clip, tone darkens or thins each repeat, wow and flutter move the pitch by about 0.3 %. Clawd feeds the tape back into the machine in loops that grow, shrink and change shape, and each sound rides them round.
 
 ### clawd spew
 
@@ -218,7 +218,7 @@ the device code running on a computer.
 | [`op-xy`](op-xy) | The OP-XY machines |
 | [`archive`](archive) | Blot for all three devices, older OP-1 Field versions and a browser demo |
 | [`docs`](docs) | The [web page](https://kingof9x.github.io/TE-Synths-by-claude/), its pictures and the download zips |
-| [`tools`](tools) | `make_downloads.py`, which makes the zips again from the folders above, and `paisley.py`, which draws clawd braids' ornament for all three devices |
+| [`tools`](tools) | `make_downloads.py`, which makes the zips again from the folders above, and `paisley.py`, which draws clawd braids' paisley wheels for all three devices |
 
 Each folder's README says how to build and test it.
 

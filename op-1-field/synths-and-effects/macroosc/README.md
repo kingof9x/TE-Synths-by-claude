@@ -18,8 +18,8 @@ The models, in order: csaw mrph swsq fold buzz sqsb swsb sqsy swsy saw3 sqr3 tri
 zbpf zhpf vosm vowl vfof harm fm fbfm wtfm pluk bowd blow flut bell drum kick cymb snar wtbl wmap wlin wtx4 nois twnq
 clkn clou prtc qpsk. Macro Osc's [README](machine/README.md) says what each does.
 
-The page: the model's name stands on top. Clawd stands between two mirrored paisley ornaments, after the art printed on the Braids module, on a field of typed characters. A wave runs round inside each ornament: the model gives its shape, timbre raises its overtones and color adds a second wave. FM shakes it, bits step it, rate holds it and drift rocks the ornament. A note swells the wave and makes Clawd hop.
-The ornament is drawn by [`tools/paisley.py`](../../../tools/paisley.py), which writes `paisley.h`.
+The page: the model's name stands on top. Clawd is patched with cables to two mirrored wheels, each a pair of paisleys in a scalloped edge, after the art printed on the Braids module. They turn against each other on a field of typed characters. A wave runs round inside each paisley: the model gives its shape, timbre raises its overtones and color adds a second wave. FM shakes it, bits step it, rate holds it and drift rocks the wheels. A note swells the wave and makes Clawd hop.
+The wheels are drawn by [`tools/paisley.py`](../../../tools/paisley.py), which writes `paisley.h`.
 
 ![The clawd braids page](../docs/screens/macroosc.gif)
 

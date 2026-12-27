@@ -1,0 +1,19 @@
+{
+  "name": "macro osc",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_macroosc",
+  "sources": [
+    "macroosc.c"
+  ],
+  "defaults": [
+    1000,
+    12000,
+    8000,
+    28000
+  ],
+  "screen": {
+    "svg": "macroosc.svg",
+    "symbol": "SCREEN_macroosc"
+  }
+}

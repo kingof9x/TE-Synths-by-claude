@@ -1,0 +1,20 @@
+{
+  "name": "spew",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "fx",
+  "symbol": "FX_spew",
+  "sources": [
+    "spew.c"
+  ],
+  "defaults": [
+    16384,
+    18022,
+    16384,
+    32767
+  ],
+  "stereo": true,
+  "screen": {
+    "svg": "spew.svg",
+    "symbol": "SCREEN_spew"
+  }
+}

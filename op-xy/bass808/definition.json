@@ -1,0 +1,240 @@
+{
+  "schema": 2,
+  "id": "bass808",
+  "name": "808 Bass",
+  "parameters": [
+    {
+      "id": "punch",
+      "label": "punch",
+      "default": 0.6,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 0
+    },
+    {
+      "id": "time",
+      "label": "time ms",
+      "default": 0.336,
+      "mapping": {
+        "kind": "exponential",
+        "minimum": 6,
+        "maximum": 120
+      },
+      "unit": "ms",
+      "caption": "value",
+      "slot": 1
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "default": 0.5,
+      "mapping": {
+        "kind": "exponential",
+        "minimum": 0.15,
+        "maximum": 20
+      },
+      "unit": "s",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "slot": 2
+    },
+    {
+      "id": "drive",
+      "label": "drive",
+      "default": 0.3,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 3
+    },
+    {
+      "id": "tone",
+      "label": "tone",
+      "default": 0.6,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 0,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 4
+    },
+    {
+      "id": "click",
+      "label": "click",
+      "default": 0.2,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 1,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 5
+    },
+    {
+      "id": "sub",
+      "label": "sub",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 2,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 6
+    },
+    {
+      "id": "hold",
+      "label": "hold",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 3,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "slot": 7
+    }
+  ],
+  "presets": {
+    "Init": {
+      "punch": 0.6,
+      "time": 0.336,
+      "decay": 0.5,
+      "drive": 0.3,
+      "tone": 0.6,
+      "click": 0.2,
+      "sub": 0,
+      "hold": 0
+    },
+    "Trap Slide": {
+      "punch": 0.6,
+      "time": 0.35,
+      "decay": 0.55,
+      "drive": 0.4,
+      "tone": 0.5,
+      "click": 0.3,
+      "sub": 0.2,
+      "hold": 0
+    },
+    "Long Boom": {
+      "punch": 0.8,
+      "time": 0.6,
+      "decay": 0.8,
+      "drive": 0.15,
+      "tone": 0.35,
+      "click": 0.1,
+      "sub": 0.4,
+      "hold": 0
+    },
+    "Dist Kick": {
+      "punch": 1.0,
+      "time": 0.2,
+      "decay": 0.2,
+      "drive": 0.9,
+      "tone": 0.9,
+      "click": 0.6,
+      "sub": 0,
+      "hold": 0
+    },
+    "Sub Organ": {
+      "punch": 0.1,
+      "time": 0.1,
+      "decay": 0.6,
+      "drive": 0.1,
+      "tone": 0.3,
+      "click": 0,
+      "sub": 0.6,
+      "hold": 0.8
+    },
+    "Rubber": {
+      "punch": 0.9,
+      "time": 0.8,
+      "decay": 0.3,
+      "drive": 0.55,
+      "tone": 0.75,
+      "click": 0,
+      "sub": 0.1,
+      "hold": 0.2
+    }
+  },
+  "resources": {
+    "voiceBytes": 28,
+    "voiceAlignment": 4,
+    "voiceCapacity": 8,
+    "sharedBytes": 0,
+    "outputPeakQ31": 1073741824,
+    "display": {
+      "stateBytes": 112,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 35,
+      "texts": 16,
+      "palette": 7
+    }
+  },
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "punch",
+        false,
+        []
+      ],
+      [
+        "time",
+        false,
+        []
+      ],
+      [
+        "decay",
+        false,
+        []
+      ],
+      [
+        "drive",
+        false,
+        []
+      ],
+      [
+        "tone",
+        false,
+        []
+      ],
+      [
+        "click",
+        false,
+        []
+      ],
+      [
+        "sub",
+        false,
+        []
+      ],
+      [
+        "hold",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

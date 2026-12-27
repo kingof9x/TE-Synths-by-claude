@@ -1,0 +1,5 @@
+out/
+tests/*.exe
+tests/*.obj
+tests/*.pdb
+__pycache__/

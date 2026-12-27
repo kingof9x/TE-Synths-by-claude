@@ -1,0 +1,686 @@
+// acid_seq.cpp: "acid", a sequencer for the OP-1 Field (open-field level 5) that writes and plays 303-style
+// bass lines. It is an original design: the generator and player are in seq_core.h, shared with the tests.
+//
+// What the owner meets:
+//   `acid` at the end of the synth's list of sequencers (not the drum's). Chosen and switched on, it works the way
+//   the unit's finger sequencer does: each of the 24 keys holds a pattern of its own.
+//     - play mode "hold" (the first): hold a key and that key's pattern plays from its first step, at the next 16th
+//       of the unit's clock; press another key while it plays and the line changes to that key's pattern (on the
+//       next step, at the loop's end or from its first step, as "change" says); let go of it with the first key
+//       still down and the first key's pattern comes back; let go of every key and it stops.
+//     - play mode "latch": a key starts its pattern (or changes to it while another plays); shift and a key stops it.
+//     - shift and a key in hold mode chooses that key for the knobs without playing it.
+//     - the root is one note for every key (C to B, the "root" value) or, with root "key", the key held.
+//   its page, the base's blank page painted by the pack, in place of the sequencer's screen: the 24 keys along the
+//     top (the key chosen orange, the key playing white), a skyline whose roofs are 16 steps of the chosen
+//     key's pattern (height the pitch, width the gate, red an accent, a slope a slide, water a rest, dim the steps
+//     past the loop's length), Clawd running along them on the step playing, and the four values below. A pattern of
+//     more than 16 steps shows the 16 being played, and the header says which they are.
+//   the knobs, only while its page is on the screen:
+//     turn   the four values of the page shown; there are four pages of four (make, feel, play, keys). The four of
+//            "make" (type, density, steps, octaves) are the chosen key's own; the rest are for every key
+//     blue press    generate into the chosen key: new notes, octaves, accents and gates (but the locked parts);
+//                   with shift, into every key
+//     second press  the next page (with shift, the one before)
+//     third press   new notes and octaves only (but the locked parts)
+//     red press     new rhythm only: gates and accents (but the locked parts)
+//   everything kept in acid.bin, in a folder of its own the computer does not see: the knob values and the
+//     24 keys' patterns (each is four seeds and four values, twenty bytes).
+//
+// The threads. `key` comes on whatever thread brings the key, `tick` on the sequencer thread, `run` on the key
+// thread or a MIDI handler's, `input` on the key thread: none of them writes a line or touches a file. `key`
+// takes every key (so it hears every key's up) and keeps which keys are held, the root and whether the pattern
+// should be playing, inside op1f_mask sections. `tick` plays the notes. The frame function owns the knob values,
+// makes the patterns and hands them to `tick` one key at a time, each inside an op1f_mask section; it also reads and writes the file and
+// paints the page. No base helper is called inside a masked section.
+//
+// Nothing is divided, nothing of a runtime is called.
+
+#include "build_r3_card.h"
+#include "build_q_quiet.h"
+#include "seq_core.h"
+#include "clawd.h"
+
+using namespace acidseq;
+
+enum { KNOBS = 4, PAGES = 4, PRESS0 = 61, CLICK0 = 54, KNOB_BLUE = 0, KNOB_SECOND = 1, KNOB_THIRD = 2, KNOB_RED = 3 };
+enum { FOLDER = 0, ASK = 0, SETTLE_MS = 1000, PERIOD_FRAMES = 256 };
+enum { FRAME_LEVEL_4 = 40, INPUT_LEVEL_2 = 36, TICK_LEVEL_5 = 32, KEY_LEVEL_5 = 32 };
+enum { PLACES = 128, PLACE_OF_KEY = 53, SOURCES = 2, SYNTH = 0 };
+enum { FILE_MAGIC = 0x51534341u /* "ACSQ" */, FILE_VERSION = 3, FILE_BEFORE = 2 /* density in 16ths, swing late only */, FILE_WORDS = 2 + PARAMS + 1 + KEYS * 5, FILE_BYTES = FILE_WORDS * 4 };
+
+static const char LOG_FILE[] = "op1f/acid.cpp";
+static const char SAVED[] = "acid.bin";
+
+static const char PAGE_NAME[PAGES][6] = { "make", "feel", "play", "keys" };
+static const char KEY_NAME[12][3] = { "f", "f#", "g", "g#", "a", "a#", "b", "c", "c#", "d", "d#", "e" };   // the keyboard begins at F
+static const char ROOT_NAME[13][4] = { "key", "c", "c#", "d", "d#", "e", "f", "f#", "g", "g#", "a", "a#", "b" };
+static const char CHANGE_NAME[3][6] = { "step", "bar", "start" };
+static const char DIRECTION_NAME[4][5] = { "fwd", "back", "pend", "rand" };
+static const char MODE_NAME[2][6] = { "hold", "latch" };
+static const char RANGE_NAME[5][6] = { "0", "0/+1", "-1/+1", "0/+2", "-1/+2" };
+static const char EVERY_NAME[6][4] = { "off", "1", "2", "4", "8", "16" };
+static const u8 TURN_STEP[PARAMS] = { 1, 2, 1, 1, 2, 5, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1 };   // per knob detent
+
+extern "C" const Op1fCard op1f_card_acid_seq OP1F_NAMED("op1f_card_acid_seq");
+
+// ---------------------------------------------------------------- shared between the threads
+
+// What the frame function hands to `tick`, inside a section.
+// `fresh` has a bit for each key whose pattern `tick` has not taken yet.
+static struct { Pattern pattern[KEYS]; u32 fresh; i32 params[PARAMS]; u32 serial; } live;
+
+// `key`'s, inside sections.
+static struct {
+    u8 held[SOURCES][PLACES];  // 1 a key held and playing, 2 a key held with shift (it only chooses)
+    u8 note[SOURCES][PLACES];  // the note each held key came with
+    u32 stamp[SOURCES][PLACES];   // when each was pressed, so that letting one go finds the one before
+    u32 presses;
+    u32 count;                 // playing keys held
+    i32 asked;                 // the key whose pattern should play, 0 to 23
+    i32 root;                  // that key's note
+    u32 want;                  // the pattern should play
+    u32 starts;                // a fresh start asked (counts)
+    u32 stops, stops_seen;     // `run` counts its calls; `key` forgets the held keys when it sees a new count
+} keys;
+
+static volatile u32 mode_now;                         // hold or latch: written by the frame function only
+static volatile u32 page_now;                         // the page shown: written by the frame function only
+static volatile i32 turned[PAGES * KNOBS];            // the knobs' detents, by page: written by `input` only
+static volatile u32 pressed[KNOBS], pressed_back;     // knob presses: written by `input` only
+static volatile u32 auto_asks;                        // tick's asks for a new pattern
+static volatile u32 pressed_all;                      // shift and the blue knob's press: written by `input` only
+static volatile u32 auto_key;                         // the key tick asks the new pattern for
+static volatile i32 playing_step = -1;                // the pattern step last played, for the page
+static volatile i32 playing_key = -1;                 // the key whose pattern plays, for the page
+static volatile u32 chosen_key;                       // the key the knobs and the page are on: the last one pressed
+static volatile u32 notes_played, notes_refused, keys_heard;
+static volatile u32 shown_how;
+
+// `tick`'s own.
+static Player player;
+static Pattern tick_bank[KEYS];
+static i32 tick_params[PARAMS];
+static u32 tick_serial = 0xffffffffu, tick_starts, tick_stops;
+static u32 tick_ready;
+
+// ---------------------------------------------------------------- the sequencer's calls
+
+static bool send_on(void*, u32 note, u32 velocity) {
+    if (velocity < 1) velocity = 1;
+    if (velocity > 127) velocity = 127;
+    if (op1f_note_on(&op1f_card_acid_seq, note, velocity, 0)) { ++notes_played; return true; }
+    ++notes_refused;
+    return false;
+}
+
+static void send_off(void*, u32 note) {
+    op1f_note_off(&op1f_card_acid_seq, note, 0);
+}
+
+static const Out OUT = { 0, send_on, send_off };
+
+// A pattern copied step by step (a struct copy could become a call of memcpy, which a pack cannot link): only the
+// steps of its loop, as those past it are never played and this runs inside a masked section.
+static void copy(Pattern& to, const Pattern& from) {
+    to.length = from.length;
+    for (u32 i = 0; i < (u32)from.length; ++i) {
+        to.step[i].degree = from.step[i].degree; to.step[i].octave = from.step[i].octave;
+        to.step[i].accent = from.step[i].accent; to.step[i].gate = from.step[i].gate;
+    }
+}
+
+extern "C" int acid_key(const Op1fKey* e) OP1F_NAMED("acid_key");
+extern "C" int acid_key(const Op1fKey* e) {
+    if (e->bytes < (u32)KEY_LEVEL_5 || e->host != (u32)SYNTH || e->note > 127u) return 0;
+    u32 down = e->what == (u32)OP1F_DOWN ? 1u : 0u;
+    if (!down && e->what != (u32)OP1F_UP) return 0;
+    int place = e->key + PLACE_OF_KEY;
+    int index = e->key;                                 // the pattern's key: a MIDI note past the keyboard wraps onto it
+    if (place < 0 || place >= (int)PLACES) return 0;
+    while (index < 0) index += KEYS;
+    while (index >= (int)KEYS) index -= KEYS;
+    u32 source = e->from == (u32)OP1F_FROM_MIDI ? 1u : 0u;
+    u32 latch = mode_now == (u32)MODE_LATCH;
+    u32 was = op1f_mask();
+    if (keys.stops_seen != keys.stops) {                // switched off and on since: the keys held before forgotten
+        keys.stops_seen = keys.stops;
+        for (u32 i = 0; i < (u32)PLACES; ++i) { keys.held[0][i] = 0; keys.held[1][i] = 0; }
+        keys.count = 0;
+    }
+    u8* held = &keys.held[source][place];
+    u32 fell_back = 0;
+    if (down) {
+        if (*held == 1) --keys.count;
+        if (e->shift) {
+            *held = 2;                                     // shift and a key: it is chosen for the knobs, not played
+            if (latch) keys.want = 0;                      // and in latch mode the line stops
+        } else {
+            *held = 1;
+            ++keys.count;
+            keys.note[source][place] = (u8)e->note;
+            keys.stamp[source][place] = ++keys.presses;
+            keys.asked = index;
+            keys.root = (i32)e->note;
+            if (!keys.want) { keys.want = 1; ++keys.starts; }
+        }
+    } else if (*held) {
+        u32 played = *held == 1;
+        *held = 0;
+        if (played) {
+            --keys.count;
+            if (!latch && keys.count == 0) keys.want = 0;
+            else if (!latch) {                             // back to the key pressed last of those still held
+                u32 best = 0;
+                int found = -1, from = 0;
+                for (u32 so = 0; so < (u32)SOURCES; ++so)
+                    for (int i = 0; i < (int)PLACES; ++i)
+                        if (keys.held[so][i] == 1 && keys.presses - keys.stamp[so][i] <= keys.presses - best) {
+                            best = keys.stamp[so][i]; found = i; from = (int)so;
+                        }
+                if (found >= 0) {
+                    int back = found - PLACE_OF_KEY;
+                    while (back < 0) back += KEYS;
+                    while (back >= (int)KEYS) back -= KEYS;
+                    keys.asked = back;
+                    keys.root = (i32)keys.note[from][found];
+                    fell_back = 1;
+                }
+            }
+        }
+    }
+    i32 now_asked = keys.asked;
+    op1f_unmask(was);
+    if (down) { ++keys_heard; chosen_key = (u32)(e->shift ? index : now_asked); }
+    else if (fell_back) chosen_key = (u32)now_asked;
+    return 1;
+}
+
+extern "C" void acid_run(unsigned host, unsigned how) OP1F_NAMED("acid_run");
+extern "C" void acid_run(unsigned host, unsigned how) {
+    (void)how;
+    if (host != (u32)SYNTH) return;
+    u32 was = op1f_mask();
+    keys.want = 0;
+    ++keys.stops;
+    op1f_unmask(was);
+}
+
+extern "C" void acid_tick(const Op1fTick* now) OP1F_NAMED("acid_tick");
+extern "C" void acid_tick(const Op1fTick* now) {
+    if (now->bytes < (u32)TICK_LEVEL_5 || now->host != (u32)SYNTH) return;
+    if (!tick_ready) { reset(player); tick_ready = 1; }
+    for (u32 k = 0; live.fresh != 0u && k < (u32)KEYS; ++k) {   // the patterns made since, a key to a section
+        u32 was = op1f_mask();
+        if (live.fresh & (1u << k)) { copy(tick_bank[k], live.pattern[k]); live.fresh &= ~(1u << k); }
+        op1f_unmask(was);
+    }
+    u32 was = op1f_mask();
+    if (live.serial != tick_serial) {
+        tick_serial = live.serial;
+        for (u32 i = 0; i < (u32)PARAMS; ++i) tick_params[i] = live.params[i];
+    }
+    i32 held = keys.root, asked = keys.asked;
+    u32 want = keys.want, starts = keys.starts, stops = keys.stops;
+    op1f_unmask(was);
+    if (stops != tick_stops) {                          // a STOP: the base has ended our notes
+        tick_stops = stops;
+        player.sounding = -1;
+        player.off_at = NEVER;
+        player.running = 0;
+    }
+    if (tick_serial == 0xffffffffu) return;             // no pattern yet (the first frame has not come)
+    if (!want) {
+        if (player.running) stop(player, OUT);
+        playing_step = -1;
+        playing_key = -1;
+        return;
+    }
+    if (!player.running || starts != tick_starts || now->jumped) {
+        tick_starts = starts;
+        silence(player, OUT);
+        start(player, now->count, now->pulse);
+    }
+    if (tick(player, tick_bank, asked, tick_params, root_note(tick_params[ROOT], held), now->count, OUT) & WANT_GENERATE) {
+        auto_key = (u32)player.key;
+        auto_asks = auto_asks + 1u;
+    }
+    playing_step = player.shown;
+    playing_key = player.key;
+}
+
+extern "C" void acid_shown(unsigned where, unsigned how) OP1F_NAMED("acid_shown");
+extern "C" void acid_shown(unsigned where, unsigned how) {
+    (void)where;
+    shown_how = how;
+}
+
+// ---------------------------------------------------------------- the knobs
+
+extern "C" int acid_input(const Op1fInput* e) OP1F_NAMED("acid_input");
+extern "C" int acid_input(const Op1fInput* e) {
+    if (e->bytes < (u32)INPUT_LEVEL_2 || !e->mine) return 0;
+    if (e->what == (u32)OP1F_TURN) {
+        if (e->key >= (u32)KNOBS) return 0;
+        u32 at = (page_now & (PAGES - 1)) * KNOBS + e->key;
+        turned[at] = turned[at] + (e->turn >> 10);       // 1024 a detent
+        return 1;
+    }
+    if (e->key >= (u32)PRESS0 && e->key < (u32)(PRESS0 + KNOBS)) {
+        if (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) {
+            u32 k = e->key - PRESS0;
+            const bool shift = e->what == (u32)OP1F_DOWN_SHIFT || e->shift;
+            if (k == (u32)KNOB_SECOND && shift) pressed_back = pressed_back + 1u;
+            else if (k == (u32)KNOB_BLUE && shift) pressed_all = pressed_all + 1u;
+            else pressed[k] = pressed[k] + 1u;
+        }
+        return 1;
+    }
+    if (e->key >= (u32)CLICK0 && e->key < (u32)(CLICK0 + KNOBS)) return 1;   // the click that follows a press
+    return 0;
+}
+
+// ---------------------------------------------------------------- the frame function's work
+
+static struct {
+    u32 started, stood, refusal_said;
+    i32 params[PARAMS];
+    KeyPattern bank[KEYS];
+    Pattern patterns[KEYS];
+    u32 chosen, stale, params_dirty, seen_all;
+    i32 seen_turned[PAGES * KNOBS];
+    u32 seen_pressed[KNOBS], seen_back, seen_auto;
+    u32 page, serial, entropy, generated;
+    u32 changed_at, unsaved, writes, failed;
+    u32 length_at, length_turned;     // when the steps knob last turned: the page then shows the loop's end a while
+    u32 file[FILE_WORDS];
+    char text[16];
+    u32 printed[4];
+    int countdown;
+    QuietGate quiet;
+} state;
+
+static u32 put(char* out, u32 at, u32 room, const char* text) {
+    while (*text && at + 1 < room) out[at++] = *text++;
+    out[at] = 0;
+    return at;
+}
+
+static u32 put_number(char* out, u32 at, u32 room, i32 v) {
+    if (v < 0) { if (at + 1 < room) out[at++] = '-'; v = -v; }
+    u32 n = (u32)v;
+    char digits[12];
+    u32 k = 0;
+    do {
+        u32 tens = 0;
+        while (n >= 10u) { n -= 10u; ++tens; }
+        digits[k++] = (char)('0' + n);
+        n = tens;
+    } while (n != 0u && k < sizeof digits);
+    while (k > 0 && at + 1 < room) out[at++] = digits[--k];
+    out[at] = 0;
+    return at;
+}
+
+// A value as the page shows it.
+static void value_text(char* out, u32 room, u32 which, i32 v) {
+    out[0] = 0;
+    switch (which) {
+    case SCALE: put(out, 0, room, SCALE_LIST[v].name); return;
+    case DIRECTION: put(out, 0, room, DIRECTION_NAME[v]); return;
+    case MODE: put(out, 0, room, MODE_NAME[v]); return;
+    case RANGE: put(out, 0, room, RANGE_NAME[v]); return;
+    case EVERY: put(out, 0, room, EVERY_NAME[v]); return;
+    case ROOT: put(out, 0, room, ROOT_NAME[v]); return;
+    case CHANGE: put(out, 0, room, CHANGE_NAME[v]); return;
+    case LOCK: {
+        static const char LETTER[4] = { 'n', 'a', 'g', 'o' };    // notes, accents, gates, octaves
+        for (u32 i = 0; i < 4; ++i) out[i] = (v >> i) & 1 ? LETTER[i] : '-';
+        out[4] = 0;
+        return;
+    }
+    case TYPE: { const u32 at = put_number(out, 0, room, v); put(out, put(out, at, room, " "), room, TYPE_NAME[(v - 1) >> FAMILY_BITS]); return; }
+    case DENSITY: put(out, put_number(out, 0, room, v), room, "%"); return;
+    case TRANSPOSE: if (v > 0) { put_number(out, put(out, 0, room, "+"), room, v); return; } break;
+    default: break;
+    }
+    put_number(out, 0, room, v);
+}
+
+static void defaults() {
+    for (u32 i = 0; i < (u32)PARAMS; ++i) state.params[i] = LIMITS[i].first;
+    for (u32 k = 0; k < (u32)KEYS; ++k) first_key(state.bank[k], k);
+    state.chosen = 0;
+}
+
+// The chosen key's own four values, onto the knobs of "make".
+static void show_key() {
+    const KeyPattern& k = state.bank[state.chosen];
+    state.params[TYPE] = k.type; state.params[DENSITY] = k.density;
+    state.params[LENGTH] = k.length; state.params[RANGE] = k.range;
+}
+
+static void load() {
+    int got = op1f_read(&op1f_card_acid_seq, FOLDER, SAVED, state.file, sizeof state.file);
+    if (got < 0) {
+        op1f_log(3, LOG_FILE, 2, "acid: no acid.bin read at the start (answer %d): the first settings", got);
+        return;
+    }
+    if (got != (int)FILE_BYTES || state.file[0] != (u32)FILE_MAGIC || (state.file[1] != (u32)FILE_VERSION && state.file[1] != (u32)FILE_BEFORE)) {
+        op1f_log(2, LOG_FILE, 3, "acid: acid.bin of %u bytes is not this pack's settings: the first settings", (u32)got);
+        return;
+    }
+    const bool before = state.file[1] == (u32)FILE_BEFORE;   // the patterns and settings of the version before carry over
+    for (u32 i = 0; i < (u32)PARAMS; ++i) {
+        i32 v = (i32)state.file[2 + i];
+        if (before && i == (u32)SWING) v = 50 - (clamp(v, 0, 100) >> 1);      // 0 to 100 late is 50 down to 0
+        state.params[i] = clamp(v, LIMITS[i].low, LIMITS[i].high);
+    }
+    state.chosen = state.file[2 + PARAMS] < (u32)KEYS ? state.file[2 + PARAMS] : 0u;
+    const u32* w = &state.file[2 + PARAMS + 1];
+    for (u32 k = 0; k < (u32)KEYS; ++k, w += 5) {
+        KeyPattern& key = state.bank[k];
+        key.seeds.notes = w[0]; key.seeds.accents = w[1]; key.seeds.gates = w[2]; key.seeds.octaves = w[3];
+        key.type = (u8)clamp((i32)(w[4] & 255u), LIMITS[TYPE].low, LIMITS[TYPE].high);
+        i32 density = (i32)((w[4] >> 8) & 255u);
+        if (before) density = (density * 25 + 2) >> 2;        // 16ths to hundredths
+        key.density = (u8)clamp(density, LIMITS[DENSITY].low, LIMITS[DENSITY].high);
+        key.length = (u8)clamp((i32)((w[4] >> 16) & 255u), LIMITS[LENGTH].low, LIMITS[LENGTH].high);
+        key.range = (u8)clamp((i32)(w[4] >> 24), LIMITS[RANGE].low, LIMITS[RANGE].high);
+    }
+    op1f_log(3, LOG_FILE, 4, "acid: acid.bin read at the start, key %u", state.chosen);
+}
+
+static void save() {
+    state.file[0] = (u32)FILE_MAGIC;
+    state.file[1] = (u32)FILE_VERSION;
+    for (u32 i = 0; i < (u32)PARAMS; ++i) state.file[2 + i] = (u32)state.params[i];
+    state.file[2 + PARAMS] = state.chosen;
+    u32* w = &state.file[2 + PARAMS + 1];
+    for (u32 k = 0; k < (u32)KEYS; ++k, w += 5) {
+        const KeyPattern& key = state.bank[k];
+        w[0] = key.seeds.notes; w[1] = key.seeds.accents; w[2] = key.seeds.gates; w[3] = key.seeds.octaves;
+        w[4] = (u32)key.type | (u32)key.density << 8 | (u32)key.length << 16 | (u32)key.range << 24;
+    }
+    state.unsaved = 0;
+    int answer = op1f_write(&op1f_card_acid_seq, FOLDER, SAVED, state.file, FILE_BYTES);
+    if (answer == (int)FILE_BYTES) ++state.writes;
+    else {
+        ++state.failed;                                   // tried again at the next change (unsaved stays 0:
+                                                          // retrying every frame would flood the log and the disk)
+        op1f_log(2, LOG_FILE, 5, "acid: acid.bin could not be written (answer %d)", answer);
+    }
+}
+
+// The patterns of the keys that changed are made again and handed to `tick`, each in a section of its own; then
+// the values, when one of them changed.
+static void publish() {
+    for (u32 k = 0; state.stale != 0u && k < (u32)KEYS; ++k) {
+        if (!(state.stale & (1u << k))) continue;
+        state.stale &= ~(1u << k);
+        build(state.patterns[k], state.bank[k]);
+        u32 was = op1f_mask();
+        copy(live.pattern[k], state.patterns[k]);
+        live.fresh |= 1u << k;
+        op1f_unmask(was);
+    }
+    if (!state.params_dirty) return;
+    state.params_dirty = 0;
+    ++state.serial;
+    if (state.serial == 0xffffffffu) state.serial = 0;
+    u32 was = op1f_mask();
+    for (u32 i = 0; i < (u32)PARAMS; ++i) live.params[i] = state.params[i];
+    live.serial = state.serial;
+    if (state.params[MODE] == MODE_HOLD && keys.count == 0) keys.want = 0;   // back to hold with no key down: stop
+    op1f_unmask(was);
+    mode_now = (u32)state.params[MODE];
+}
+
+// New seeds for a key's parts that are not locked.
+static void generate(u32 key, u32 parts, u32 ms) {
+    if (key >= (u32)KEYS) return;
+    state.entropy = mix(state.entropy + ms + 0x51ed27u + key * 0x9e3779b9u);
+    reseed(state.bank[key].seeds, parts & ~(u32)state.params[LOCK], state.entropy);
+    ++state.generated;
+    state.stale |= 1u << key;
+}
+
+// ---------------------------------------------------------------- painting
+
+enum { VIEW = 16, LOOK_MS = 1500, STEP_X = 16, STEP_PITCH = 28, LOWEST_Y = 132, SPREAD = 55, WATER_Y = 150, HOP_MS = 120 };
+
+// Clawd's run along the steps.
+static struct { i32 step; int from_x, from_y, slid; u32 at, long_ms; } runner = {-1, 0, 0, 0, 0, 0};
+
+struct Skyline {                                               // blocks of flats, drifting, some windows lit
+    int drift;
+    int operator()(int x, int y) const {
+        const int u = x + drift, block = u >> 5, across = u & 31;
+        if (across < 6 || y <= 128 - ((clawd::scatter((u32)block, 21) * 9) >> 8) * 8) return 0;
+        return clawd::scatter((u32)(block * 9 + (across >> 3)), (u32)y) < 31 ? 154 : 102;
+    }
+};
+
+static void paint(void* canvas, u32 ms, u32 how) {
+    using clawd::DIM;
+    using clawd::GREY;
+    using clawd::MID;
+    // Stars, and the skyline behind.
+    static const unsigned STARS[clawd::Field::COLOURS] = {DIM, DIM, DIM, DIM, DIM, DIM};
+    clawd::field.clear();
+    for (u32 i = 0; i < 46u; ++i)
+        clawd::field.put((clawd::scatter(i, 11) * 78) >> 8, (clawd::scatter(i, 12) * 8) >> 8,
+                         clawd::scatter(i, (ms >> 10) + i) < 51 ? '+' : '.', 0);
+    clawd::field.paint(canvas, 6, 36, STARS);
+    Skyline skyline = {(int)((ms & 0x3ffffffu) >> 9)};
+    clawd::halftone(canvas, 44, 156, skyline);
+    for (u32 p = 0; p < (u32)PAGES; ++p) {
+        const int middle = 66 + 116 * (int)p;
+        clawd::centred(canvas, middle, 28, PAGE_NAME[p], p == state.page ? clawd::WHITE : DIM, 1);
+        if (p == state.page) op1f_paint_box(canvas, middle - 14, 38, 28, 2, clawd::ORANGE);
+    }
+
+    // The 24 keys, as the keyboard lies (it begins at F): the chosen key orange, the key playing white with a red
+    // foot, a key waiting for the loop's end blinking.
+    const Pattern& pattern = state.patterns[state.chosen];
+    const i32 sounding_key = playing_key;
+    const i32 waiting = sounding_key >= 0 && (i32)keys.asked != sounding_key ? (i32)keys.asked : -1;
+    for (i32 k = 0; k < KEYS; ++k) {
+        i32 tone = k + 5;
+        while (tone >= 12) tone -= 12;
+        const bool black = (0x54a >> tone) & 1;                    // C#, D#, F#, G#, A#
+        const int x = 26 + k * 18, y = black ? 44 : 48;
+        const unsigned c = k == (i32)state.chosen ? clawd::ORANGE : k == sounding_key ? clawd::WHITE
+                         : k == waiting && ((ms >> 7) & 1u) ? clawd::LIGHT_OCHRE : black ? DIM : MID;
+        op1f_paint_box(canvas, x, y, 14, 8, c);
+        if (k == sounding_key) op1f_paint_box(canvas, x, 58, 14, 2, clawd::RED);
+    }
+
+    // Sixteen steps of the chosen key's pattern: the ones playing, or the loop's last just after the steps knob turned.
+    const i32 length = pattern.length;
+    const i32 playing = sounding_key == (i32)state.chosen ? playing_step : -1;   // Clawd runs on the key playing only
+    if (state.length_turned && ms - state.length_at >= (u32)LOOK_MS) state.length_turned = 0;
+    const i32 look = state.length_turned || playing >= length ? length - 1 : playing >= 0 ? playing : 0;
+    const i32 view = look & ~(VIEW - 1);
+    const Step* const step = &pattern.step[view];
+    // Their heights are spread over the whole pattern's range (an octave at least), so they hold still as the view moves.
+    const u32 scale = (u32)state.params[SCALE];
+    int top[VIEW], low = 999, high = -999;
+    for (i32 i = 0; i < ((length + VIEW - 1) & ~(VIEW - 1)); ++i) {
+        const Step& s = pattern.step[i];
+        const int note = semitones(s.degree, scale) + 12 * s.octave;
+        if (i >= view && i < view + VIEW) top[i - view] = note;
+        if (s.gate == GATE_REST) continue;
+        if (note < low) low = note;
+        if (note > high) high = note;
+    }
+    const int each = (int)clawd::udiv(SPREAD << 8, (u32)(high - low < 12 ? 12 : high - low));
+    for (i32 i = 0; i < VIEW; ++i)
+        top[i] = step[i].gate == GATE_REST ? (int)WATER_Y : LOWEST_Y - (((top[i] - low) * each) >> 8);
+    for (i32 i = 0; i < VIEW; ++i) {
+        const Step& s = step[i];
+        const int x = STEP_X + i * STEP_PITCH;
+        const bool inside = view + i < length;                            // within the loop's steps
+        if (s.gate == GATE_REST) {
+            op1f_paint_text(canvas, x + 3, 147, (ms >> 8) & 1u ? "~-~" : "-~-", inside ? clawd::BLUE : DIM, 1);
+            continue;
+        }
+        static const int GATE_WIDE[5] = { 0, 9, 16, 22, 28 };
+        int wide = s.gate == GATE_SLIDE ? 28 : (GATE_WIDE[s.gate] * state.params[GATE] * 41) >> 12;
+        wide = clawd::clamp(wide, 8, 28);
+        const unsigned c = !inside ? DIM : s.accent && state.params[ACCENT] > 0 ? clawd::RED : view + i == playing ? clawd::WHITE : GREY;
+        op1f_paint_box(canvas, x, top[i], wide, 6, c);
+        for (int y = top[i] + 9; y < WATER_Y; y += 8) {
+            op1f_paint_box(canvas, x + 4, y, 2, 4, MID);
+            op1f_paint_box(canvas, x + 12, y, 2, 4, MID);
+        }
+        if (s.gate == GATE_SLIDE && i + 1 < VIEW && step[i + 1].gate != GATE_REST)
+            op1f_paint_line(canvas, x + 24, top[i] + 3, x + STEP_PITCH + 2, top[i + 1] + 3, 3, c);
+    }
+    op1f_paint_box(canvas, STEP_X, 157, STEP_PITCH * VIEW - 4, 2, clawd::FAINT);
+    const bool in_view = playing >= view && playing < view + VIEW;
+    if (in_view) op1f_paint_box(canvas, STEP_X + (playing - view) * STEP_PITCH, 157, 24, 2, clawd::RED);
+
+    // Clawd: a hop to each step as it plays, along the slope after a slide; at rest it waits on the first step shown.
+    const i32 at = in_view ? playing : view, stand = at - view;     // the step in the pattern, and of those shown
+    const int to_x = STEP_X + stand * STEP_PITCH;
+    if (at != runner.step) {
+        const i32 was = runner.step - view;                         // outside 0 to 15: the steps shown have changed
+        const bool beside = was >= 0 && was < VIEW && (stand - was == 1 || was - stand == 1);
+        u32 gap = ms - runner.at;
+        runner.long_ms = gap < 2u * HOP_MS ? gap >> 1 : (u32)HOP_MS;
+        runner.from_x = beside ? STEP_X + was * STEP_PITCH : to_x;
+        runner.from_y = beside ? top[was] : top[stand] - 26;       // from the loop's other end: it drops in
+        runner.slid = in_view && beside && step[was].gate == GATE_SLIDE;
+        runner.step = at;
+        runner.at = ms;
+    }
+    const u32 since = ms - runner.at;
+    int x = to_x, y = top[stand];
+    const Step& on = step[stand];
+    const bool hop = since < runner.long_ms, wet = on.gate == GATE_REST;
+    clawd::Pose pose;
+    if (hop) {                                                    // up slowing, down speeding, along evenly
+        const int part = (int)clawd::udiv(since << 8, runner.long_ms), fall = runner.slid ? part : clawd::speeding(part);
+        x = runner.from_x + (((to_x - runner.from_x) * part) >> 8);
+        y = runner.from_y + (((top[stand] - runner.from_y) * (top[stand] < runner.from_y ? clawd::slowing(part) : fall)) >> 8);
+        if (!runner.slid) {
+            y -= part < 110 ? (12 * clawd::slowing((part * 596) >> 8)) >> 8 : (12 * (256 - clawd::speeding(((part - 110) * 449) >> 8))) >> 8;
+            pose.left = pose.right = 2;
+            pose.lift = 1;
+        }
+    } else if (in_view && since < runner.long_ms + 50u) pose.lift = -2;   // the landing gives
+    if (!in_view) clawd::idle(pose, since, 2);
+    else pose.legs = hop ? (int)clawd::STAND : clawd::spin(ms, clawd::WALK);
+    pose.eyes = in_view && on.accent && !wet && since < 160u ? clawd::HAPPY : clawd::blink(ms) ? clawd::SHUT : clawd::OPEN;
+    clawd::body(canvas, x, y - 20 + (!hop && wet ? 6 : 0), 2, pose);
+    if (hop && runner.slid) op1f_paint_text(canvas, x - 20, y - 8, "---", clawd::LIGHT_OCHRE, 1);
+
+    screen::Text tag;
+    if (length > VIEW) tag.put((int)view + 1).put("-").put((int)(view + VIEW < length ? view + VIEW : length)).put("  ");
+    tag.put("key ").put(KEY_NAME[state.chosen < 12u ? state.chosen : state.chosen - 12u]).put(state.chosen < 12u ? "1" : "2");
+    tag.put("  ").put(MODE_NAME[state.params[MODE] ? 1 : 0]);
+    clawd::header(canvas, "acid seq", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    for (u32 k = 0; k < (u32)KNOBS; ++k) {
+        const u32 which = state.page * KNOBS + k;
+        const Limits& l = LIMITS[which];
+        value_text(state.text, sizeof state.text, which, state.params[which]);
+        clawd::slot(canvas, k, l.name, (int)clawd::udiv((u32)(state.params[which] - l.low) << 10, (u32)(l.high - l.low)), state.text);
+    }
+}
+
+static void say_period() {
+    u32 now[4] = { keys_heard, notes_played, notes_refused, state.generated };
+    op1f_log(3, LOG_FILE, 1, "acid: %u key(s), %u note(s) played, %u refused, %u generation(s); key %u, %u write(s), %u failed",
+             now[0] - state.printed[0], now[1] - state.printed[1], now[2] - state.printed[2], now[3] - state.printed[3],
+             state.chosen, state.writes, state.failed);
+    for (u32 i = 0; i < 4; ++i) state.printed[i] = now[i];
+}
+
+extern "C" void acid_frame(const Op1fFrame* now) OP1F_NAMED("acid_frame");
+extern "C" void acid_frame(const Op1fFrame* now) {
+    if (now->bytes < (u32)FRAME_LEVEL_4) return;
+    if (!state.started) {
+        state.started = 1;
+        defaults();
+        load();
+        for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) state.seen_turned[i] = turned[i];
+        for (u32 k = 0; k < (u32)KNOBS; ++k) state.seen_pressed[k] = pressed[k];
+        state.seen_back = pressed_back;
+        state.seen_auto = auto_asks;
+        state.seen_all = pressed_all;
+        state.entropy = mix(now->ms ^ 0xacacu);
+        state.stale = (1u << KEYS) - 1u;
+        state.params_dirty = 1;
+        chosen_key = state.chosen;
+        show_key();
+    }
+    if (!state.stood) {
+        if (op1f_page_stand_in(&op1f_card_acid_seq, ASK, 0)) {
+            state.stood = 1;
+            op1f_log(3, LOG_FILE, 6, "acid: its page stands in for the sequencer's screen");
+        } else if (!state.refusal_said) {
+            state.refusal_said = 1;
+            op1f_log(2, LOG_FILE, 7, "acid: the base did not take its page");
+        }
+    }
+    u32 changed = 0;
+    const u32 chosen = chosen_key;                       // the key pressed last: the knobs of "make" go to it
+    if (chosen < (u32)KEYS && chosen != state.chosen) {
+        state.chosen = chosen;
+        show_key();
+    }
+    for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) {     // the knobs, as far as the limits let them
+        i32 t = turned[i], d = t - state.seen_turned[i];
+        state.seen_turned[i] = t;
+        if (!d) continue;
+        i32 v = clamp(state.params[i] + d * (i32)TURN_STEP[i], LIMITS[i].low, LIMITS[i].high);
+        if (v == state.params[i]) continue;
+        state.params[i] = v;
+        changed = 1;
+        if (i < (u32)KEY_PARAMS) {                       // one of the chosen key's own
+            KeyPattern& k = state.bank[state.chosen];
+            k.type = (u8)state.params[TYPE]; k.density = (u8)state.params[DENSITY];
+            k.length = (u8)state.params[LENGTH]; k.range = (u8)state.params[RANGE];
+            state.stale |= 1u << state.chosen;
+            if (i == (u32)LENGTH) { state.length_at = now->ms; state.length_turned = 1; }
+        } else state.params_dirty = 1;
+    }
+    for (u32 k = 0; k < (u32)KNOBS; ++k) {
+        u32 p = pressed[k];
+        if (p == state.seen_pressed[k]) continue;
+        state.seen_pressed[k] = p;
+        if (k == (u32)KNOB_BLUE) generate(state.chosen, 15u, now->ms);
+        else if (k == (u32)KNOB_SECOND) state.page = (state.page + 1u) & (PAGES - 1);
+        else if (k == (u32)KNOB_THIRD) generate(state.chosen, LOCK_NOTES | LOCK_OCTAVES, now->ms);
+        else generate(state.chosen, LOCK_GATES | LOCK_ACCENTS, now->ms);
+        changed = 1;
+    }
+    if (pressed_all != state.seen_all) {                 // shift and the blue knob: a new pattern into every key
+        state.seen_all = pressed_all;
+        for (u32 key = 0; key < (u32)KEYS; ++key) generate(key, 15u, now->ms);
+        changed = 1;
+    }
+    if (pressed_back != state.seen_back) {
+        state.seen_back = pressed_back;
+        state.page = (state.page + PAGES - 1u) & (PAGES - 1);
+    }
+    page_now = state.page;
+    if (auto_asks != state.seen_auto) {
+        state.seen_auto = auto_asks;
+        generate(auto_key, 15u, now->ms);
+    }
+    if (changed) { state.changed_at = now->ms; state.unsaved = 1; }
+    publish();
+    u32 on_page = now->page == &op1f_card_acid_seq ? 1u : 0u;
+    if (state.unsaved && !now->disk && (now->ms - state.changed_at >= (u32)SETTLE_MS || !on_page)) save();
+    if (on_page && now->canvas != 0) paint(now->canvas, now->ms, shown_how);
+    u32 moved = (keys_heard ^ state.printed[0]) | (notes_played ^ state.printed[1]) | (notes_refused ^ state.printed[2])
+              | (state.generated ^ state.printed[3]);
+    if (quiet_popup(&state.quiet, now->popup != 0) && moved) say_period();
+    if (--state.countdown > 0) return;
+    state.countdown = PERIOD_FRAMES;
+    u32 sign = quiet_mix(quiet_mix(quiet_start(), keys_heard), notes_played);
+    sign = quiet_mix(quiet_mix(sign, notes_refused), state.generated);
+    if (quiet_period(&state.quiet, sign, moved != 0) && moved) say_period();
+}

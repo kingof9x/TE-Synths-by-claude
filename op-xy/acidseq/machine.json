@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "player",
+  "description": "A 303-style sequencer: every key holds a generated acid line with accents and slides. Clawd hops along the pattern.",
+  "experimental": [
+    "step"
+  ]
+}

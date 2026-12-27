@@ -1,0 +1,179 @@
+{
+  "schema": 2,
+  "id": "drums808",
+  "name": "808 Drums",
+  "parameters": [
+    {
+      "id": "tune",
+      "label": "tune",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "tone",
+      "label": "tone",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "snap",
+      "label": "snap",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "spare1",
+      "label": "spare 1",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "spare2",
+      "label": "spare 2",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "spare3",
+      "label": "spare 3",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "spare4",
+      "label": "spare 4",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "voiceBytes": 60,
+    "voiceAlignment": 4,
+    "voiceCapacity": 8,
+    "sharedBytes": 48,
+    "outputPeakQ31": 1073741824,
+    "modelCount": 24,
+    "chokeSameKey": 1,
+    "display": {
+      "stateBytes": 92,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 20,
+      "texts": 1,
+      "palette": 4
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "tune",
+        false,
+        []
+      ],
+      [
+        "decay",
+        false,
+        []
+      ],
+      [
+        "tone",
+        false,
+        []
+      ],
+      [
+        "snap",
+        false,
+        []
+      ],
+      [
+        "spare1",
+        false,
+        []
+      ],
+      [
+        "spare2",
+        false,
+        []
+      ],
+      [
+        "spare3",
+        false,
+        []
+      ],
+      [
+        "spare4",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

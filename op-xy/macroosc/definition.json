@@ -1,0 +1,448 @@
+{
+  "schema": 2,
+  "id": "macroosc",
+  "name": "Macro Osc",
+  "press": "page",
+  "parameters": [
+    {
+      "id": "model",
+      "label": "Model",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "csaw",
+            "label": "csaw"
+          },
+          {
+            "id": "mrph",
+            "label": "mrph"
+          },
+          {
+            "id": "swsq",
+            "label": "swsq"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          },
+          {
+            "id": "buzz",
+            "label": "buzz"
+          },
+          {
+            "id": "sqsb",
+            "label": "sqsb"
+          },
+          {
+            "id": "swsb",
+            "label": "swsb"
+          },
+          {
+            "id": "sqsy",
+            "label": "sqsy"
+          },
+          {
+            "id": "swsy",
+            "label": "swsy"
+          },
+          {
+            "id": "saw3",
+            "label": "saw3"
+          },
+          {
+            "id": "sqr3",
+            "label": "sqr3"
+          },
+          {
+            "id": "tri3",
+            "label": "tri3"
+          },
+          {
+            "id": "sin3",
+            "label": "sin3"
+          },
+          {
+            "id": "ring",
+            "label": "ring"
+          },
+          {
+            "id": "swrm",
+            "label": "swrm"
+          },
+          {
+            "id": "comb",
+            "label": "comb"
+          },
+          {
+            "id": "toy",
+            "label": "toy*"
+          },
+          {
+            "id": "zlpf",
+            "label": "zlpf"
+          },
+          {
+            "id": "zpkf",
+            "label": "zpkf"
+          },
+          {
+            "id": "zbpf",
+            "label": "zbpf"
+          },
+          {
+            "id": "zhpf",
+            "label": "zhpf"
+          },
+          {
+            "id": "vosm",
+            "label": "vosm"
+          },
+          {
+            "id": "vowl",
+            "label": "vowl"
+          },
+          {
+            "id": "vfof",
+            "label": "vfof"
+          },
+          {
+            "id": "harm",
+            "label": "harm"
+          },
+          {
+            "id": "fm",
+            "label": "fm"
+          },
+          {
+            "id": "fbfm",
+            "label": "fbfm"
+          },
+          {
+            "id": "wtfm",
+            "label": "wtfm"
+          },
+          {
+            "id": "pluk",
+            "label": "pluk"
+          },
+          {
+            "id": "bowd",
+            "label": "bowd"
+          },
+          {
+            "id": "blow",
+            "label": "blow"
+          },
+          {
+            "id": "flut",
+            "label": "flut"
+          },
+          {
+            "id": "bell",
+            "label": "bell"
+          },
+          {
+            "id": "drum",
+            "label": "drum"
+          },
+          {
+            "id": "kick",
+            "label": "kick"
+          },
+          {
+            "id": "cymb",
+            "label": "cymb"
+          },
+          {
+            "id": "snar",
+            "label": "snar"
+          },
+          {
+            "id": "wtbl",
+            "label": "wtbl"
+          },
+          {
+            "id": "wmap",
+            "label": "wmap"
+          },
+          {
+            "id": "wlin",
+            "label": "wlin"
+          },
+          {
+            "id": "wtx4",
+            "label": "wtx4"
+          },
+          {
+            "id": "nois",
+            "label": "nois"
+          },
+          {
+            "id": "twnq",
+            "label": "twnq"
+          },
+          {
+            "id": "clkn",
+            "label": "clkn"
+          },
+          {
+            "id": "clou",
+            "label": "clou"
+          },
+          {
+            "id": "prtc",
+            "label": "prtc"
+          },
+          {
+            "id": "qpsk",
+            "label": "qpsk"
+          }
+        ]
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
+    },
+    {
+      "id": "timbre",
+      "label": "Timbre",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "fm_ratio",
+      "label": "FM Ratio",
+      "default": 0.09090909090909091,
+      "mapping": {
+        "kind": "anchors",
+        "values": [
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3,
+          3.5,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "slot": 3,
+      "unit": "ratio",
+      "caption": "valueWithUnit",
+      "precision": 1
+    },
+    {
+      "id": "fm_depth",
+      "label": "FM Depth",
+      "control": 3,
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "bits",
+      "label": "Bits",
+      "control": 0,
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "control": 1,
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "drift",
+      "label": "Drift",
+      "control": 2,
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
+    }
+  ],
+  "presets": {
+    "Classic": {
+      "model": 0,
+      "timbre": 0.5,
+      "color": 0.5,
+      "fm_ratio": 0.125,
+      "fm_depth": 0,
+      "bits": 1,
+      "rate": 1,
+      "drift": 0
+    },
+    "Pluck": {
+      "model": 0.6063829787234043,
+      "timbre": 0.5,
+      "color": 0.5,
+      "fm_ratio": 0.125,
+      "fm_depth": 0,
+      "bits": 1,
+      "rate": 1,
+      "drift": 0
+    }
+  },
+  "resources": {
+    "voiceBytes": 644,
+    "voiceAlignment": 4,
+    "voiceCapacity": 128,
+    "sharedBytes": 131332,
+    "outputPeakQ31": 488570880,
+    "display": {
+      "stateBytes": 76,
+      "stateAlignment": 4,
+      "paths": 6,
+      "points": 40,
+      "nodes": 21,
+      "texts": 17,
+      "palette": 1
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "model",
+        false,
+        [
+          "csaw",
+          "mrph",
+          "swsq",
+          "fold",
+          "buzz",
+          "sqsb",
+          "swsb",
+          "sqsy",
+          "swsy",
+          "saw3",
+          "sqr3",
+          "tri3",
+          "sin3",
+          "ring",
+          "swrm",
+          "comb",
+          "toy",
+          "zlpf",
+          "zpkf",
+          "zbpf",
+          "zhpf",
+          "vosm",
+          "vowl",
+          "vfof",
+          "harm",
+          "fm",
+          "fbfm",
+          "wtfm",
+          "pluk",
+          "bowd",
+          "blow",
+          "flut",
+          "bell",
+          "drum",
+          "kick",
+          "cymb",
+          "snar",
+          "wtbl",
+          "wmap",
+          "wlin",
+          "wtx4",
+          "nois",
+          "twnq",
+          "clkn",
+          "clou",
+          "prtc",
+          "qpsk"
+        ]
+      ],
+      [
+        "timbre",
+        false,
+        []
+      ],
+      [
+        "color",
+        false,
+        []
+      ],
+      [
+        "fm_ratio",
+        false,
+        []
+      ],
+      [
+        "fm_depth",
+        false,
+        []
+      ],
+      [
+        "bits",
+        false,
+        []
+      ],
+      [
+        "rate",
+        false,
+        []
+      ],
+      [
+        "drift",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

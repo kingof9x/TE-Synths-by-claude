@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Patterns of up to 64 steps.",
+        "64 types in eight families, each with its name on the page.",
+        "Density is a percentage.",
+        "Swing is straight at 50, late below it and early above it.",
+        "The patterns saved by version 1 are kept."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "A sequencer that keeps a generated acid line on each of the 24 keys.",
+        "Hold a key to play its pattern and press another to change without stopping."
+      ]
+    }
+  ]
+}

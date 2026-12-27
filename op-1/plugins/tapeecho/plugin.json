@@ -1,0 +1,20 @@
+{
+  "name": "tape echo",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "fx",
+  "symbol": "FX_tapeecho",
+  "sources": [
+    "tapeecho.c"
+  ],
+  "defaults": [
+    22937,
+    18390,
+    11468,
+    11468
+  ],
+  "stereo": true,
+  "screen": {
+    "svg": "tapeecho.svg",
+    "symbol": "SCREEN_tapeecho"
+  }
+}

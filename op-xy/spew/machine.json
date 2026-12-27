@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "effect",
+  "description": "A glitch delay that jumps on the beat: each step its time lands on a metallic ring or a note stutter. A big Clawd spews blocks that teleport.",
+  "dryParameter": "dry"
+}

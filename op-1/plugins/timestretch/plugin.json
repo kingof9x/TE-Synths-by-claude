@@ -1,0 +1,20 @@
+{
+  "name": "timestretch",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_timestretch",
+  "sources": [
+    "timestretch.c"
+  ],
+  "defaults": [
+    0,
+    32767,
+    16384,
+    13107
+  ],
+  "uses_sample": true,
+  "screen": {
+    "svg": "timestretch.svg",
+    "symbol": "SCREEN_timestretch"
+  }
+}

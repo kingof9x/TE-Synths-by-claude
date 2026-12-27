@@ -1,0 +1,103 @@
+{
+  "schema": 2,
+  "id": "syncdelay",
+  "name": "Sync Delay",
+  "parameters": [
+    {
+      "id": "time",
+      "label": "Time",
+      "default": 0.65625,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "division"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "default": 0.45,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
+    },
+    {
+      "id": "dry",
+      "label": "Dry",
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "bufferBytes": 524288,
+    "transport": 1,
+    "busShift": 11,
+    "tailFrames": 4194304,
+    "display": {
+      "stateBytes": 56,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 13,
+      "texts": 0,
+      "palette": 6,
+      "audioTransport": 1,
+      "audioWords": 4,
+      "audioMode": 0
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "time",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "spread",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
+}

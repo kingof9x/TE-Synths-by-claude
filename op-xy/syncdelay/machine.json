@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "effect",
+  "description": "A tempo-synced ping-pong delay: clean repeats on the stock note lengths that bounce left and right. Clawd claps and a row of echo Clawds answers.",
+  "dryParameter": "dry"
+}

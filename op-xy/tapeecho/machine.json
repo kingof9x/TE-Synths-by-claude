@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "sdk": "^2.0",
+  "kind": "effect",
+  "description": "A tempo-synced tape echo: repeats that darken or thin with Tone, wander a little in pitch and slide when the time changes. Clawd listens at a tape machine.",
+  "dryParameter": "dry"
+}

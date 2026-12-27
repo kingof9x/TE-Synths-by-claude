@@ -1,0 +1,19 @@
+{
+  "name": "808 drums",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_drums808",
+  "sources": [
+    "drums808.c"
+  ],
+  "defaults": [
+    16384,
+    16384,
+    16384,
+    16384
+  ],
+  "screen": {
+    "svg": "drums808.svg",
+    "symbol": "SCREEN_drums808"
+  }
+}

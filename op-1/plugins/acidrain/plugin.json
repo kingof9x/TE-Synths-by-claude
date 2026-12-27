@@ -1,0 +1,20 @@
+{
+  "name": "acid rain",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "synth",
+  "symbol": "ENGINE_acidrain",
+  "sources": [
+    "acidrain.c",
+    "acidrain_dsp.S"
+  ],
+  "defaults": [
+    9000,
+    22000,
+    18000,
+    9000
+  ],
+  "screen": {
+    "svg": "acidrain.svg",
+    "symbol": "SCREEN_acidrain"
+  }
+}

@@ -1,0 +1,37 @@
+acid seq is written for this repository. acid_seq.cpp's structure (the level 5
+callbacks, the masked sections, the settings file, the quiet log lines and
+the page painting) follows open-field's examples/echo
+(https://github.com/LaP0573/open-field), whose MIT notice follows.
+
+The generator follows behaviour described in if-tah's public STING user
+manual (pattern parameters such as type, density, accent, gate, steps,
+offset, locks and auto-generate). No code, design, name, artwork or other
+material from if-tah's devices is included, and the devices were not opened.
+
+No Teenage Engineering firmware, code, artwork, fonts or sounds are included.
+
+
+open-field
+----------
+
+MIT License
+
+Copyright (c) 2026 open-field contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

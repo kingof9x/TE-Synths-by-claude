@@ -1,0 +1,7 @@
+.op1r/
+out/
+work/
+build*/
+!build.py
+__pycache__/
+*.ldr

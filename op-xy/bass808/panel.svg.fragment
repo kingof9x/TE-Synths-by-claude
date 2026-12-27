@@ -1,0 +1,223 @@
+<g id="bass808_panel">
+<!-- SDK two-page header: keep this block before machine artwork below y=38. -->
+<path d="M0,0 L480,0 L480,38 L0,38 Z" fill="#000000" stroke="none"/>
+<path id="bass808_node_0" transform="matrix(1 0 0 1 0 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="bass808_node_1" transform="matrix(1 0 0 1 60 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#323232" stroke="#323232" stroke-width="0.5"/>
+<path id="bass808_node_2" transform="matrix(1 0 0 1 120 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.5"/>
+<path id="bass808_node_3" transform="matrix(1 0 0 1 180 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#646464" stroke="#646464" stroke-width="0.5"/>
+<path id="bass808_node_4" transform="matrix(1 0 0 1 240 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.5"/>
+<path id="bass808_node_5" transform="matrix(1 0 0 1 300 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#969696" stroke="#969696" stroke-width="0.5"/>
+<path id="bass808_node_6" transform="matrix(1 0 0 1 360 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="0.5"/>
+<path id="bass808_node_7" transform="matrix(1 0 0 1 420 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="0.5"/>
+<text id="bass808_text_0" transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_1" transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_2" transform="matrix(1 0 0 1 245 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_3" transform="matrix(1 0 0 1 365 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_4" transform="matrix(1 0 0 1 65 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="bass808_text_5" transform="matrix(1 0 0 1 185 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="bass808_text_6" transform="matrix(1 0 0 1 305 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="bass808_text_7" transform="matrix(1 0 0 1 425 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="bass808_text_8" transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_9" transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_10" transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_11" transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="bass808_text_12" transform="matrix(1 0 0 1 65 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="bass808_text_13" transform="matrix(1 0 0 1 185 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="bass808_text_14" transform="matrix(1 0 0 1 305 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="bass808_text_15" transform="matrix(1 0 0 1 425 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<!-- The floor: still halftone dots, thinner toward the speaker. -->
+<path d="M3,149 L6,149 L6,152 L3,152 Z" fill="#707070" stroke="none"/>
+<path d="M19,149 L22,149 L22,152 L19,152 Z" fill="#707070" stroke="none"/>
+<path d="M35,149 L38,149 L38,152 L35,152 Z" fill="#707070" stroke="none"/>
+<path d="M51,149 L54,149 L54,152 L51,152 Z" fill="#707070" stroke="none"/>
+<path d="M67,149 L70,149 L70,152 L67,152 Z" fill="#707070" stroke="none"/>
+<path d="M83,149 L86,149 L86,152 L83,152 Z" fill="#707070" stroke="none"/>
+<path d="M99,149 L101,149 L101,151 L99,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,149 L117,149 L117,151 L115,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M131,149 L133,149 L133,151 L131,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M147,149 L149,149 L149,151 L147,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M163,149 L165,149 L165,151 L163,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M323,149 L325,149 L325,151 L323,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M339,149 L341,149 L341,151 L339,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M355,149 L357,149 L357,151 L355,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M371,149 L373,149 L373,151 L371,151 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,149 L390,149 L390,152 L387,152 Z" fill="#707070" stroke="none"/>
+<path d="M403,149 L406,149 L406,152 L403,152 Z" fill="#707070" stroke="none"/>
+<path d="M419,149 L422,149 L422,152 L419,152 Z" fill="#707070" stroke="none"/>
+<path d="M435,149 L438,149 L438,152 L435,152 Z" fill="#707070" stroke="none"/>
+<path d="M451,149 L454,149 L454,152 L451,152 Z" fill="#707070" stroke="none"/>
+<path d="M467,149 L470,149 L470,152 L467,152 Z" fill="#707070" stroke="none"/>
+<path d="M11,157 L14,157 L14,160 L11,160 Z" fill="#707070" stroke="none"/>
+<path d="M27,157 L30,157 L30,160 L27,160 Z" fill="#707070" stroke="none"/>
+<path d="M43,157 L46,157 L46,160 L43,160 Z" fill="#707070" stroke="none"/>
+<path d="M59,157 L62,157 L62,160 L59,160 Z" fill="#707070" stroke="none"/>
+<path d="M75,157 L78,157 L78,160 L75,160 Z" fill="#707070" stroke="none"/>
+<path d="M91,157 L94,157 L94,160 L91,160 Z" fill="#707070" stroke="none"/>
+<path d="M107,157 L109,157 L109,159 L107,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,157 L125,157 L125,159 L123,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M139,157 L141,157 L141,159 L139,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M155,157 L157,157 L157,159 L155,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M331,157 L333,157 L333,159 L331,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M347,157 L349,157 L349,159 L347,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M363,157 L365,157 L365,159 L363,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,157 L381,157 L381,159 L379,159 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,157 L398,157 L398,160 L395,160 Z" fill="#707070" stroke="none"/>
+<path d="M411,157 L414,157 L414,160 L411,160 Z" fill="#707070" stroke="none"/>
+<path d="M427,157 L430,157 L430,160 L427,160 Z" fill="#707070" stroke="none"/>
+<path d="M443,157 L446,157 L446,160 L443,160 Z" fill="#707070" stroke="none"/>
+<path d="M459,157 L462,157 L462,160 L459,160 Z" fill="#707070" stroke="none"/>
+<path d="M475,157 L478,157 L478,160 L475,160 Z" fill="#707070" stroke="none"/>
+<path d="M3,165 L6,165 L6,168 L3,168 Z" fill="#707070" stroke="none"/>
+<path d="M19,165 L22,165 L22,168 L19,168 Z" fill="#707070" stroke="none"/>
+<path d="M35,165 L38,165 L38,168 L35,168 Z" fill="#707070" stroke="none"/>
+<path d="M51,165 L54,165 L54,168 L51,168 Z" fill="#707070" stroke="none"/>
+<path d="M67,165 L70,165 L70,168 L67,168 Z" fill="#707070" stroke="none"/>
+<path d="M83,165 L86,165 L86,168 L83,168 Z" fill="#707070" stroke="none"/>
+<path d="M99,165 L101,165 L101,167 L99,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,165 L117,165 L117,167 L115,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M131,165 L133,165 L133,167 L131,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M147,165 L149,165 L149,167 L147,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M339,165 L341,165 L341,167 L339,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M355,165 L357,165 L357,167 L355,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M371,165 L373,165 L373,167 L371,167 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,165 L390,165 L390,168 L387,168 Z" fill="#707070" stroke="none"/>
+<path d="M403,165 L406,165 L406,168 L403,168 Z" fill="#707070" stroke="none"/>
+<path d="M419,165 L422,165 L422,168 L419,168 Z" fill="#707070" stroke="none"/>
+<path d="M435,165 L438,165 L438,168 L435,168 Z" fill="#707070" stroke="none"/>
+<path d="M451,165 L454,165 L454,168 L451,168 Z" fill="#707070" stroke="none"/>
+<path d="M467,165 L470,165 L470,168 L467,168 Z" fill="#707070" stroke="none"/>
+<path d="M11,173 L14,173 L14,176 L11,176 Z" fill="#707070" stroke="none"/>
+<path d="M27,173 L30,173 L30,176 L27,176 Z" fill="#707070" stroke="none"/>
+<path d="M43,173 L46,173 L46,176 L43,176 Z" fill="#707070" stroke="none"/>
+<path d="M59,173 L62,173 L62,176 L59,176 Z" fill="#707070" stroke="none"/>
+<path d="M75,173 L78,173 L78,176 L75,176 Z" fill="#707070" stroke="none"/>
+<path d="M91,173 L94,173 L94,176 L91,176 Z" fill="#707070" stroke="none"/>
+<path d="M107,173 L109,173 L109,175 L107,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,173 L125,173 L125,175 L123,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M139,173 L141,173 L141,175 L139,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M347,173 L349,173 L349,175 L347,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M363,173 L365,173 L365,175 L363,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,173 L381,173 L381,175 L379,175 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,173 L398,173 L398,176 L395,176 Z" fill="#707070" stroke="none"/>
+<path d="M411,173 L414,173 L414,176 L411,176 Z" fill="#707070" stroke="none"/>
+<path d="M427,173 L430,173 L430,176 L427,176 Z" fill="#707070" stroke="none"/>
+<path d="M443,173 L446,173 L446,176 L443,176 Z" fill="#707070" stroke="none"/>
+<path d="M459,173 L462,173 L462,176 L459,176 Z" fill="#707070" stroke="none"/>
+<path d="M475,173 L478,173 L478,176 L475,176 Z" fill="#707070" stroke="none"/>
+<path d="M3,181 L6,181 L6,184 L3,184 Z" fill="#707070" stroke="none"/>
+<path d="M19,181 L22,181 L22,184 L19,184 Z" fill="#707070" stroke="none"/>
+<path d="M35,181 L38,181 L38,184 L35,184 Z" fill="#707070" stroke="none"/>
+<path d="M51,181 L54,181 L54,184 L51,184 Z" fill="#707070" stroke="none"/>
+<path d="M67,181 L70,181 L70,184 L67,184 Z" fill="#707070" stroke="none"/>
+<path d="M83,181 L86,181 L86,184 L83,184 Z" fill="#707070" stroke="none"/>
+<path d="M99,181 L101,181 L101,183 L99,183 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,181 L117,181 L117,183 L115,183 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M131,181 L133,181 L133,183 L131,183 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M355,181 L357,181 L357,183 L355,183 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M371,181 L373,181 L373,183 L371,183 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,181 L390,181 L390,184 L387,184 Z" fill="#707070" stroke="none"/>
+<path d="M403,181 L406,181 L406,184 L403,184 Z" fill="#707070" stroke="none"/>
+<path d="M419,181 L422,181 L422,184 L419,184 Z" fill="#707070" stroke="none"/>
+<path d="M435,181 L438,181 L438,184 L435,184 Z" fill="#707070" stroke="none"/>
+<path d="M451,181 L454,181 L454,184 L451,184 Z" fill="#707070" stroke="none"/>
+<path d="M467,181 L470,181 L470,184 L467,184 Z" fill="#707070" stroke="none"/>
+<path d="M11,189 L14,189 L14,192 L11,192 Z" fill="#707070" stroke="none"/>
+<path d="M27,189 L30,189 L30,192 L27,192 Z" fill="#707070" stroke="none"/>
+<path d="M43,189 L46,189 L46,192 L43,192 Z" fill="#707070" stroke="none"/>
+<path d="M59,189 L62,189 L62,192 L59,192 Z" fill="#707070" stroke="none"/>
+<path d="M75,189 L78,189 L78,192 L75,192 Z" fill="#707070" stroke="none"/>
+<path d="M91,189 L94,189 L94,192 L91,192 Z" fill="#707070" stroke="none"/>
+<path d="M107,189 L109,189 L109,191 L107,191 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,189 L125,189 L125,191 L123,191 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M363,189 L365,189 L365,191 L363,191 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,189 L381,189 L381,191 L379,191 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,189 L398,189 L398,192 L395,192 Z" fill="#707070" stroke="none"/>
+<path d="M411,189 L414,189 L414,192 L411,192 Z" fill="#707070" stroke="none"/>
+<path d="M427,189 L430,189 L430,192 L427,192 Z" fill="#707070" stroke="none"/>
+<path d="M443,189 L446,189 L446,192 L443,192 Z" fill="#707070" stroke="none"/>
+<path d="M459,189 L462,189 L462,192 L459,192 Z" fill="#707070" stroke="none"/>
+<path d="M475,189 L478,189 L478,192 L475,192 Z" fill="#707070" stroke="none"/>
+<path d="M3,197 L6,197 L6,200 L3,200 Z" fill="#707070" stroke="none"/>
+<path d="M19,197 L22,197 L22,200 L19,200 Z" fill="#707070" stroke="none"/>
+<path d="M35,197 L38,197 L38,200 L35,200 Z" fill="#707070" stroke="none"/>
+<path d="M51,197 L54,197 L54,200 L51,200 Z" fill="#707070" stroke="none"/>
+<path d="M67,197 L70,197 L70,200 L67,200 Z" fill="#707070" stroke="none"/>
+<path d="M83,197 L86,197 L86,200 L83,200 Z" fill="#707070" stroke="none"/>
+<path d="M99,197 L101,197 L101,199 L99,199 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,197 L117,197 L117,199 L115,199 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M371,197 L373,197 L373,199 L371,199 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,197 L390,197 L390,200 L387,200 Z" fill="#707070" stroke="none"/>
+<path d="M403,197 L406,197 L406,200 L403,200 Z" fill="#707070" stroke="none"/>
+<path d="M419,197 L422,197 L422,200 L419,200 Z" fill="#707070" stroke="none"/>
+<path d="M435,197 L438,197 L438,200 L435,200 Z" fill="#707070" stroke="none"/>
+<path d="M451,197 L454,197 L454,200 L451,200 Z" fill="#707070" stroke="none"/>
+<path d="M467,197 L470,197 L470,200 L467,200 Z" fill="#707070" stroke="none"/>
+<path d="M11,205 L14,205 L14,208 L11,208 Z" fill="#707070" stroke="none"/>
+<path d="M27,205 L30,205 L30,208 L27,208 Z" fill="#707070" stroke="none"/>
+<path d="M43,205 L46,205 L46,208 L43,208 Z" fill="#707070" stroke="none"/>
+<path d="M59,205 L62,205 L62,208 L59,208 Z" fill="#707070" stroke="none"/>
+<path d="M75,205 L78,205 L78,208 L75,208 Z" fill="#707070" stroke="none"/>
+<path d="M91,205 L94,205 L94,208 L91,208 Z" fill="#707070" stroke="none"/>
+<path d="M107,205 L109,205 L109,207 L107,207 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M379,205 L381,205 L381,207 L379,207 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,205 L398,205 L398,208 L395,208 Z" fill="#707070" stroke="none"/>
+<path d="M411,205 L414,205 L414,208 L411,208 Z" fill="#707070" stroke="none"/>
+<path d="M427,205 L430,205 L430,208 L427,208 Z" fill="#707070" stroke="none"/>
+<path d="M443,205 L446,205 L446,208 L443,208 Z" fill="#707070" stroke="none"/>
+<path d="M459,205 L462,205 L462,208 L459,208 Z" fill="#707070" stroke="none"/>
+<path d="M475,205 L478,205 L478,208 L475,208 Z" fill="#707070" stroke="none"/>
+<path d="M3,213 L6,213 L6,216 L3,216 Z" fill="#707070" stroke="none"/>
+<path d="M19,213 L22,213 L22,216 L19,216 Z" fill="#707070" stroke="none"/>
+<path d="M35,213 L38,213 L38,216 L35,216 Z" fill="#707070" stroke="none"/>
+<path d="M51,213 L54,213 L54,216 L51,216 Z" fill="#707070" stroke="none"/>
+<path d="M67,213 L70,213 L70,216 L67,216 Z" fill="#707070" stroke="none"/>
+<path d="M83,213 L86,213 L86,216 L83,216 Z" fill="#707070" stroke="none"/>
+<path d="M99,213 L101,213 L101,215 L99,215 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,213 L390,213 L390,216 L387,216 Z" fill="#707070" stroke="none"/>
+<path d="M403,213 L406,213 L406,216 L403,216 Z" fill="#707070" stroke="none"/>
+<path d="M419,213 L422,213 L422,216 L419,216 Z" fill="#707070" stroke="none"/>
+<path d="M435,213 L438,213 L438,216 L435,216 Z" fill="#707070" stroke="none"/>
+<path d="M451,213 L454,213 L454,216 L451,216 Z" fill="#707070" stroke="none"/>
+<path d="M467,213 L470,213 L470,216 L467,216 Z" fill="#707070" stroke="none"/>
+<!-- Waves: a ring that grows from the speaker, then two arcs that carry on outward. -->
+<path id="bass808_node_8" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_9" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_10" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_11" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_12" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_13" transform="matrix(1 0 0 1 640 320)" d="M-57,-6 L-51,-6 L-51,-9 L-42,-9 L-42,-12 L-24,-12 L-24,-15 L24,-15 L24,-12 L42,-12 L42,-9 L51,-9 L51,-6 L57,-6 L57,6 L51,6 L51,9 L42,9 L42,12 L24,12 L24,15 L-24,15 L-24,12 L-42,12 L-42,9 L-51,9 L-51,6 L-57,6 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="bass808_node_14" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_15" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_16" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_17" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_18" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_19" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_20" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_21" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_22" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_23" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_24" transform="matrix(1 0 0 1 640 320)" d="M-1,-6 L2,-6 L2,-9 L5,-9 L5,-12 L8,-12 L8,-15 L11,-15 L11,-18 L17,-18 L17,-21 L23,-21 L23,-24 L32,-24 L32,-21 L26,-21 L26,-18 L20,-18 L20,-15 L14,-15 L14,-12 L11,-12 L11,-9 L8,-9 L8,-6 L5,-6 L5,-3 L2,-3 L2,3 L5,3 L5,6 L8,6 L8,9 L11,9 L11,12 L14,12 L14,15 L20,15 L20,18 L26,18 L26,21 L32,21 L32,24 L23,24 L23,21 L17,21 L17,18 L11,18 L11,15 L8,15 L8,12 L5,12 L5,9 L2,9 L2,6 L-1,6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_25" transform="matrix(1 0 0 1 640 320)" d="M1,6 L-2,6 L-2,9 L-5,9 L-5,12 L-8,12 L-8,15 L-11,15 L-11,18 L-17,18 L-17,21 L-23,21 L-23,24 L-32,24 L-32,21 L-26,21 L-26,18 L-20,18 L-20,15 L-14,15 L-14,12 L-11,12 L-11,9 L-8,9 L-8,6 L-5,6 L-5,3 L-2,3 L-2,-3 L-5,-3 L-5,-6 L-8,-6 L-8,-9 L-11,-9 L-11,-12 L-14,-12 L-14,-15 L-20,-15 L-20,-18 L-26,-18 L-26,-21 L-32,-21 L-32,-24 L-23,-24 L-23,-21 L-17,-21 L-17,-18 L-11,-18 L-11,-15 L-8,-15 L-8,-12 L-5,-12 L-5,-9 L-2,-9 L-2,-6 L1,-6 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<!-- The speaker, lying on the floor: its rim, the cone (which swells on a note) and the cap. -->
+<path d="M177,178 L183,178 L183,175 L189,175 L189,172 L198,172 L198,169 L216,169 L216,166 L264,166 L264,169 L282,169 L282,172 L291,172 L291,175 L297,175 L297,178 L303,178 L303,190 L297,190 L297,193 L291,193 L291,196 L282,196 L282,199 L264,199 L264,202 L216,202 L216,199 L198,199 L198,196 L189,196 L189,193 L183,193 L183,190 L177,190 Z" fill="#9A9A9A" stroke="none"/>
+<path d="M186,178 L192,178 L192,175 L201,175 L201,172 L216,172 L216,169 L264,169 L264,172 L279,172 L279,175 L288,175 L288,178 L294,178 L294,190 L288,190 L288,193 L279,193 L279,196 L264,196 L264,199 L216,199 L216,196 L201,196 L201,193 L192,193 L192,190 L186,190 Z" fill="#000000" stroke="none"/>
+<path id="bass808_node_26" transform="matrix(1 0 0 1 240 184)" d="M-33,-3 L-30,-3 L-30,-6 L-18,-6 L-18,-9 L18,-9 L18,-6 L30,-6 L30,-3 L33,-3 L33,3 L30,3 L30,6 L18,6 L18,9 L-18,9 L-18,6 L-30,6 L-30,3 L-33,3 Z" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<path d="M231,181 L249,181 L249,187 L231,187 Z" fill="#CBCBCB" stroke="none"/>
+<!-- Clawd: headphones behind the body, then the body with its legs, then the eyes. All share the pivot at the feet. -->
+<path id="bass808_node_27" transform="matrix(1 0 0 1 240 172)" d="M-45,-54 L-42,-54 L-42,-66 L42,-66 L42,-54 L45,-54 L45,-36 L36,-36 L36,-54 L39,-54 L39,-63 L-39,-63 L-39,-54 L-36,-54 L-36,-36 L-45,-36 Z" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<path id="bass808_node_28" transform="matrix(1 0 0 1 240 172)" d="M-48,-36 L-36,-36 L-36,-60 L36,-60 L36,-36 L48,-36 L48,-24 L36,-24 L36,-12 L30,-12 L30,0 L24,0 L24,-12 L18,-12 L18,0 L12,0 L12,-12 L-12,-12 L-12,0 L-18,0 L-18,-12 L-24,-12 L-24,0 L-30,0 L-30,-12 L-36,-12 L-36,-24 L-48,-24 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="bass808_node_29" transform="matrix(1 0 0 1 240 172)" d="M-24,-48 L-18,-48 L-18,-36 L-24,-36 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="bass808_node_31" transform="matrix(1 0 0 1 640 320)" d="M-27,-42 L-15,-42 L-15,-39 L-27,-39 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="bass808_node_30" transform="matrix(1 0 0 1 240 172)" d="M18,-48 L24,-48 L24,-36 L18,-36 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="bass808_node_32" transform="matrix(1 0 0 1 640 320)" d="M15,-42 L27,-42 L27,-39 L15,-39 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<!-- The click: a spark either side of the speaker. -->
+<path id="bass808_node_33" transform="matrix(1 0 0 1 640 320)" d="M-9,-3 L-3,-3 L-3,-9 L3,-9 L3,-3 L9,-3 L9,3 L3,3 L3,9 L-3,9 L-3,3 L-9,3 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="bass808_node_34" transform="matrix(1 0 0 1 640 320)" d="M-9,-3 L-3,-3 L-3,-9 L3,-9 L3,-3 L9,-3 L9,3 L3,3 L3,9 L-3,9 L-3,3 L-9,3 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<circle id="bass808_palette_0" cx="640" cy="0" r="1" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<circle id="bass808_palette_1" cx="640" cy="0" r="1" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="1"/>
+<circle id="bass808_palette_2" cx="640" cy="0" r="1" fill="#707070" stroke="#707070" stroke-width="1.5"/>
+<circle id="bass808_palette_3" cx="640" cy="0" r="1" fill="#9A9A9A" stroke="#9A9A9A" stroke-width="1.5"/>
+<circle id="bass808_palette_4" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="2"/>
+<circle id="bass808_palette_5" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle id="bass808_palette_6" cx="640" cy="0" r="1" fill="#3A3A3A" stroke="#3A3A3A" stroke-width="0.5"/>
+</g>

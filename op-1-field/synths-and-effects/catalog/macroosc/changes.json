@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "version": 3,
+      "date": "2026-12-26",
+      "items": [
+        "Fix: the pack asked for a 64-bit multiply that no pack offers, so the unit would leave it out at start."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Five more sounds: swarm, bell, fm bass, crushed and clouds."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "Braids' 47 models in the synth engine list, with FM, bits, rate and drift.",
+        "Its page shows the model's name over Clawd between two braids."
+      ]
+    }
+  ]
+}

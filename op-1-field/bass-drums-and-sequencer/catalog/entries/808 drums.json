@@ -1,0 +1,27 @@
+{
+  "id": "808 drums",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "drums"
+  ],
+  "description": "24 synthesized drums after the classic analog drum machine, one a key, no samples.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/bass-drums-and-sequencer/drums808/808 drums.pack",
+  "version": 1,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/808 drums/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/808 drums/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/808 drums/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

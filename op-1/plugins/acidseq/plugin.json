@@ -1,0 +1,13 @@
+{
+  "name": "acid seq",
+  "author": "Callum (kingof9x) and Claude",
+  "kind": "seq",
+  "symbol": "SEQ_acidseq",
+  "sources": [
+    "acidseq.c"
+  ],
+  "screen": {
+    "svg": "acidseq.svg",
+    "symbol": "SCREEN_acidseq"
+  }
+}

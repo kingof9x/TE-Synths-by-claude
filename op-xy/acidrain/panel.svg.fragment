@@ -1,0 +1,234 @@
+<g id="acidrain_panel">
+<!-- SDK two-page header: keep this block before machine artwork below y=38. -->
+<path d="M0,0 L480,0 L480,38 L0,38 Z" fill="#000000" stroke="none"/>
+<path id="acidrain_node_0" transform="matrix(1 0 0 1 0 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidrain_node_1" transform="matrix(1 0 0 1 60 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#323232" stroke="#323232" stroke-width="0.5"/>
+<path id="acidrain_node_2" transform="matrix(1 0 0 1 120 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.5"/>
+<path id="acidrain_node_3" transform="matrix(1 0 0 1 180 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#646464" stroke="#646464" stroke-width="0.5"/>
+<path id="acidrain_node_4" transform="matrix(1 0 0 1 240 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.5"/>
+<path id="acidrain_node_5" transform="matrix(1 0 0 1 300 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#969696" stroke="#969696" stroke-width="0.5"/>
+<path id="acidrain_node_6" transform="matrix(1 0 0 1 360 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="0.5"/>
+<path id="acidrain_node_7" transform="matrix(1 0 0 1 420 0)" d="M0,0 L60,0 L60,20 L0,20 Z" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="0.5"/>
+<text id="acidrain_text_0" transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_1" transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_2" transform="matrix(1 0 0 1 245 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_3" transform="matrix(1 0 0 1 365 10)" fill="#000000" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_4" transform="matrix(1 0 0 1 65 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="acidrain_text_5" transform="matrix(1 0 0 1 185 17.4)" fill="#CBCBCB" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="acidrain_text_6" transform="matrix(1 0 0 1 305 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="acidrain_text_7" transform="matrix(1 0 0 1 425 17.4)" fill="#000000" font-family="UniversNextPro-Light" font-size="20px">-</text>
+<text id="acidrain_text_8" transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_9" transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_10" transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_11" transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" font-family="UniversNextPro-Light" font-size="10px">-</text>
+<text id="acidrain_text_12" transform="matrix(1 0 0 1 65 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="acidrain_text_13" transform="matrix(1 0 0 1 185 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="acidrain_text_14" transform="matrix(1 0 0 1 305 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<text id="acidrain_text_15" transform="matrix(1 0 0 1 425 33)" fill="#707070" font-family="UniversNextPro-Light" font-size="13px">-</text>
+<!-- Clouds: still halftone dots, clear of the umbrella. -->
+<path d="M3,43 L6,43 L6,46 L3,46 Z" fill="#707070" stroke="none"/>
+<path d="M11,43 L14,43 L14,46 L11,46 Z" fill="#707070" stroke="none"/>
+<path d="M19,43 L22,43 L22,46 L19,46 Z" fill="#707070" stroke="none"/>
+<path d="M27,43 L29,43 L29,45 L27,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M35,43 L37,43 L37,45 L35,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M43,43 L46,43 L46,46 L43,46 Z" fill="#707070" stroke="none"/>
+<path d="M51,43 L54,43 L54,46 L51,46 Z" fill="#707070" stroke="none"/>
+<path d="M59,43 L62,43 L62,46 L59,46 Z" fill="#707070" stroke="none"/>
+<path d="M67,43 L70,43 L70,46 L67,46 Z" fill="#707070" stroke="none"/>
+<path d="M75,43 L78,43 L78,46 L75,46 Z" fill="#707070" stroke="none"/>
+<path d="M83,43 L86,43 L86,46 L83,46 Z" fill="#707070" stroke="none"/>
+<path d="M91,43 L94,43 L94,46 L91,46 Z" fill="#707070" stroke="none"/>
+<path d="M99,43 L101,43 L101,45 L99,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M107,43 L109,43 L109,45 L107,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M115,43 L117,43 L117,45 L115,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M123,43 L125,43 L125,45 L123,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M147,43 L149,43 L149,45 L147,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M155,43 L157,43 L157,45 L155,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M163,43 L165,43 L165,45 L163,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M171,43 L173,43 L173,45 L171,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M315,43 L318,43 L318,46 L315,46 Z" fill="#707070" stroke="none"/>
+<path d="M323,43 L325,43 L325,45 L323,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M331,43 L333,43 L333,45 L331,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M339,43 L341,43 L341,45 L339,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M347,43 L349,43 L349,45 L347,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M387,43 L389,43 L389,45 L387,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M395,43 L397,43 L397,45 L395,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M403,43 L405,43 L405,45 L403,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M411,43 L414,43 L414,46 L411,46 Z" fill="#707070" stroke="none"/>
+<path d="M419,43 L422,43 L422,46 L419,46 Z" fill="#707070" stroke="none"/>
+<path d="M427,43 L430,43 L430,46 L427,46 Z" fill="#707070" stroke="none"/>
+<path d="M435,43 L437,43 L437,45 L435,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M443,43 L445,43 L445,45 L443,45 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M451,43 L454,43 L454,46 L451,46 Z" fill="#707070" stroke="none"/>
+<path d="M459,43 L462,43 L462,46 L459,46 Z" fill="#707070" stroke="none"/>
+<path d="M467,43 L470,43 L470,46 L467,46 Z" fill="#707070" stroke="none"/>
+<path d="M475,43 L478,43 L478,46 L475,46 Z" fill="#707070" stroke="none"/>
+<path d="M3,51 L5,51 L5,53 L3,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M11,51 L13,51 L13,53 L11,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M19,51 L21,51 L21,53 L19,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M27,51 L29,51 L29,53 L27,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M35,51 L37,51 L37,53 L35,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M43,51 L45,51 L45,53 L43,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M51,51 L53,51 L53,53 L51,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M59,51 L61,51 L61,53 L59,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M67,51 L70,51 L70,54 L67,54 Z" fill="#707070" stroke="none"/>
+<path d="M75,51 L78,51 L78,54 L75,54 Z" fill="#707070" stroke="none"/>
+<path d="M83,51 L86,51 L86,54 L83,54 Z" fill="#707070" stroke="none"/>
+<path d="M91,51 L93,51 L93,53 L91,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M99,51 L101,51 L101,53 L99,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M155,51 L157,51 L157,53 L155,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M163,51 L165,51 L165,53 L163,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M315,51 L317,51 L317,53 L315,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M323,51 L325,51 L325,53 L323,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M331,51 L333,51 L333,53 L331,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M339,51 L341,51 L341,53 L339,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M403,51 L405,51 L405,53 L403,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M411,51 L413,51 L413,53 L411,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M419,51 L421,51 L421,53 L419,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M427,51 L429,51 L429,53 L427,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M435,51 L437,51 L437,53 L435,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M443,51 L445,51 L445,53 L443,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M451,51 L453,51 L453,53 L451,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M459,51 L461,51 L461,53 L459,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M467,51 L469,51 L469,53 L467,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M475,51 L477,51 L477,53 L475,53 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M3,59 L5,59 L5,61 L3,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M11,59 L13,59 L13,61 L11,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M43,59 L45,59 L45,61 L43,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M51,59 L53,59 L53,61 L51,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M59,59 L61,59 L61,61 L59,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M67,59 L69,59 L69,61 L67,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M75,59 L77,59 L77,61 L75,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M83,59 L85,59 L85,61 L83,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M91,59 L93,59 L93,61 L91,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M411,59 L413,59 L413,61 L411,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M419,59 L421,59 L421,61 L419,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M475,59 L477,59 L477,61 L475,61 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M75,67 L77,67 L77,69 L75,69 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M83,67 L85,67 L85,69 L83,69 Z" fill="#5A5A5A" stroke="none"/>
+<!-- Water marks. -->
+<path d="M18,182 L24,182 L24,184 L18,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M66,182 L69,182 L69,184 L66,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M150,182 L156,182 L156,184 L150,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M162,182 L168,182 L168,184 L162,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M294,182 L300,182 L300,184 L294,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M378,182 L381,182 L381,184 L378,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M390,182 L396,182 L396,184 L390,184 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M30,192 L33,192 L33,194 L30,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M114,192 L117,192 L117,194 L114,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M126,192 L132,192 L132,194 L126,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M222,192 L225,192 L225,194 L222,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M258,192 L264,192 L264,194 L258,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M354,192 L360,192 L360,194 L354,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M366,192 L369,192 L369,194 L366,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M450,192 L453,192 L453,194 L450,194 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M90,202 L96,202 L96,204 L90,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M186,202 L192,202 L192,204 L186,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M222,202 L225,202 L225,204 L222,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M318,202 L324,202 L324,204 L318,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M330,202 L336,202 L336,204 L330,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M414,202 L417,202 L417,204 L414,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M450,202 L453,202 L453,204 L450,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M462,202 L468,202 L468,204 L462,204 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M54,212 L60,212 L60,214 L54,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M66,212 L69,212 L69,214 L66,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M150,212 L156,212 L156,214 L150,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M162,212 L165,212 L165,214 L162,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M198,212 L201,212 L201,214 L198,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M282,212 L288,212 L288,214 L282,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M294,212 L300,212 L300,214 L294,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M390,212 L393,212 L393,214 L390,214 Z" fill="#5A5A5A" stroke="none"/>
+<path d="M426,212 L432,212 L432,214 L426,214 Z" fill="#5A5A5A" stroke="none"/>
+<!-- Rings: one stepped oval each, scaled by display.cpp. -->
+<path id="acidrain_node_8" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_9" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_10" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_11" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_12" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_13" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_14" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_15" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_16" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_17" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_18" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_19" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_20" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_21" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_22" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_23" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_24" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_25" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_26" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_27" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_28" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_29" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_30" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<path id="acidrain_node_31" transform="matrix(1 0 0 1 640 320)" d="M-45,-3 L-42,-3 L-42,-6 L-36,-6 L-36,-9 L-21,-9 L-21,-12 L21,-12 L21,-9 L36,-9 L36,-6 L42,-6 L42,-3 L45,-3 L45,3 L42,3 L42,6 L36,6 L36,9 L21,9 L21,12 L-21,12 L-21,9 L-36,9 L-36,6 L-42,6 L-42,3 L-45,3 Z" fill="none" stroke="#CBCBCB" stroke-width="1.5"/>
+<!-- Rain drops. -->
+<path id="acidrain_node_32" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_33" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_34" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_35" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_36" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_37" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_38" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_39" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_40" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_41" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_42" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_43" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_44" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_45" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_46" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_47" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_48" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_49" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_50" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_51" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_52" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_53" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_54" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_55" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_56" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_57" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_58" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<path id="acidrain_node_59" transform="matrix(1 0 0 1 640 320)" d="M-0.75,-3.5 L0.75,-3.5 L0.75,3.5 L-0.75,3.5 Z" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<!-- The acid smiley umbrella. -->
+<path d="M189,94 L192,94 L192,91 L195,91 L195,88 L198,88 L198,85 L201,85 L201,82 L207,82 L207,79 L213,79 L213,76 L228,76 L228,73 L258,73 L258,76 L273,76 L273,79 L279,79 L279,82 L285,82 L285,85 L288,85 L288,88 L291,88 L291,91 L294,91 L294,94 L297,94 L297,106 L285,106 L285,103 L273,103 L273,106 L261,106 L261,103 L249,103 L249,106 L237,106 L237,103 L225,103 L225,106 L213,106 L213,103 L201,103 L201,106 L189,106 Z" fill="#FFFFFF" stroke="none"/>
+<path d="M241.5,67 L244.5,67 L244.5,73 L241.5,73 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M231,79 L237,79 L237,88 L231,88 Z" fill="#000000" stroke="none"/>
+<path d="M249,79 L255,79 L255,88 L249,88 Z" fill="#000000" stroke="none"/>
+<path d="M222,88 L225,88 L225,91 L228,91 L228,94 L231,94 L231,97 L255,97 L255,94 L258,94 L258,91 L261,91 L261,88 L264,88 L264,94 L261,94 L261,97 L258,97 L258,100 L228,100 L228,97 L225,97 L225,94 L222,94 Z" fill="#000000" stroke="none"/>
+<path d="M282,106 L285,106 L285,145 L282,145 Z" fill="#CBCBCB" stroke="none"/>
+<!-- Clawd's legs stand still behind the body: a dip hides more of them, a rise shows more. -->
+<path d="M210,154 L216,154 L216,178 L210,178 Z" fill="#D97757" stroke="none"/>
+<path d="M222,154 L228,154 L228,178 L222,178 Z" fill="#D97757" stroke="none"/>
+<path d="M252,154 L258,154 L258,178 L252,178 Z" fill="#D97757" stroke="none"/>
+<path d="M264,154 L270,154 L270,178 L264,178 Z" fill="#D97757" stroke="none"/>
+<!-- Clawd: the body, then the eyes (open, shut, bolts). All share the pivot at the body's feet. -->
+<path id="acidrain_node_60" transform="matrix(1 0 0 1 240 166)" d="M-48,-24 L-36,-24 L-36,-48 L36,-48 L36,-24 L48,-24 L48,-12 L36,-12 L36,0 L-36,0 L-36,-12 L-48,-12 Z" fill="#D97757" stroke="#D97757" stroke-width="0.5"/>
+<path id="acidrain_node_61" transform="matrix(1 0 0 1 240 166)" d="M-24,-36 L-18,-36 L-18,-24 L-24,-24 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidrain_node_63" transform="matrix(1 0 0 1 640 320)" d="M-27,-30 L-15,-30 L-15,-27 L-27,-27 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidrain_node_65" transform="matrix(1 0 0 1 640 320)" d="M-27,-33 L-24,-33 L-24,-36 L-21,-36 L-21,-39 L-18,-39 L-18,-33 L-15,-33 L-15,-30 L-18,-30 L-18,-27 L-21,-27 L-21,-24 L-24,-24 L-24,-30 L-27,-30 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<path id="acidrain_node_62" transform="matrix(1 0 0 1 240 166)" d="M18,-36 L24,-36 L24,-24 L18,-24 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidrain_node_64" transform="matrix(1 0 0 1 640 320)" d="M15,-30 L27,-30 L27,-27 L15,-27 Z" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<path id="acidrain_node_66" transform="matrix(1 0 0 1 640 320)" d="M15,-33 L18,-33 L18,-36 L21,-36 L21,-39 L24,-39 L24,-33 L27,-33 L27,-30 L24,-30 L24,-27 L21,-27 L21,-24 L18,-24 L18,-30 L15,-30 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<!-- The wake at Clawd's feet. -->
+<path d="M201,179 L209,179 L209,181 L201,181 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M215,179 L223,179 L223,181 L215,181 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M229,179 L237,179 L237,181 L229,181 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M243,179 L251,179 L251,181 L243,181 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M257,179 L265,179 L265,181 L257,181 Z" fill="#CBCBCB" stroke="none"/>
+<path d="M271,179 L279,179 L279,181 L271,181 Z" fill="#CBCBCB" stroke="none"/>
+<!-- Lightning. -->
+<path id="acidrain_node_67" transform="matrix(1 0 0 1 640 320)" d="M-1.342,-60.671 L-13.499,-35.938 L0.501,-11.938 L-11.499,12.062 L2.501,36.062 L-9.342,59.329 L-6.658,60.671 L5.499,35.938 L-8.501,11.938 L3.499,-12.062 L-10.501,-36.062 L1.342,-59.329 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<circle id="acidrain_palette_0" cx="640" cy="0" r="1" fill="#000000" stroke="#000000" stroke-width="0.5"/>
+<circle id="acidrain_palette_1" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/>
+<circle id="acidrain_palette_2" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="0.5"/>
+<circle id="acidrain_palette_3" cx="640" cy="0" r="1" fill="#707070" stroke="#707070" stroke-width="0.5"/>
+<circle id="acidrain_palette_4" cx="640" cy="0" r="1" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="0.5"/>
+<circle id="acidrain_palette_5" cx="640" cy="0" r="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<circle id="acidrain_palette_6" cx="640" cy="0" r="1" fill="#CBCBCB" stroke="#CBCBCB" stroke-width="1.5"/>
+<circle id="acidrain_palette_7" cx="640" cy="0" r="1" fill="#707070" stroke="#707070" stroke-width="1.5"/>
+<circle id="acidrain_palette_8" cx="640" cy="0" r="1" fill="#5A5A5A" stroke="#5A5A5A" stroke-width="1.5"/>
+</g>

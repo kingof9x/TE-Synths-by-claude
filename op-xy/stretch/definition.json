@@ -1,0 +1,204 @@
+{
+  "schema": 2,
+  "id": "stretch",
+  "name": "Stretch",
+  "parameters": [
+    {
+      "id": "start",
+      "label": "start",
+      "default": 0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "slot": 0
+    },
+    {
+      "id": "end",
+      "label": "end",
+      "default": 1,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "slot": 1
+    },
+    {
+      "id": "pitch",
+      "label": "pitch",
+      "default": 0.5,
+      "mapping": {
+        "kind": "linear",
+        "minimum": -24,
+        "maximum": 24
+      },
+      "unit": "semitones",
+      "caption": "value",
+      "sign": "always",
+      "slot": 2
+    },
+    {
+      "id": "tempo",
+      "label": "tempo",
+      "default": 0.4,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 40,
+        "maximum": 240
+      },
+      "unit": "bpm",
+      "caption": "value",
+      "slot": 3
+    },
+    {
+      "id": "play",
+      "label": "play",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "loop",
+            "label": "loop"
+          },
+          {
+            "id": "once",
+            "label": "once"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel",
+      "slot": 4
+    },
+    {
+      "id": "reverse",
+      "label": "reverse",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "on",
+            "label": "on"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel",
+      "slot": 5
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          {
+            "id": "stretch",
+            "label": "stretch"
+          },
+          {
+            "id": "repitch",
+            "label": "repitch"
+          }
+        ]
+      },
+      "unit": "none",
+      "caption": "enumLabel",
+      "slot": 6
+    }
+  ],
+  "presets": {
+    "Init": {
+      "start": 0,
+      "end": 1,
+      "pitch": 0.5,
+      "tempo": 0.4,
+      "play": 0,
+      "reverse": 0,
+      "mode": 0
+    }
+  },
+  "resources": {
+    "voiceCapacity": 64,
+    "stereoOutput": 1,
+    "stockShift": [
+      "",
+      "",
+      "",
+      "gain"
+    ],
+    "display": {
+      "stateBytes": 48,
+      "stateAlignment": 4,
+      "paths": 4,
+      "points": 50,
+      "nodes": 31,
+      "texts": 17,
+      "palette": 1
+    }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "start",
+        false,
+        []
+      ],
+      [
+        "end",
+        false,
+        []
+      ],
+      [
+        "pitch",
+        false,
+        []
+      ],
+      [
+        "tempo",
+        false,
+        []
+      ],
+      [
+        "play",
+        false,
+        [
+          "loop",
+          "once"
+        ]
+      ],
+      [
+        "reverse",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ],
+      [
+        "mode",
+        false,
+        [
+          "stretch",
+          "repitch"
+        ]
+      ]
+    ],
+    "shift": []
+  }
+}

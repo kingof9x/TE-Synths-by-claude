@@ -5,28 +5,33 @@
 // Acid Rain's voice: Robin Schmidt's Open303 (MIT, see NOTICE) in fixed point
 // at 1x: a polyBLEP saw, Open303's TB_303 ladder with its feedback highpass and
 // measured envelope-to-cutoff mapping, its accent and its amp envelope. Every
-// coefficient is worked out once a block and ramped across it. On top: accent
-// and slide lanes (off, on, or auto: the rain decides), pH corrosion, and
-// resonance body compensation.
+// coefficient is worked out once a block and ramped across it. On top: a wave
+// that turns from saw to Open303's square, a sine an octave down, pH corrosion,
+// a drive into the output's soft clip, and resonance body compensation.
+// Accents and slides belong to whoever plays the notes: where the instrument is
+// told of them (the OP-1 Field), it asks for them with `ask`.
 namespace acidrain {
 using opxy::i32;
 using opxy::u32;
 using opxy::q31::multiply;
 namespace t = tables;
 
-const bool square_wave = false;  // build constant: the saw through Open303's square shaper
-const i32 sub_level = 0;         // build constant: an octave-down sine under the voice, as a share (Q31); 0 leaves it out
+const i32 sub_most = 1932735283;   // the sub at 100 %, 0.9 of the voice's level
 const i32 one = 1 << 24;
 const i32 full = 0x7fffffff;
 const i32 build_step = 858993459;   // 0.4 of the way to full on each accent
 const i32 accent_level = 1 << 30;   // an accent adds 4 x the filter envelope to the amp, as Open303 at accent 100
 const i32 envelope_level = 120795955;  // and every note 0.45 x, both Q31 / 8
-const u32 short_blocks = 48;        // a short gate closes after 70 ms
 const i32 silent = 1 << 16;         // the amp under -84 dB: nothing more to hear
-enum Choice { off = 0, on = 1, automatic = 2 };
+enum Control { cutoff, reso, envmod, decay, wave, sub, ph, drive };
 
-// An enum control's choice: off, on or auto.
-inline u32 choice(i32 value) { return static_cast<u32>((value < 0 ? 0 : value >> 16) * 3 >> 15); }
+// How acid the pH control is: 0 at pH 7.0 (fully clockwise), Q15 32767 at pH 2.0.
+inline i32 acidity(i32 value) { return 32767 - (value < 0 ? 0 : value >> 16); }
+// The drive's gain into the soft clip, Q12: 1 at 0 %, 1.4 at the first 25 %, 7 at 100 %.
+inline i32 drive_gain(i32 value) {
+    const i32 v = value < 0 ? 0 : value >> 16;
+    return 4096 + ((v * v >> 15) * 24576 >> 15);
+}
 
 // Linear interpolation in a table indexed by a Q31 knob over 32 steps.
 inline i32 knob(const i32 (&table)[33], i32 value) {
@@ -62,10 +67,10 @@ inline i32 saw(u32 phase, u32 increment, u32 width, u32 reciprocal) {
 // A slide carries on from the previous note: its pitch glides here and its
 // filter envelope keeps decaying, without a retrigger.
 inline void slide(Voice& voice, Shared& shared, u32 increment) {
-    if (!voice.origin) return;  // nothing played before: nothing to slide from
-    shared.cut = shared.previous;  // the glide carries the line alone
-    voice.offset = static_cast<i32>(voice.origin - increment);
-    voice.envelope = voice.origin_envelope;
+    if (!shared.increment) return;  // nothing played before: nothing to slide from
+    shared.cut = shared.previous;   // the glide carries the line alone
+    voice.offset = static_cast<i32>(shared.increment - increment);
+    voice.envelope = shared.envelope;
 }
 inline void accent(Shared& shared) { shared.build += multiply(full - shared.build, build_step); }
 
@@ -73,62 +78,37 @@ inline void initialize(Voice& voice, Shared&, u32) {
     voice = Voice();
     voice.lane = lane_quiet;
 }
+// What the note just started is to be: accented, sliding from the note before, or both. After `start`,
+// before the note's first block.
+inline void ask(Voice& voice, u32 lane) { voice.lane = lane & (lane_accent | lane_slide); }
 inline void start(Voice& voice, Shared& shared, u32 owner) {
     const u32 phase = voice.phase;
     voice = Voice();
     voice.phase = phase;  // a free-running phase, like the 303's oscillator
     voice.envelope = voice.amp = voice.gate = full;
-    if (shared.ticker != owner) shared.previous = shared.ticker;
+    shared.previous = shared.ticker != owner ? shared.ticker : 0;
     if (shared.cut == owner) shared.cut = 0;  // a new note on a voice a slide closed
     shared.ticker = owner;  // the newest note keeps time and carries the line
+}
+// A slide into a note on the voice that plays already: the ladder and the filter envelope go on, and the
+// pitch glides on from where it is.
+inline void carry(Voice& voice, Shared& shared, u32 owner, u32 increment, bool accented) {
+    if (shared.cut == owner) shared.cut = 0;
+    shared.previous = 0;
+    shared.ticker = owner;
+    voice.amp = voice.gate = full;
+    voice.lane = lane_slide | (accented ? lane_accent : 0);
+    voice.offset = static_cast<i32>(shared.increment - increment);
+    if (accented) accent(shared);
 }
 inline void destroy(Voice&, Shared& shared, u32 owner) {
     if (shared.ticker == owner) shared.ticker = 0;
 }
 
-// The note's first block: latch accent and slide, let the rain decide what's on auto.
-inline void begin(Voice& voice, Shared& shared, opxy::Parameters parameters, u32 increment) {
-    const u32 a = choice(parameters[4]), s = choice(parameters[5]);
-    // The rain model decides what's on auto, from note timing, pH and dew alone,
-    // so the screen's lane shows the same slides and accents.
-    const RainNote rain = rain_note(shared.rain, shared.clock - shared.note_clock, parameters[6], parameters[7]);
-    shared.note_clock = shared.clock;
-    voice.origin = shared.increment;
-    voice.origin_envelope = shared.envelope;
-
-    u32 lane = 0;
-    if (a == on) lane |= lane_accent | lane_accent_locked;
-    else if (a == automatic && rain.accent) lane |= lane_accent;
-    if (s == on) lane |= lane_slide | lane_slide_locked;
-    else if (s == automatic) {
-        if (rain.slide) lane |= lane_slide;
-        if (rain.octave) lane |= lane_octave;
-        if (rain.short_gate) lane |= lane_short;
-    }
-    voice.lane = lane;
-    const u32 octave = lane & lane_octave ? 1 : 0;
-    if (lane & lane_slide) slide(voice, shared, increment << octave);
-    if (lane & lane_accent) accent(shared);
-}
-
-// The second block: a lock that arrived a block late still counts.
-inline void relatch(Voice& voice, Shared& shared, opxy::Parameters parameters, u32 increment) {
-    const u32 a = choice(parameters[4]), s = choice(parameters[5]);
-    const u32 octave = voice.lane & lane_octave ? 1 : 0;
-    if (a == on && !(voice.lane & lane_accent)) {
-        voice.lane |= lane_accent | lane_accent_locked;
-        accent(shared);
-    } else if (a == off && (voice.lane & lane_accent) && !(voice.lane & lane_accent_locked)) {
-        voice.lane &= ~lane_accent;
-    }
-    if (s == on && !(voice.lane & lane_slide)) {
-        voice.lane |= lane_slide | lane_slide_locked;
-        slide(voice, shared, increment << octave);
-    } else if (s == off && (voice.lane & lane_slide) && !(voice.lane & lane_slide_locked)) {
-        voice.lane &= ~lane_slide;
-        voice.offset = 0;
-        voice.envelope = full;
-    }
+// The note's first block: the accent and the slide asked for.
+inline void begin(Voice& voice, Shared& shared, u32 increment) {
+    if (voice.lane & lane_slide) slide(voice, shared, increment);
+    if (voice.lane & lane_accent) accent(shared);
 }
 
 inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
@@ -136,24 +116,21 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     if (!shared.ticker) shared.ticker = owner;
     const bool newest = shared.ticker == owner;
     if (newest) {
-        ++shared.clock;
         shared.build = multiply(shared.build, t::build_decay);
     }
-    if (voice.age == 0) begin(voice, shared, parameters, pitch[0]);
-    else if (voice.age == 1) relatch(voice, shared, parameters, pitch[0]);
+    if (voice.age == 0) begin(voice, shared, pitch[0]);
     ++voice.age;
     if (voice.lane & lane_quiet) {
         for (unsigned i = 0; i < opxy::block_frames; ++i) output[i] = 0;
         return;
     }
-    const u32 lane = voice.lane, octave = lane & lane_octave ? 1 : 0;
-    const bool accented = (lane & lane_accent) != 0;
+    const bool accented = (voice.lane & lane_accent) != 0;
 
     // Envelopes. An accent shortens the filter envelope to Open303's 200 ms.
-    voice.envelope = multiply(voice.envelope, accented ? t::accent_decay : knob(t::decay_coefficient, parameters[3]));
+    voice.envelope = multiply(voice.envelope, accented ? t::accent_decay : knob(t::decay_coefficient, parameters[decay]));
     voice.sweep += multiply((accented ? voice.envelope : 0) - voice.sweep, t::accent_smoothing);
     voice.amp = multiply(voice.amp, t::amp_decay);
-    if (((lane & lane_short) && voice.age > short_blocks) || owner == shared.cut) voice.gate = multiply(voice.gate, t::gate_close);
+    if (owner == shared.cut) voice.gate = multiply(voice.gate, t::gate_close);
 
     // Slide: the glide's distance to the played pitch shrinks over 60 ms,
     // ramped across the block (MNMD's Glide).
@@ -163,10 +140,10 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
 
     // Cutoff in Q16 octaves above 20 Hz: the knob (220 Hz to 5.6 kHz), then
     // Open303's measured envelope mapping, then the accent sweep and its build-up.
-    const i32 base = 226716 + multiply(306045, parameters[0]);
+    const i32 base = 226716 + multiply(306045, parameters[cutoff]);
     i32 c = multiply(base - 260296, 732530000);  // the knob's place in Open303's 314 Hz..2.4 kHz, Q16
     c = c < 0 ? 0 : c > 65535 ? 65535 : c;
-    const i32 low = 48298 + multiply(247333, parameters[2]), high = 56646 + multiply(274894, parameters[2]);
+    const i32 low = 48298 + multiply(247333, parameters[envmod]), high = 56646 + multiply(274894, parameters[envmod]);
     const i32 scaler = low + multiply(high - low, c << 15);
     const i32 envelope_offset = 19293 + multiply(3165, c << 15);
     i32 position = base + multiply(scaler, ((voice.envelope >> 15) - envelope_offset) * 32768)
@@ -175,7 +152,7 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     const i32 index = position >> 13, fraction = (position & 8191) << 18;
     const i32 b0x2 = t::cutoff_b0x2[index] + multiply(t::cutoff_b0x2[index + 1] - t::cutoff_b0x2[index], fraction);
     const i32 k16 = t::cutoff_k[index] + multiply(t::cutoff_k[index + 1] - t::cutoff_k[index], fraction);
-    const i32 r = knob(t::resonance_skew, parameters[1]) << 16;  // Q31
+    const i32 r = knob(t::resonance_skew, parameters[reso]) << 16;  // Q31
     const i32 feedback = multiply(k16, r) << 8;                  // k / 128, Q31
     i32 gain = multiply(k16, 126322568) - 65536;                 // k / 17 - 1, Q16
     gain = multiply(gain, r) + 65536;
@@ -185,7 +162,7 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     if (voice.age == 1) { voice.b0x2 = b0x2; voice.feedback = feedback; }
 
     // The VCA: Open303's amp envelope, plus 0.45 of the filter envelope, plus
-    // more under accent; Q31 / 8. The short gate closes all of it.
+    // more under accent; Q31 / 8. The gate closes all of it.
     i32 vca = (voice.amp >> 3) + multiply(voice.envelope, envelope_level) + (accented ? multiply(voice.envelope, accent_level) : 0);
     vca = multiply(vca, voice.gate);
     if (vca < silent) {  // under -84 dB, and it only falls from here
@@ -200,33 +177,34 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     const i32 body = multiply(t::body_most, r);
 
     // pH corrosion: deeper as the pH falls and over consecutive accents. pH 7 skips it.
-    const i32 acid = acidity(parameters[6]);
+    const i32 acid = acidity(parameters[ph]);
     const i32 corrosion = acid ? multiply(acid << 16, (1 << 29) + multiply(shared.build, 1610612736)) : 0;  // acid (0.25 + 0.75 build)
 
     // Separate passes keep each loop small enough for the Blackfin's registers.
     // Oscillator and its 44 Hz highpass, staged in the output buffer.
-    const u32 played = (pitch[0] << octave) + static_cast<u32>(offset);
+    const u32 played = pitch[0] + static_cast<u32>(offset);
     u32 width = played >> 8;
     if (!width) width = 1;
     const u32 reciprocal = ::port::udiv(0x40000000u, width);  // the block's one divide (OP-1 port: open-field packs link no division)
+    const i32 turned = parameters[wave] > 0 ? parameters[wave] : 0;  // from the saw to the square, Q31
     u32 phase = voice.phase;
     i32 pre_low = voice.pre_low, glide = offset;
     // The phase runs free but a fresh voice's highpass is empty: settle it on
     // the saw's current value, or the ladder sees a step that rings at high resonance.
     if (voice.age == 1) {
         pre_low = saw(phase, played, width, reciprocal);
-        if (square_wave) pre_low = shape(t::square, pre_low, 17);
+        if (turned) pre_low += multiply(shape(t::square, pre_low, 17) - pre_low, turned);
     }
     for (unsigned i = 0; i < opxy::block_frames; i += 2) {
-        u32 increment = (pitch[i] << octave) + static_cast<u32>(glide);
+        u32 increment = pitch[i] + static_cast<u32>(glide);
         i32 x = saw(phase, increment, width, reciprocal);
-        if (square_wave) x = shape(t::square, x, 17);
+        if (turned) x += multiply(shape(t::square, x, 17) - x, turned);
         pre_low += multiply(x - pre_low, t::input_highpass);
         output[i] = x - pre_low;
         phase += increment;
-        increment = (pitch[i + 1] << octave) + static_cast<u32>(glide);
+        increment = pitch[i + 1] + static_cast<u32>(glide);
         x = saw(phase, increment, width, reciprocal);
-        if (square_wave) x = shape(t::square, x, 17);
+        if (turned) x += multiply(shape(t::square, x, 17) - x, turned);
         pre_low += multiply(x - pre_low, t::input_highpass);
         output[i + 1] = x - pre_low;
         phase += increment;
@@ -266,12 +244,14 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     voice.feedback = feedback;
 
     // Output highpass (Open303's highpass2 and notch, merged), body
-    // compensation, the VCA ramp, the sub, corrosion, and a cubic soft clip
-    // that reaches half scale.
+    // compensation, the VCA ramp, the sub, corrosion, the drive, and a cubic soft
+    // clip that reaches half scale.
     i32 hx1 = voice.hx1, hx2 = voice.hx2, hy1 = voice.hy1, hy2 = voice.hy2, body_low = voice.body_low;
     u32 sub_phase = voice.sub_phase;
     i32 gain_now = voice.level;
     const i32 dgain = (level - gain_now) >> 6;
+    const i32 under = parameters[sub] > 0 ? multiply(sub_most, parameters[sub]) : 0;
+    const i32 push = drive_gain(parameters[drive]);
     for (unsigned i = 0; i < opxy::block_frames; ++i) {
         const i32 x = output[i];
         const i32 y = (multiply(t::hp_b0, x - 2 * hx1 + hx2) - multiply(t::hp_a1, hy1) - multiply(t::hp_a2, hy2)) * 2;
@@ -279,12 +259,12 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
         body_low += multiply(y - body_low, t::body_lowpass);
         gain_now += dgain;
         i32 m = multiply(y + multiply(body_low, body), gain_now);
-        if (sub_level) {
-            // An octave below the played pitch, glide and octave jump included.
-            sub_phase += ((pitch[i] << octave) + static_cast<u32>(offset + slope * static_cast<i32>(i >> 1))) >> 1;
+        if (under) {
+            // An octave below the played pitch, glide included.
+            sub_phase += (pitch[i] + static_cast<u32>(offset + slope * static_cast<i32>(i >> 1))) >> 1;
             const u32 at = sub_phase >> 24;
             const i32 sine = t::sine[at] + ((t::sine[at + 1] - t::sine[at]) >> 8) * static_cast<i32>(sub_phase >> 16 & 255);
-            m += multiply(multiply(sine, sub_level), gain_now);
+            m += multiply(multiply(sine, under), gain_now);
         }
         if (corrosion) {
             // The fold's nearest entry: the table already steps for grit, so
@@ -293,9 +273,11 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
             at = at < 0 ? 0 : at > 256 ? 256 : at;
             m += multiply((t::fold[at] >> 8) - m, corrosion);
         }
-        // Open303's level (-12 dB) through u - u^3 / 3, u = m / (1.5 2^17), Q15:
-        // flat to the ear at normal levels, warm under accent, never past half scale.
+        // Open303's level (-12 dB), pushed by the drive, through u - u^3 / 3, Q15: warm when pushed,
+        // never past half scale.
         i32 u = multiply(m, 357913941);
+        u = u > 32767 ? 32767 : u < -32767 ? -32767 : u;
+        u = u * push >> 12;
         u = u > 32767 ? 32767 : u < -32767 ? -32767 : u;
         const i32 cube = ((u * u >> 15) * u) >> 15;
         output[i] = (u - (cube * 10923 >> 15)) * 49150;  // at most 21846 x 49150 < 2^30
@@ -305,7 +287,7 @@ inline void render(Voice& voice, Shared& shared, u32 owner, opxy::Output output,
     voice.sub_phase = sub_phase;
     voice.level = level;
     if (newest) {
-        shared.increment = (pitch[opxy::block_frames - 1] << octave) + static_cast<u32>(voice.offset);
+        shared.increment = pitch[opxy::block_frames - 1] + static_cast<u32>(voice.offset);
         shared.envelope = voice.envelope;
     }
 }

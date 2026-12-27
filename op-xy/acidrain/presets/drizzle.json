@@ -20,6 +20,16 @@
         "target": 0
       }
     },
+    "params": [
+      14254,
+      19660,
+      14745,
+      13041,
+      0,
+      9830,
+      29490,
+      8192
+    ],
     "playmode": "mono",
     "portamento.amount": 0,
     "portamento.type": 0,
@@ -28,22 +38,12 @@
     "tuning.scale": 0,
     "velocity.sensitivity": 0,
     "volume": 16384,
-    "width": 0,
-    "params": [
-      17989,
-      9011,
-      9011,
-      13992,
-      5461,
-      5461,
-      32767,
-      0
-    ]
+    "width": 0
   },
   "envelope": {
     "amp": {
-      "attack": 128,
-      "decay": 8192,
+      "attack": 0,
+      "decay": 32767,
       "release": 1024,
       "sustain": 32767
     },
@@ -82,9 +82,9 @@
     ],
     "type": "value"
   },
-  "octave": 0,
+  "octave": -1,
   "platform": "OP-XY",
   "regions": [],
-  "version": 4,
-  "type": "acidrain"
+  "type": "acidrain",
+  "version": 4
 }

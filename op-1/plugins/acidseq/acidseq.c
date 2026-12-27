@@ -17,7 +17,7 @@
  * A line is fixed by its number: the same number always gives the same notes, so a line can be found again. The type
  * says what kind of line the number becomes; common/acidgen.h has the 64 types and makes the notes.
  * Accented notes play at velocity 127, the others at 80. A slide holds its note until the next one has started (a
- * tie). With acid rain (accent lane "vel", slide lane "tie") or blot (mono / legato play mode) that gives the 303's
+ * tie). With acid rain (mono play mode) that gives the 303's
  * accents and slides.
  * Not saved: it starts with its defaults (line 1 to 24 on the 24 keys) after every boot.
  * The OP-1 Field version is op-1-field/bass-drums-and-sequencer (acid seq); this is a new build on op1r's sequencer template, not that

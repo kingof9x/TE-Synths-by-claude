@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Writes tables.h (the voice's constants) and rain_tables.h (the humidity
-model's constants, shared by the engine and the screen). Run it after changing
-a number here, and commit all three files:
+"""Writes tables.h, the voice's constants. Run it after changing a number here,
+and commit both files:
 
     python3 tools/make_tables.py
 """
@@ -92,7 +91,7 @@ const i32 cutoff_steps = {OCTAVES * OCT_STEPS};  // {OCT_STEPS} per octave above
 // The octave sub: one turn of sine, Q24.
 {row("sine", "i32", SINE)}
 // Open303's accent decay (200 ms), its amp envelope (1.23 s), its 15 ms accent
-// smoother, the 60 ms slide, the 5 ms short-gate close, per block, Q31.
+// smoother, the 60 ms slide, the 5 ms close of a voice a slide left, per block, Q31.
 const i32 accent_decay = {per_block(0.2)};
 const i32 amp_decay = {per_block(1.23)};
 const i32 accent_smoothing = {q31(1 - math.exp(-BLOCK / (FS * 0.015)))};
@@ -115,38 +114,4 @@ const i32 hp_a1 = {q(hp[3], 30)}, hp_a2 = {q(hp[4], 30)};
 }}
 '''
 
-# The humidity model. Two stores evaporate with time constants of 0.6 s and
-# 6 s. Elapsed blocks are decomposed into powers of two, so the screen (which
-# counts seconds) and the engine (which counts blocks) evaporate alike.
-FAST_TAU, SLOW_TAU = 0.6, 6.0
-fast_pow = [q31(math.exp(-(2 ** b) * BLOCK / (FS * FAST_TAU))) for b in range(13)]
-slow_pow = [q31(math.exp(-(2 ** b) * BLOCK / (FS * SLOW_TAU))) for b in range(13)]
-# Dew 1..100 sets the rain threshold, 2.4 down to 1.0 (Q24), exponential; 0 never rains.
-# Sixteenths at 120 bpm hold about 1.3 in the fast store and build 1.9 in the slow one,
-# so mid dew rains within about a second of steady playing.
-dew = [q(2.4 * (1.0 / 2.4) ** (i / 32), 24) for i in range(33)]
-# The drizzle threshold over the pH knob: 0.6 at pH 2.0 (a slide every second or
-# third note) to 6.0 at pH 7.0 (slides only in dense runs), Q24, exponential.
-drizzle = [q(0.6 * 10 ** (i / 32), 24) for i in range(33)]
-
-rain = f'''#pragma once
-// Written by tools/make_tables.py: edit that and run it again.
-#include <opxy/types.hpp>
-
-namespace acidrain {{
-namespace rain_tables {{
-using opxy::i32;
-
-// Evaporation over 2^b blocks for b = 0..12: the fast store ({FAST_TAU} s) and the slow one ({SLOW_TAU} s), Q31.
-{row("fast_evaporation", "i32", fast_pow)}
-{row("slow_evaporation", "i32", slow_pow)}
-// The rain threshold over the dew knob, Q24 over 32 steps.
-{row("threshold", "i32", dew)}
-// The drizzle's slide threshold over the pH knob, Q24 over 32 steps.
-{row("drizzle", "i32", drizzle)}
-}}
-}}
-'''
-
 (ROOT / "tables.h").write_text(engine)
-(ROOT / "rain_tables.h").write_text(rain)

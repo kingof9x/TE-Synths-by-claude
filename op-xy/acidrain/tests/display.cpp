@@ -95,8 +95,8 @@ static void play(const char* name, const i32 (&slots)[8], double& average, u32& 
 
 int main() {
     const i32 full = 0x7fffffff;
-    const i32 defaults[8] = {858993459, 858993459, 1073741824, 646464646, 0, 0, full, 0};
-    const i32 heaviest[8] = {858993459, full, full, full, full, full / 2, 0, full};
+    const i32 defaults[8] = {858993459, 858993459, 1073741824, 646464646, 0, 0, full, 751619277};
+    const i32 heaviest[8] = {858993459, full, full, full, full, full, 0, full};
     double average;
     u32 peak, rest;
     play("defaults", defaults, average, peak, rest);
@@ -106,7 +106,7 @@ int main() {
     check("heaviest: about 20 nodes a frame or fewer", average <= 22);
     check("heaviest: still at rest", rest == 0);
     play("reduced motion", heaviest, average, peak, rest, true);
-    const i32 jagged[8] = {full, full, full, 646464646, full / 2, 0, 0, 0};  // the tightest rings, pH 2
+    const i32 jagged[8] = {full, full, full, 646464646, 0, 0, 0, 0};  // the tightest rings, pH 2
     play("high cutoff, pH 2", jagged, average, peak, rest);
     check("high cutoff, pH 2: about 20 nodes a frame or fewer", average <= 22);
     check("reduced motion: still at rest", rest == 0);

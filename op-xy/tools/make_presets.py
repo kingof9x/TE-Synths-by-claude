@@ -26,12 +26,12 @@ def pick(n, of):
 
 # machine: [(name, the eight controls in the machine's order, play mode, octave)]
 SOUNDS = {
-    "acidrain": [   # cutoff, reso, env mod, decay, accent (off on auto), slide (off on auto), ph, dew
-        ("drizzle", [0.549, 0.275, 0.275, 0.427, pick(0, 3), pick(0, 3), 1.0, 0.0], "mono", 0),
-        ("bubble", [0.153, 0.916, 0.610, 0.214, pick(1, 3), pick(0, 3), 0.793, 0.0], "mono", 0),
-        ("glide", [0.336, 0.610, 0.549, 0.366, pick(0, 3), pick(1, 3), 0.855, 0.0], "mono", 0),
-        ("storm", [0.275, 0.885, 0.946, 0.122, pick(2, 3), pick(2, 3), 0.092, 1.0], "mono", 0),
-        ("sub_drip", [0.092, 0.244, 0.366, 0.610, pick(0, 3), pick(0, 3), 1.0, 0.0], "mono", -1),
+    "acidrain": [   # cutoff, reso, env mod, decay, wave, sub, ph, drive
+        ("drizzle", [0.549, 0.275, 0.275, 0.427, 0.0, 0.30, 1.0, 0.25], "mono", 0),
+        ("bubble", [0.153, 0.916, 0.610, 0.214, 1.0, 0.10, 0.793, 0.25], "mono", 0),
+        ("glide", [0.336, 0.610, 0.549, 0.366, 0.5, 0.40, 0.855, 0.25], "mono", 0),
+        ("storm", [0.275, 0.885, 0.946, 0.122, 1.0, 0.30, 0.092, 0.50], "mono", 0),
+        ("sub_drip", [0.092, 0.244, 0.366, 0.610, 0.0, 1.0, 1.0, 0.35], "mono", -1),
     ],
     "macroosc": [   # model, timbre, color, fm ratio, fm depth, bits, rate, drift
         ("swarm", [model("swrm"), 0.610, 0.427, 0.0909, 0.0, 1.0, 1.0, 0.122], "poly", 0),

@@ -1,17 +1,16 @@
-/* "acid rain" for the original OP-1 (op1r plugin): a TB-303 voice with accent and slide lanes and corrosion.
- *   blue   cutoff, 30 Hz .. 15 kHz             Shift + turn: accent lane  off / on / auto
- *   green  resonance                           Shift + turn: slide lane   off / on / auto
+/* "acid rain" for the original OP-1 (op1r plugin): a TB-303 voice with a second oscillator below it and corrosion.
+ *   blue   cutoff, 30 Hz .. 15 kHz             Shift + turn: wave, saw .. square
+ *   green  resonance                           Shift + turn: sub, a square one octave down
  *   white  envelope mod, 0 .. 5 octaves        Shift + turn: pH, 7.0 (clean) .. 3.0 (corroded: drive and even harmonics)
  *   red    decay, 40 .. 640 ms
- * Lanes: "on" accents / slides every note, "auto" lets the rain decide note by note (about one note in three is
- * accented and one in four slides, in a pattern that never quite repeats). A fresh sound has both lanes on auto.
- * Accent: the filter opens further and snaps shut faster, the note is louder, and accents close together build up.
- * Slide: the pitch glides from the previous note in about 60 ms and the filter envelope carries on instead of starting
- * again; the previous note's voice is closed. It needs no play mode: any two notes in a row can slide.
+ * Accents and slides come with the notes, as acid seq plays them. A hard note (velocity 120 and up) is accented: the
+ * filter opens further and snaps shut faster, the note is louder, and accents close together build up. A note that
+ * begins while its voice still holds the last one (mono) slides: the pitch glides over in about 60 ms and the filter
+ * envelope carries on instead of starting again.
  *
  * The voice is op1r's blot (plugins/blot, Copyright (C) 2026 pcppcp, GPL-3.0-or-later with the OP-1 firmware
- * permission): its polyBLEP saw (acidrain_dsp.S, the C twin below) and its TB-303 ladder after Open303's TeeBeeFilter
- * (Robin Schmidt, MIT License, (c) 2009 Robin Schmidt, rs-met.com), with blot_tables.h unchanged. The lanes, the
+ * permission): its polyBLEP saw and square (acidrain_dsp.S, the C twin below) and its TB-303 ladder after Open303's TeeBeeFilter
+ * (Robin Schmidt, MIT License, (c) 2009 Robin Schmidt, rs-met.com), with blot_tables.h unchanged. The
  * build-up and the corrosion follow Acid Rain for the OP-XY by frankoooooooo (github.com/frankoooooooo/acid-rain, MIT),
  * which is also what the OP-1 Field version in op-1-field/synths-and-effects runs; none of that code is used here.
  * Copyright (C) 2026 Callum (kingof9x) and Claude. GPL-3.0-or-later with the OP-1 firmware permission (see LICENSE
@@ -25,19 +24,16 @@ typedef struct {
 } ar_voice;
 #define AR_TAG 0xAC1D
 
-/* the voice's state lives here, not in the 32 bytes of the voice object: a slide copies it from voice to voice */
 typedef struct {
-    uint32_t ph;                /* oscillator phase */
+    uint32_t ph, ph2;           /* oscillator and sub phases */
     int32_t  y[4], hp;          /* ladder stages and feedback high-pass, Q20 */
     int32_t  env;               /* filter envelope, Q24 */
     int32_t  off;               /* slide: what is left of the way from the previous pitch, as an increment */
-    int32_t  va;                /* the voice's own gate, Q15: 32767, falling fast once a slide took the line over */
     uint32_t inc;               /* the last increment played (the next slide starts there) */
-    uint8_t  fresh, acc, slide, cut, gate;
+    uint8_t  fresh, acc, slide, gate;
 } ar_state;
 static ar_state ar_s[OP1_VOICES];
 static int8_t ar_newest = -1;   /* the voice of the last note */
-static uint32_t ar_seed = 0x2545F491u;
 static int32_t ar_build;        /* accent build-up, Q15 */
 
 volatile int16_t ar_level[OP1_VOICES];   /* filter envelope per voice, Q15 (screen) */
@@ -49,8 +45,7 @@ volatile uint32_t ar_count;              /* notes so far (screen) */
 #define AR_R_MAX 32440
 #define AR_STATE_MAX (1 << 24)
 
-/* a lane's word -> 0 off, 1 on, 2 auto; an unset word (0) is auto */
-static inline int ar_choice(int16_t w) { return w <= 0 ? 2 : w < 10923 ? 0 : w < 21846 ? 1 : 2; }
+#define AR_ACCENT_FROM 120      /* the velocity that makes a note an accent */
 
 static void ar_note_on(void *self, const int16_t *params)
 {
@@ -58,19 +53,12 @@ static void ar_note_on(void *self, const int16_t *params)
     unsigned vi = (unsigned)op1_voice_index(self);
     if (vi >= OP1_VOICES) return;
     ar_state *s = &ar_s[vi];
+    (void)params;
+    s->slide = v->tag == AR_TAG && s->gate && !s->fresh;                /* over a note this voice still holds */
     v->tag = 0;
-    ar_seed = ar_seed * 1664525u + 1013904223u;                        /* the rain */
-    unsigned rain = ar_seed >> 16;
-    int a = ar_choice(params[5]), sl = ar_choice(params[6]);
-    s->acc = a == 1 || (a == 2 && (rain & 255u) < 80u);
-    s->slide = ar_newest >= 0 && ar_newest != (int)vi && (sl == 1 || (sl == 2 && ((rain >> 8) & 255u) < 64u));
-    s->env = 1 << 24;
-    s->off = 0; s->va = 32767; s->cut = 0; s->gate = 1;
+    if (!s->slide) s->env = 1 << 24;
+    s->off = 0; s->gate = 1;
     s->fresh = 1;                                                       /* the first render finishes the set-up */
-    if (s->acc) ar_build += ((32767 - ar_build) * 13107) >> 15;        /* 0.4 of the way up on each accent */
-    uint32_t n = ar_count;
-    ar_lane[n & 15u] = (uint8_t)(s->acc | (s->slide << 1));
-    ar_count = n + 1;
     v->tag = AR_TAG;
 }
 static void ar_note_off(void *self)
@@ -98,7 +86,7 @@ typedef struct {
     const int32_t *inc;         /* 20 */
     int16_t *out;               /* 24 */
     int32_t  k;                 /* 28 (unused) */
-    int32_t  wave;              /* 32 always 0 here: a saw */
+    int32_t  wave;              /* 32 saw 0 .. square 32767 */
     int32_t  cd;                /* 36 (unused) */
     int32_t  gain;              /* 40 */
     int32_t  rinv;              /* 44 */
@@ -139,7 +127,9 @@ static void ar_osc(ar_blk *b)
     const uint32_t rinv = (uint32_t)b->rinv;
     for (int n = 0; n < OP1_BLOCK; n++) {
         p += (uint32_t)b->inc[n];
-        b->out[n] = (int16_t)(ar_saw(p, sh, rinv) >> 1);
+        int32_t osc = ar_saw(p, sh, rinv);
+        if (b->wave) osc = clip(osc - ((ar_saw(p + 0x80000000u, sh, rinv) * b->wave) >> 15), 32767);
+        b->out[n] = (int16_t)(osc >> 1);
     }
     b->p = p;
 }
@@ -181,7 +171,7 @@ static void ar_render(void *self, int16_t *out, const int16_t *params)
     ar_voice *v = (ar_voice *)self;
     unsigned vi = (unsigned)op1_voice_index(self);
     const int16_t *venv = OP1_VOICE_ENV;
-    if (v->tag != AR_TAG || vi >= OP1_VOICES || ar_s[vi].va < 8 ||
+    if (v->tag != AR_TAG || vi >= OP1_VOICES ||
         (!ar_s[vi].gate && !ar_s[vi].fresh && venv[0] == 0 && venv[OP1_BLOCK - 1] == 0)) {
         for (int n = 0; n < OP1_BLOCK; n++) out[n] = 0;                 /* no note yet, closed, or released to silence */
         if (vi < OP1_VOICES) ar_level[vi] = 0;
@@ -191,17 +181,17 @@ static void ar_render(void *self, int16_t *out, const int16_t *params)
     const int32_t *inc = OP1_PITCH_INC;
     if (s->fresh) {                                                     /* the note's first block */
         s->fresh = 0;
-        if (s->slide && ar_newest >= 0 && ar_newest != (int)vi) {
-            ar_state *o = &ar_s[ar_newest];                             /* carry the line on from the previous voice */
-            s->ph = o->ph; s->hp = o->hp; s->env = o->env;
-            for (int i = 0; i < 4; i++) s->y[i] = o->y[i];
-            int32_t d = (int32_t)(o->inc >> 1) - (int32_t)((uint32_t)inc[0] >> 1);
+        s->acc = (OP1_VOICE_VEL[vi] >> 8) >= AR_ACCENT_FROM;
+        if (s->slide) {                                                 /* from the last pitch, unless the unit glides itself */
+            int32_t d = (int32_t)(s->inc >> 1) - (int32_t)((uint32_t)inc[0] >> 1);
             s->off = clip(d, 1 << 28) * 2;
-            o->cut = 1;
         }
+        if (s->acc) ar_build += ((32767 - ar_build) * 13107) >> 15;     /* 0.4 of the way up on each accent */
+        uint32_t n = ar_count;
+        ar_lane[n & 15u] = (uint8_t)(s->acc | (s->slide << 1));
+        ar_count = n + 1;
         ar_newest = (int8_t)vi;
     }
-    if (s->cut) s->va -= s->va >> 1;                                    /* a voice a slide closed: gone in a few ms */
     if (vi == (unsigned)ar_newest) ar_build -= ar_build >> 9;           /* the build-up falls away in about a second */
 
     ar_blk *b = &ar_b;
@@ -219,11 +209,10 @@ static void ar_render(void *self, int16_t *out, const int16_t *params)
     int32_t acid = cw_k(params[7]);                                     /* 0 = pH 7 */
     acid += ((32767 - acid) * (ar_build >> 2)) >> 15;                   /* deeper over accents close together */
     if (cw_k(params[7]) == 0) acid = 0;
-    int32_t drive = 4096 + (acid >> 2);                                 /* 1x .. 3x, Q12 */
+    int32_t drive = 5120 + (acid >> 1);                                 /* 1.25x .. 5x, Q12 */
     b->even = acid >> 1;
-    b->wave = 0;
-    int32_t gain = 19661 + ((acc * 13106) >> 15);                       /* 0.6, an accent up to 1.0 */
-    b->gain = (gain * s->va) >> 15;
+    b->wave = cw_k(params[5]);
+    b->gain = s->acc ? 32767 : 26000;                                   /* 0.8, an accent 1.0 */
     b->hp = clip(s->hp, AR_STATE_MAX);
 
     if (s->off) {                                                       /* slide: the rest of the way shrinks, tau 46 ms */
@@ -262,12 +251,21 @@ static void ar_render(void *self, int16_t *out, const int16_t *params)
     }
     b->out = out;
     ar_osc(b);
+    const int32_t sub = cw_k(params[6]) >> 2;                           /* up to half the oscillator's level */
+    if (sub) {
+        uint32_t q = s->ph2;
+        for (int n = 0; n < OP1_BLOCK; n++) {
+            q += (uint32_t)b->inc[n] >> 1;
+            out[n] = (int16_t)(out[n] + ((int32_t)q < 0 ? -sub : sub));
+        }
+        s->ph2 = q;
+    }
     ar_ladder(b);
     s->ph = b->p; for (int i = 0; i < 4; i++) s->y[i] = b->y[i];
     s->hp = b->hp;
     s->env = env;
     s->inc = (uint32_t)b->inc[OP1_BLOCK - 1];
-    ar_level[vi] = (int16_t)(s->cut ? 0 : env >> 9);
+    ar_level[vi] = (int16_t)(env >> 9);
 }
 
 const op1_engine_t ENGINE_acidrain = { ar_note_on, ar_render, ar_note_off,
@@ -289,8 +287,7 @@ static void ar_screen_init(void *scr) { (void)scr; }
 static void ar_screen_update(void *scr, int dt)
 {
     static const char *const lab[4] = { "cutoff", "reso", "env mod", "decay" };
-    static const char *const lab2[4] = { "accent", "slide", "ph", "decay" };
-    static const char *const choice[3] = { "off", "on", "auto" };
+    static const char *const lab2[4] = { "wave", "sub", "ph", "decay" };
     int slot = OP1_SCREEN_SLOT & 7;
     int16_t k[4], wsh[8];
     op1_synth_knobs_live(slot, k);
@@ -390,7 +387,8 @@ static void ar_screen_update(void *scr, int dt)
 
     char val[4][16];
     if (op1_shift_held()) {
-        cw_put(val[0], choice[ar_choice(w[5])]); cw_put(val[1], choice[ar_choice(w[6])]);
+        if (cw_k(w[5]) < 330) cw_put(val[0], "saw"); else if (cw_k(w[5]) > 32400) cw_put(val[0], "square"); else cw_pct(val[0], cw_k(w[5]));
+        cw_pct(val[1], cw_k(w[6]));
         cw_tenths(val[2], 70 - (cw_k(w[7]) * 40 >> 15));
     } else {
         int32_t o = k[0] * 9, oi = o >> 15, of = o & 32767;                     /* 30 Hz x 2^(9 k), as blot shows it */
@@ -401,7 +399,7 @@ static void ar_screen_update(void *scr, int dt)
     int32_t kd = k[3] >> 11, kf = k[3] & 2047;
     cw_put(cw_num(val[3], ac_tau_ms[kd] + (((ac_tau_ms[kd + (kd < 16)] - ac_tau_ms[kd]) * kf) >> 11)), "ms");
     int16_t fill[4] = { k[0], k[1], k[2], k[3] };
-    if (op1_shift_held()) { fill[0] = (int16_t)(ar_choice(w[5]) * 16383); fill[1] = (int16_t)(ar_choice(w[6]) * 16383); fill[2] = (int16_t)cw_k(w[7]); }
+    if (op1_shift_held()) { fill[0] = (int16_t)cw_k(w[5]); fill[1] = (int16_t)cw_k(w[6]); fill[2] = (int16_t)cw_k(w[7]); }
     cw_frame_draw(r, "acid rain", op1_shift_held() ? "shift" : "squelch", op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
 }
 

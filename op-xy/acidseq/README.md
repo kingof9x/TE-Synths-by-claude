@@ -13,10 +13,12 @@ instrument. The line generator is the one in our OP-1 Field and original OP-1 ac
 - **A note in the track's own pattern acts like a held key.** Record or draw long notes into the track and the
   OP-XY's sequencer chains the patterns into a song, in time with everything else.
 - **Shift + a key** chooses that key for the encoders without playing it.
-- **Shift + minus** makes a new line in the chosen key (in every key with *new* set to *all*).
+- **Press an encoder**: the first undoes your last change (up to five back), the second changes page, the third brings
+  back the line this key had before (up to five back) and the fourth makes a new line in the chosen key.
+- **Shift + minus** makes a new line too, in every key with *new* set to *all*.
 - **Shift + plus** opens and closes the edit view.
 
-Press an encoder to change between the two pages; hold Shift for the row under each.
+Press the second encoder to change between the two pages; hold Shift for the row under each.
 
 | Page | Encoder 1 | Encoder 2 | Encoder 3 | Encoder 4 |
 | --- | --- | --- | --- | --- |

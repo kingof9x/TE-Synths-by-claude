@@ -2,7 +2,7 @@
   "schema": 1,
   "sdk": "1.47",
   "kind": "synth",
-  "description": "Acid Rain's Open303 voice with wave, sub, pH and drive under shift. Accents and slides come with the notes, from acid seq or your own playing.",
+  "description": "Acid Rain's Open303 voice with wave, sub, pH and drive. Play it legato with portamento: loud notes stand out, overlapping notes slide.",
   "presets": "presets",
   "presetDefaults": {
     "amp": {

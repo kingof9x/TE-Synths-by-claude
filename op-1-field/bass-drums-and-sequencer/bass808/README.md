@@ -2,8 +2,8 @@
 
 A boomy, melodic bass synth engine for the OP-1 Field, made as an
 [open-field](https://github.com/LaP0573/open-field) pack. You play it like any
-other synth: every key plays the bass at that key's pitch, so you can write bass
-lines across the whole keyboard. It is not a drum machine.
+other synth, two octaves under the keys: the lowest F at octave 0 is 44 Hz, so the
+keyboard starts in the bass and you can write lines across all of it. It is not a drum machine.
 
 The sound is a pure sine wave tuned to the note. When a note starts, its pitch
 jumps up and quickly falls back to the note (the "punch"), with an optional
@@ -25,8 +25,8 @@ Engineering.
 - An OP-1 Field on OS 1.7.3 with open-field installed (its patched firmware
   and `base.pack`). open-field's [guide](https://github.com/LaP0573/open-field/blob/main/docs/guide.md)
   explains that part.
-- The file `808 bass.pack`. A built copy sits in this folder (14,688 bytes,
-  SHA-256 `9f40998764e86a642612cbb1193c3fa7e5e1bae79f4e1ef9f5710a2b69ecb7a4`),
+- The file `808 bass.pack`. A built copy sits in this folder (14,760 bytes,
+  SHA-256 `df45e815af669a9797280b7b5b035474b931c0fa819c18a449b8c94761c33d49`),
   or build it yourself (below).
 
 ## Putting it on the OP-1 Field
@@ -66,10 +66,14 @@ unit) until you put the pack back; nothing is lost.
 | shift + blue | **tone** | Brightness after the distortion. Lower is darker and rounder. It follows the keyboard above the second C, so high notes don't go dull. |
 | shift + second | **click** | A short tick at the start of each note, so the bass cuts through on small speakers. |
 | shift + third | **sub** | Mixes in a second sine one octave lower, for a fuller, deeper bottom. |
-| shift + red | **level** | Output level of the engine. |
+| shift + red | **level** | Output level of the engine. 100 to begin with. |
 
 Playing harder (higher velocity) gives a little more punch and a little more
 drive, on top of the louder note the OP-1 already gives you.
+
+Changed in version 2: two octaves lower, much louder (the first setting peaks at 0.91 of full scale instead of 0.41),
+and it starts with more punch (55), drive (45) and click (35). A soft clip at the end keeps it from breaking up. A
+sound saved with version 1 keeps its knobs, so turn its level up to 100.
 
 ### The two sounds it comes with
 

@@ -6,7 +6,7 @@ engine list (**shift + T1** on a drum sound), beside the unit's own engines.
 
 | Folder | Engine | What it is |
 | --- | --- | --- |
-| [acidrain](acidrain) | acid rain | A TB-303 voice (Open303, from Acid Rain for the OP-XY), with accent and slide. Its page is Clawd in the rain under a smiley umbrella |
+| [acidrain](acidrain) | acid rain | A TB-303 voice (Open303, from Acid Rain for the OP-XY), that accents hard notes and slides between held ones. Its page is Clawd in the rain under a smiley umbrella |
 | [macroosc](macroosc) | macro osc | Mutable Instruments Braids' 47 models (Macro Osc for the OP-XY), with FM, bits, rate and drift |
 | [timestretch](timestretch) | timestretch | Plays a clip lifted from the tape: like a tape, or timestretched to the project tempo |
 | [playloopkit](playloopkit) | playloop kit | A drum kit: 24 synthesized drums in the style of PlayLoop FM, with crush kept per key. Not yet tried on a unit |

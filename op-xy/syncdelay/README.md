@@ -17,9 +17,9 @@ than that (a half note below 41 bpm) is halved so it stays in time. With no temp
 
 ## The screen
 
-Clawd claps each time a sound goes in, and a row of small Clawds, the echoes, answers: one a repeat, each dimmer,
-as many as feedback lets you hear. They stand further apart the longer time is, each hops as its repeat sounds, and
-spread parts the row into the left repeats (up) and the right ones (down). Nothing moves at rest.
+Clawd stands on a pillar of rock in a canyon and shouts each time a sound goes in. The shout crosses to the left wall in
+the time the repeat takes, the wall lights and a small hey comes back as it sounds, then the right wall, and so on,
+dimmer by the feedback. Spread is how far apart the walls stand. Nothing moves at rest.
 
 ## Putting it on an OP-XY
 

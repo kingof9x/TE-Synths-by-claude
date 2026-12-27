@@ -27,11 +27,11 @@ def pick(n, of):
 # machine: [(name, the eight controls in the machine's order, play mode, octave)]
 SOUNDS = {
     "acidrain": [   # cutoff, reso, env mod, decay, wave, sub, ph, drive
-        ("drizzle", [0.549, 0.275, 0.275, 0.427, 0.0, 0.30, 1.0, 0.25], "mono", 0),
-        ("bubble", [0.153, 0.916, 0.610, 0.214, 1.0, 0.10, 0.793, 0.25], "mono", 0),
-        ("glide", [0.336, 0.610, 0.549, 0.366, 0.5, 0.40, 0.855, 0.25], "mono", 0),
-        ("storm", [0.275, 0.885, 0.946, 0.122, 1.0, 0.30, 0.092, 0.50], "mono", 0),
-        ("sub_drip", [0.092, 0.244, 0.366, 0.610, 0.0, 1.0, 1.0, 0.35], "mono", -1),
+        ("drizzle", [0.549, 0.275, 0.275, 0.427, 0.0, 0.30, 1.0, 0.25], "legato", 0),
+        ("bubble", [0.153, 0.916, 0.610, 0.214, 1.0, 0.10, 0.793, 0.25], "legato", 0),
+        ("glide", [0.336, 0.610, 0.549, 0.366, 0.5, 0.40, 0.855, 0.25], "legato", 0),
+        ("storm", [0.275, 0.885, 0.946, 0.122, 1.0, 0.30, 0.092, 0.50], "legato", 0),
+        ("sub_drip", [0.092, 0.244, 0.366, 0.610, 0.0, 1.0, 1.0, 0.35], "legato", -1),
     ],
     "macroosc": [   # model, timbre, color, fm ratio, fm depth, bits, rate, drift
         ("swarm", [model("swrm"), 0.610, 0.427, 0.0909, 0.0, 1.0, 1.0, 0.122], "poly", 0),
@@ -128,6 +128,9 @@ def main(sdk):
             else:
                 preset["engine"]["params"] = [word(v) for v in values]
                 preset["engine"]["playmode"] = play
+                if play == "legato":                # notes that overlap slide and hard notes stand out, as acid seq plays them
+                    preset["engine"]["portamento.amount"] = 6554
+                    preset["engine"]["velocity.sensitivity"] = 24576
             preset["octave"] = octave
             (folder / (sound + ".json")).write_text(json.dumps(preset, indent=2) + "\n")
         if record.get("presets") != "presets":

@@ -3,7 +3,7 @@
 code runs on a computer while notes play and its knobs turn, and its frames, reshaped outlines and texts included, are
 drawn onto the artwork. The lettering is not the OP-XY's.
 
-    python3 tools/synth_picture.py <open-xy checkout> [macroosc]
+    python3 tools/synth_picture.py <open-xy checkout> [macroosc acidrain]
 
 Needs what fx_picture.py needs. Writes pictures/op-xy-<machine>.gif.
 """
@@ -24,6 +24,8 @@ SECONDS = 8
 MACHINES = {
     "macroosc": "static_cast<i32>(((f * 5 / all) * 9 + 3) * 45691141u), knob(0.1 + 0.8 * turn(2)), knob(0.1 + 0.8 * turn(3)), knob(0.1), "
                 "knob(f * 5 / all == 3 ? 0.6 : 0), full, full, knob(0.2)",
+    "acidrain": "knob(0.15 + 0.6 * turn(2)), knob(0.3 + 0.6 * turn(3)), knob(0.2 + 0.7 * turn(1)), knob(0.35 + 0.4 * turn(2)), "
+                "0, 0, full, knob(0.25 + 0.7 * turn(1))",
 }
 PROGRAM = """
 #include "../display.cpp"
@@ -50,7 +52,7 @@ int main() {
         const bool started = f % 8 == 0;
         if (started) ++input.note_on_serial;
         input.held_notes = f % 8 < 6;
-        NAME::display(state, opxy::SynthScreenInput(input, started, {}, {}, {}), frame);
+        NAME::display(state, INPUT, frame);
         std::printf("{\\"nodes\\":[");
         for (u32 i = 0; i < NAME::Frame::node_count; ++i) {
             const auto& node = frame.nodes[i];
@@ -75,7 +77,9 @@ def film(sdk, name, scratch):
     machine = HERE / name
     subprocess.run([sys.executable, str(sdk / "sdk.py"), "definition", "generate", "--machine", str(machine)], check=True, capture_output=True)
     program = machine / "tests" / "_film.cpp"
-    program.write_text(PROGRAM.replace("NAME", name).replace("SLOTS", MACHINES[name]).replace("FPS", str(FPS)).replace("SECONDS", str(SECONDS)))
+    # A machine made for the SDK before 2.0 takes the plain input.
+    given = "opxy::SynthScreenInput(input, started, {}, {}, {})" if "SynthScreenInput" in (machine / "display.cpp").read_text() else "input"
+    program.write_text(PROGRAM.replace("NAME", name).replace("SLOTS", MACHINES[name]).replace("INPUT", given).replace("FPS", str(FPS)).replace("SECONDS", str(SECONDS)))
     try:
         subprocess.run(["g++", "-std=c++17", "-O2", "-DOPXY_SDK_V2=1", "-DOPXY_PLAYER_FEATURES=0", "-I" + str(sdk / "sdk/include"),
                         "-I" + str(machine / ".opxy/generated"), "-I" + str(machine), "-I" + str(machine / "optimized"), "-I" + str(machine / "vendor"),

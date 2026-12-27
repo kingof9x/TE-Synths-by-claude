@@ -1,6 +1,6 @@
 # 808 bass
 
-A boomy, melodic sine bass. Every key plays the bass at that key's pitch, with a pitch punch at the start of each note and a long tail that fades by itself.
+A boomy, melodic sine bass. It plays two octaves under the keys, so the whole keyboard is bass, with a pitch punch at the start of each note and a long tail that fades by itself.
 
 ![Clawd on a speaker](screen.png)
 
@@ -26,7 +26,7 @@ hold `shift`, turn `blue`
 - `blue`: tone, brightness after the drive
 - `ochre`: click, a tick at the start of each note
 - `grey`: sub, a second sine an octave lower
-- `orange`: level
+- `orange`: level, 100 to begin with
 
 ## Slides
 

@@ -22,7 +22,7 @@ Hold **shift** and the four knobs become sends for tape tracks 1 to 4: how much 
 
 The tape's speed wanders a little by itself (wow and flutter). **T3** on its page switches it off: the repeats ring out.
 
-The page: Clawd in headphones at a tape machine. Each sound is a mark on the tape at the record head; it reaches the play head when its repeat sounds. The loop is as long as the time, and tone colours the tape.
+The page: A tape machine whips its tape onto a heap of coils, and Clawd stands on the heap in headphones, whirling a loop overhead. Every sound throws Clawd up and runs down the tape as a bright bulge, one coil for each repeat. More feedback makes a deeper heap, and tone colours the tape: dark brown, tan, or thin blue.
 
 How it differs from sync delay: one echo in the middle instead of left and right, repeats that change colour, pitch slides on a time change, and a loop that saturates. Feedback stops at 98 %, so it cannot run away.
 

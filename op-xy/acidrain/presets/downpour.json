@@ -30,13 +30,13 @@
       6553,
       11468
     ],
-    "playmode": "mono",
-    "portamento.amount": 0,
+    "playmode": "legato",
+    "portamento.amount": 6554,
     "portamento.type": 0,
     "transpose": 0,
     "tuning.root": 0,
     "tuning.scale": 0,
-    "velocity.sensitivity": 0,
+    "velocity.sensitivity": 24576,
     "volume": 16384,
     "width": 0
   },

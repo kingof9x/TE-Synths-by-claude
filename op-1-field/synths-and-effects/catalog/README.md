@@ -12,7 +12,7 @@ open-field's [catalog guide](https://github.com/LaP0573/open-field/blob/main/doc
 | `make_icons.py` | Makes the pictures again from each `screen.png` (`python3 catalog/make_icons.py`, needs Pillow) |
 | [`../packs/`](../packs) | The built `.pack` files the entries point at |
 
-The packs here: clawd acid rain, clawd macro osc, clawd stretch, clawd syncdelay, clawd tape echo and clawd spew.
+The packs here: clawd acid rain, clawd braids, clawd stretch, clawd delay, clawd tape echo and clawd spew.
 
 How to send them in: [SUBMITTING.md](../../SUBMITTING.md).
 

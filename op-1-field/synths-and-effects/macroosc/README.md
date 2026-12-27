@@ -1,12 +1,11 @@
-# macro osc
+# clawd braids
 
-Mutable Instruments Braids' 47 synthesis models for the OP-1 Field, ported from Open-XY's
+47 synthesis models for the OP-1 Field, based on Braids by Emilie Gillet and ported from Open-XY's
 [Macro Osc](https://github.com/etcetc000/open-xy-core-machines/tree/v1.10.0/machines/macroosc) (OP-XY, v1.10.0),
 with its linear FM, bit and rate reduction and drift.
 
-Pick it on a synth sound with **shift + T1**, then **macro osc**. Its sounds are in the sound browser, in the folder
-**macro osc**, after the next restart: `classic` (csaw), `pluck` (pluk), `vowel` (vowl),
-`swarm` (swrm), `bell`, `fm bass` (fm), `crushed` (fold) and `clouds` (clou).
+Pick it on a synth sound with **shift + T1**, then **clawd braids**. Its five sounds are in the sound browser, in the folder
+**clawd braids**, after the next restart: `swarm` (swrm), `bell`, `fm bass` (fm), `crushed` (fold) and `clouds` (clou).
 
 | Knob | Turn | Shift + turn |
 | --- | --- | --- |
@@ -33,6 +32,8 @@ working memory (about 9 KiB a voice, six voices), so the pack itself stays small
 (`machine/native/`) and the OP-XY SDK's division and memory helpers (`runtime/`) are linked into the pack, as the
 OP-XY links them. It runs at the OP-XY's rate, 64 frames at 44.1 kHz a block, and
 [`common/port.h`](../common/port.h) brings each block up to the OP-1's 128 frames at 88.2 kHz.
+
+An independent port, not affiliated with or endorsed by Mutable Instruments.
 
 Licences: MIT (Macro Osc, Braids and stmlib: [machine/vendor/LICENSE](machine/vendor/LICENSE)). The division helper
 `runtime/divide.s` is GCC's runtime, GPL-3.0-or-later with the GCC runtime library exception

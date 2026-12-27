@@ -105,7 +105,7 @@ static void sd_screen_update(void *scr, int dt)
     if (pos == OP1_FX_MASTER) cw_pct(val[2], k[2]); else cw_put(val[2], "mono");
     cw_pct(val[3], k[3]);
     const int16_t fill[4] = { (int16_t)(length * 32767 / (FXC_LENGTHS - 1)), k[1], pos == OP1_FX_MASTER ? k[2] : 0, k[3] };
-    fx_frame_draw(r, pos, "clawd syncdelay", fxc_length_name[length], lab, (const char (*)[16])val, fill);
+    fx_frame_draw(r, pos, "clawd delay", fxc_length_name[length], lab, (const char (*)[16])val, fill);
 }
 
 const op1_screen_t SCREEN_syncdelay = { sd_screen_init, sd_screen_update };

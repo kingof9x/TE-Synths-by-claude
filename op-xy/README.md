@@ -7,12 +7,12 @@ and what each one does on the screen). Pictures of the screens are in [pictures]
 | Folder | Kind | What it is |
 | --- | --- | --- |
 | [acidrain](acidrain) | synth | Clawd Acid Rain (TB-303 voice) with a new screen, sound unchanged (see below) |
-| [macroosc](macroosc) | synth | Clawd Macro Osc (Mutable Instruments Braids) with a new screen, sound unchanged (see below) |
+| [macroosc](macroosc) | synth | Clawd Braids (Mutable Instruments Braids) with a new screen, sound unchanged (see below) |
 | [bass808](bass808) | synth | Clawd 808 Bass: a long sine bass, port of the original OP-1 808 bass |
 | [drums808](drums808) | drum | Clawd 808 Drums: 24 synthesized sounds on 24 keys |
 | [drums909](drums909) | drum | Clawd 909 Drums: 24 synthesized sounds on 24 keys |
 | [stretch](stretch) | sample | Clawd Stretch: a tempo-following loop on the single sampler, port of the original OP-1 timestretch |
-| [syncdelay](syncdelay) | effect | Clawd Syncdelay: tempo-synced ping-pong on a send |
+| [syncdelay](syncdelay) | effect | Clawd Delay: tempo-synced ping-pong on a send |
 | [tapeecho](tapeecho) | effect | Clawd Tape Echo: tempo-synced tape echo on a send |
 | [spew](spew) | effect | Clawd Spew: a glitch delay that jumps on the beat; the send is the punch-in |
 | [acidseq](acidseq) | player | Clawd Acid Seq: a note player with a generated 303-style line on every key |

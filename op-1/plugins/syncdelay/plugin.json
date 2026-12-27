@@ -1,5 +1,5 @@
 {
-  "name": "clawd syncdelay",
+  "name": "clawd delay",
   "author": "Callum (kingof9x) and Claude",
   "kind": "fx",
   "symbol": "FX_syncdelay",

@@ -1,4 +1,4 @@
-# spew
+# clawd spew
 
 A glitch delay that jumps on the beat, after the punch-in effect of the same name in the ACD-TRP app. An effect for the OP-1 Field: pick it in a sound's effect list (**shift + T3**) or the master's on the mixer.
 

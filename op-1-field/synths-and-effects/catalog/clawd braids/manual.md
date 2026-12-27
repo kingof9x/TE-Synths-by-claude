@@ -1,6 +1,6 @@
-# clawd macro osc
+# clawd braids
 
-Mutable Instruments Braids as a synth engine: 47 models from classic waves to plucked strings, bells, vowels and drums, with FM, bit and rate reduction and drift. Ported from Macro Osc for the OP-XY.
+47 synthesis models as a synth engine, based on Braids, the open-source module code by Emilie Gillet: from classic waves to plucked strings, bells, vowels and drums, with FM, bit and rate reduction and drift. Ported from Macro Osc for the OP-XY. An independent port: Mutable Instruments has no part in it.
 
 ![Clawd between two braids](screen.png)
 
@@ -10,7 +10,7 @@ Mutable Instruments Braids as a synth engine: 47 models from classic waves to pl
 
 `shift` + `T1`
 
-On a synth sound, choose **clawd macro osc** in the engine list. After the next restart its sounds are in the sound browser, in the folder **clawd macro osc**: swarm, bell, fm bass, crushed and clouds.
+On a synth sound, choose **clawd braids** in the engine list. After the next restart its sounds are in the sound browser, in the folder **clawd braids**: swarm, bell, fm bass, crushed and clouds.
 
 ## The knobs
 

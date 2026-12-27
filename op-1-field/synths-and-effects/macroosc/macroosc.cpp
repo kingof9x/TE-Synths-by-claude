@@ -19,7 +19,7 @@
 typedef unsigned u32;
 using opxy::i32;
 
-extern "C" const Op1fCard op1f_card_clawd_macro_osc OP1F_NAMED("op1f_card_clawd_macro_osc");
+extern "C" const Op1fCard op1f_card_clawd_braids OP1F_NAMED("op1f_card_clawd_braids");
 extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") __attribute__((weak));
 
 enum { VALUES = 8, FRAMES = 128, HALF = 64, ASK = 0, FRAME_LEVEL_4 = 40, BLOCK_LEVEL_9 = 52, MODELS = 47 };
@@ -206,7 +206,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        if (op1f_param_heard(&op1f_card_clawd_macro_osc, ASK, where, i, &value[i]) != 0) value[i] = 0;
+        if (op1f_param_heard(&op1f_card_clawd_braids, ASK, where, i, &value[i]) != 0) value[i] = 0;
         if (value[i] < 0) value[i] = 0;
     }
     if (heard != page.heard) { page.heard = heard; page.heard_at = ms; }
@@ -281,7 +281,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
 
     screen::Text count;
     count.put("model ").put(m + 1).put(" of 47");
-    clawd::header(canvas, "clawd macro osc", count.s, shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd braids", count.s, shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
     const u32 first = shift ? 4u : 0u;
     for (u32 k = 0; k < 4u; ++k) {
         screen::Text t;
@@ -295,15 +295,15 @@ extern "C" void macroosc_frame(const Op1fFrame* now) OP1F_NAMED("macroosc_frame"
 extern "C" void macroosc_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!page.stood) {
-        if (op1f_page_stand_in(&op1f_card_clawd_macro_osc, ASK, 0)) page.stood = 1;
+        if (op1f_page_stand_in(&op1f_card_clawd_braids, ASK, 0)) page.stood = 1;
         else if (!page.refusal_said) {
             page.refusal_said = 1;
             op1f_log(2, "../src/main/macroosc.cpp", 1, "macro osc: the base did not take its page");
         }
     }
-    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_macro_osc, "clawd macro osc") ? 1u : 0u;
+    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_braids, "clawd braids") ? 1u : 0u;
     const u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_clawd_macro_osc && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, now->shift, where, how);
+    if (now->page == &op1f_card_clawd_braids && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, now->shift, where, how);
 }
 
 // The compiler writes a call to __muldi3 for a 64-bit multiply, and a pack has no compiler library: the loader would

@@ -1,6 +1,6 @@
 {
-  "about": "Macro Osc (etcetc000/open-xy-core-machines, machines/macroosc at v1.10.0, MIT) for the OP-1 Field: Mutable Instruments Braids' 47 synthesis models with FM, bit and rate reduction and drift, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: model, timbre, color, fm depth on the knobs; fm ratio, bits, rate, drift with shift. Needs the base.",
-  "name": "clawd macro osc",
+  "about": "Macro Osc (etcetc000/open-xy-core-machines, machines/macroosc at v1.10.0, MIT) for the OP-1 Field: 47 synthesis models based on Braids by Emilie Gillet, with FM, bit and rate reduction and drift, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: model, timbre, color, fm depth on the knobs; fm ratio, bits, rate, drift with shift. Needs the base.",
+  "name": "clawd braids",
   "version": 4,
   "interface": 1,
   "build": "build_macroosc",
@@ -39,7 +39,7 @@
     "asks": [
       {
         "kind": "engine",
-        "name": "clawd macro osc",
+        "name": "clawd braids",
         "stereo": false,
         "cycles": 30000,
         "voice_bytes": 10240,

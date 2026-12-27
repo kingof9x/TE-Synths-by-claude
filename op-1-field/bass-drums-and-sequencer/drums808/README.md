@@ -1,14 +1,14 @@
-# 808 drums for the OP-1 Field
+# clawd 808 drums for the OP-1 Field
 
 A drum kit for the OP-1 Field that makes its sounds from scratch: kicks, snares, claps, toms, congas, rimshot, claves, maracas, cowbell, hats and cymbals. All 24 drum keys play a different sound, modelled on the circuits of the classic 1980s analog drum machine. It plays no recordings: every sound is calculated as you play.
 
 It's an add-on ("pack") for [open-field](https://github.com/LaP0573/open-field), the community firmware extension for the OP-1 Field (OS 1.7.3).
 
-> **Status: built, not tested on an OP-1 Field.** The `808 drums.pack` file below was built on a computer, and the sound code passed every computer test (see [What was tested](#what-was-tested)). Nobody has run it on a device yet, and a computer build doesn't prove it works on the hardware. Read [Trying it on your OP-1 Field](#trying-it-on-your-op-1-field) before you copy it over.
+> **Status: built, not tested on an OP-1 Field.** The `clawd 808 drums.pack` file below was built on a computer, and the sound code passed every computer test (see [What was tested](#what-was-tested)). Nobody has run it on a device yet, and a computer build doesn't prove it works on the hardware. Read [Trying it on your OP-1 Field](#trying-it-on-your-op-1-field) before you copy it over.
 
 ## What you get
 
-- An engine called **808 drums** in the drum engine list, next to the drum sampler and dbox.
+- An engine called **clawd 808 drums** in the drum engine list, next to the drum sampler and dbox.
 - 24 sounds, one per key (table below), including long, normal, short and punchy kicks, three snares and two claps.
 - Each key's own knobs shape its sound: **tune**, **decay**, **tone**, and **snappy** (snares and claps) or **attack** (everything else). Gain and pan work as usual.
 - **Velocity is the accent.** Harder hits are louder, the way the accent works on the original machine. With velocity off, every hit is full accent.
@@ -49,16 +49,16 @@ Key 1 is the leftmost key on the OP-1 keyboard (F); key 24 is the rightmost (E).
 ## How to use it
 
 1. In drum mode, pick a drum sound that uses the **drum sampler** (any kit). If it uses dbox, switch it to a drum sampler kit first.
-2. Hold **shift** and press **T1** to open the engine list, and pick **808 drums**. The list is alphabetical, so it's near the top.
+2. Hold **shift** and press **T1** to open the engine list, and pick **clawd 808 drums**. The list is alphabetical, so it's near the top.
 3. Play the keys. Press **T1** to see the page.
 
-The drum sound keeps its kit underneath, unheard while 808 drums plays it. The drum sound's effect (T3), LFO (T4), level, sequencers and MIDI all work as normal.
+The drum sound keeps its kit underneath, unheard while clawd 808 drums plays it. The drum sound's effect (T3), LFO (T4), level, sequencers and MIDI all work as normal.
 
 ### The knobs
 
-808 drums doesn't add knobs of its own. It reuses each key's own settings, the ones the drum sampler's page sets for the key you last pressed, and gives them new jobs:
+clawd 808 drums doesn't add knobs of its own. It reuses each key's own settings, the ones the drum sampler's page sets for the key you last pressed, and gives them new jobs:
 
-| Drum sampler setting | In 808 drums | Middle of the knob (shows 50 on the page) |
+| Drum sampler setting | In clawd 808 drums | Middle of the knob (shows 50 on the page) |
 | --- | --- | --- |
 | pitch | **tune**: up to 2 octaves down or up (the page shows semitones) | No change |
 | start | **decay**: from about a sixth as long to about six times as long | The classic length |
@@ -71,7 +71,7 @@ The drum sound keeps its kit underneath, unheard while 808 drums plays it. The d
 
 The page shows Clawd at a drum kit: the piece you strike lights up, and a strip marks which of the 24 keys it was. Below are tune, decay, tone and snappy/attack. The values update while a key is sounding.
 
-![The 808 drums page](../docs/screens/drums808.gif)
+![The clawd 808 drums page](../docs/screens/drums808.gif)
 
 ### What the play modes do
 
@@ -82,11 +82,11 @@ All sounds play out fully once struck (like "one shot"), whatever the key's play
 Do this yourself. The pack is untested on hardware, so it might be silent, show "switched off", or be skipped. open-field's base switches off a misbehaving engine instead of crashing, but untested code always carries some risk. Keep your firmware backup.
 
 1. You need open-field installed, with base **63 or later**.
-2. Put the OP-1 Field in disk mode, copy **`808 drums.pack`** into the `packs` folder, leave disk mode and restart.
+2. Put the OP-1 Field in disk mode, copy **`clawd 808 drums.pack`** into the `packs` folder, leave disk mode and restart.
 3. Follow [How to use it](#how-to-use-it).
-4. To remove it, delete `808 drums.pack` from `packs` in disk mode and restart. A sound saved with 808 drums then plays its kit again. Nothing is lost, and putting the pack back brings 808 drums back.
+4. To remove it, delete `clawd 808 drums.pack` from `packs` in disk mode and restart. A sound saved with clawd 808 drums then plays its kit again. Nothing is lost, and putting the pack back brings clawd 808 drums back.
 
-Please report what happened: whether it appeared in the list, how it sounded, and any log lines that mention `808 drums`.
+Please report what happened: whether it appeared in the list, how it sounded, and any log lines that mention `clawd 808 drums`.
 
 ## What was tested
 
@@ -122,14 +122,14 @@ Nothing has run on an OP-1 Field. Unknowns:
 
 ## Processor cost (the declared cycles)
 
-open-field asks each engine to declare the most processor cycles one voice needs per block of 128 samples (maximum 40,000). **808 drums declares 36,000.** That figure is an estimate from the compiled code, not a measurement:
+open-field asks each engine to declare the most processor cycles one voice needs per block of 128 samples (maximum 40,000). **clawd 808 drums declares 36,000.** That figure is an estimate from the compiled code, not a measurement:
 
 1. `build.py` keeps the compiler's Blackfin assembly and confirms the render calls no other function (no hidden division, 64-bit or floating-point helpers).
 2. The inner loop of each sound type was counted, per sample: hats and cymbals 89 instructions (8 multiplies), toms 67 (11), kicks 67 (9), snares 68 (9), rimshot and claves 51 (8), cowbell 50 (6), clap 42 (7), maracas 38 (6). The left/right output stage adds 19 instructions (2 multiplies) per sample. Envelope updates and the sound-type switch add about 100 instructions every 8 samples.
 3. Cautious estimate for the heaviest sound (hats): 1 cycle per instruction, 5 cycles per multiply, 4 for each loop jump, plus 25% for pipeline stalls: about 20,000 for the sound loop + 5,000 for the output stage + 1,600 for envelopes + 800 for setup + 2,000 for memory delays = **about 29,400 cycles**. If each multiply takes a single cycle (which this processor family may manage), it's about 18,000.
 4. 36,000 is the cautious estimate plus about 20% headroom.
 
-On the device, the base logs the real figures about every 17 seconds (`drum voices: '808 drums' this period: ... most <m> ...`). If you try it, measure with a computer connected to the OP-1's USB audio, as open-field advises, because that raises the peak. Then set `cycles` in `recipe.json` to the measured peak plus about 11% and rebuild.
+On the device, the base logs the real figures about every 17 seconds (`drum voices: 'clawd 808 drums' this period: ... most <m> ...`). If you try it, measure with a computer connected to the OP-1's USB audio, as open-field advises, because that raises the peak. Then set `cycles` in `recipe.json` to the measured peak plus about 11% and rebuild.
 
 ## How it works
 
@@ -149,7 +149,7 @@ All the maths is whole-number arithmetic, as open-field requires for the audio t
 
 | File | What it is |
 | --- | --- |
-| `808 drums.pack` | The built pack: copy this onto the OP-1 Field |
+| `clawd 808 drums.pack` | The built pack: copy this onto the OP-1 Field |
 | `drums808.cpp` | The engine and its page (the only source code) |
 | `recipe.json` | The pack's description for open-field's build tool (name, engine, declared cycles, memory) |
 | `drums808_card.s` | Generated from `recipe.json` by open-field's tool. Don't edit it by hand |
@@ -165,7 +165,7 @@ You need Python 3 and a copy of open-field with its Blackfin toolchain (open-fie
 python -I drums808/build.py --open-field <path to your open-field folder>
 ```
 
-open-field's tool only builds from inside its own folder, so `build.py` makes a temporary copy of your open-field folder, builds there, and deletes the copy. Your open-field folder isn't changed. It writes `808 drums.pack` and `drums808_card.s` here, and checks that the render calls nothing.
+open-field's tool only builds from inside its own folder, so `build.py` makes a temporary copy of your open-field folder, builds there, and deletes the copy. Your open-field folder isn't changed. It writes `clawd 808 drums.pack` and `drums808_card.s` here, and checks that the render calls nothing.
 
 The build is repeatable: the same sources and toolchain give the same file. The pack in this folder was built against open-field `479225b` with open-xy's toolchain at `f10f6bd`. It is 15,460 bytes, SHA-256 `8e1ee75a5dea2c49381dd13d045759316f88841840e1be1727191dd637bacfcd`.
 

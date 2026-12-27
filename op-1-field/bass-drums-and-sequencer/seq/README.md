@@ -1,10 +1,10 @@
-# acid seq: a 303-style pattern sequencer for the OP-1 Field
+# clawd acid seq: a 303-style pattern sequencer for the OP-1 Field
 
-`acid seq.pack` adds a sequencer called **acid** to the OP-1 Field's list of sequencers (synth only). It makes up
+`clawd acid seq.pack` adds a sequencer called **clawd-acid-seq** to the OP-1 Field's list of sequencers (synth only). It makes up
 acid bass lines of up to 64 steps, in 64 types (notes, octaves, accents, note lengths and slides) and keeps **one on every key**, the way
 the OP-1's finger sequencer does: the key you hold is the pattern that plays, and another key changes to its pattern
 without stopping the line. It is built for [open-field](https://github.com/LaP0573/open-field)'s level 5 sequencer
-interface and needs the open-field base pack installed. It was written to drive the **acid rain** engine, but it
+interface and needs the open-field base pack installed. It was written to drive the **clawd acid rain** engine, but it
 plays any synth engine.
 
 It works the way the Sting manual describes such a generator, not the way Sting is built: no code, name, look or
@@ -29,10 +29,10 @@ other material from if-tah's devices was used or opened. The generator and playe
   to a 32nd at 0 and 100. It keeps to the unit's own 16ths, whichever one the key was pressed on.
 - One pattern plays at a time: a 303 line has one voice, so the finger sequencer's second hand has no part here.
 
-How it talks to acid rain (with acid rain's accent and slide set to *auto*):
+How it talks to clawd acid rain (with clawd acid rain's accent and slide set to *auto*):
 
 - **Accent**: accented steps are sent at velocity 100 or more, the others below 100.
-- **Slide**: a note whose length runs into the next step overlaps it, and acid rain glides into the next note.
+- **Slide**: a note whose length runs into the next step overlaps it, and clawd acid rain glides into the next note.
   A slide into the same pitch is a **tie**: the note goes on with no new attack.
 
 ## The page and the knobs
@@ -44,7 +44,7 @@ the note length, red steps are accented, a slope joins a slide to the next note,
 outside the loop. Clawd runs along the step playing. Sixteen steps show at a time: in a longer pattern the page follows
 the ones playing, and the top right says which they are (`17-32`). Turning **steps** shows the loop's end for a moment.
 
-![The acid seq page](../docs/screens/seq.gif)
+![The clawd acid seq page](../docs/screens/seq.gif)
 
 | Press | Does |
 |---|---|
@@ -109,13 +109,13 @@ patterns at once, and the arpeggio and counterpoint parts of the larger plugins.
 
 ## Install
 
-Copy `acid seq.pack` to the OP-1 Field's `packs` folder, alongside the open-field `base.pack`, in disk mode, then
+Copy `clawd acid seq.pack` to the OP-1 Field's `packs` folder, alongside the open-field `base.pack`, in disk mode, then
 restart. (In bootloader drive mode the same folder shows as `user/pk`.)
 
-To remove it, delete `acid seq.pack` from `packs` in disk mode and restart. If the unit won't start normally, hold
+To remove it, delete `clawd acid seq.pack` from `packs` in disk mode and restart. If the unit won't start normally, hold
 **help** while powering on: that start skips every pack, and disk mode still shows `packs` so you can delete it.
 
-On the synth, open the sequencer list and pick **acid** (at the end).
+On the synth, open the sequencer list and pick **clawd-acid-seq**.
 
 ## Listen on a computer first
 
@@ -142,7 +142,7 @@ seq/tests/run.sh <open-field checkout>
 ```
 
 `build.sh` copies this folder into the open-field checkout as `acid-seq/`, writes the card (`acid_seq_card.s`) and
-builds `acid seq.pack` with open-field's `pack_build.py build3` for OS 1.7.3. The checkout needs open-xy and its
+builds `clawd acid seq.pack` with open-field's `pack_build.py build3` for OS 1.7.3. The checkout needs open-xy and its
 Blackfin toolchain. `run.sh` needs a 32-bit capable `g++` (Debian/Ubuntu: `g++-multilib`).
 
 ## What was tested
@@ -158,11 +158,11 @@ Blackfin toolchain. `run.sh` needs a 32-bit capable `g++` (Debian/Ubuntu: `g++-m
 | Pack callbacks: hold and latch, shift + key choosing without playing, each key's own values, the knobs and pages, generate into one key and into all, locks, `acid.bin` saved and read back, a damaged file ignored, the version before's file read, switching off | ✅ on a computer, with the base's helpers stood in |
 | MIDI files of generated lines | ✅ written; listen to judge |
 | **On the OP-1 Field itself** | ❌ **Not tested**: the sound, the timing, the page, the knobs, how the firmware hands keys and the clock to a pack sequencer |
-| Accent and slide reaching acid rain on the unit | ❌ **Not tested** |
+| Accent and slide reaching clawd acid rain on the unit | ❌ **Not tested** |
 
 ## Files
 
 - `seq_core.h`: the generator and step player (no OP-1 code; shared with the tests)
 - `acid_seq.cpp`: the open-field callbacks: keys, clock ticks, knobs, page, settings file
-- `recipe.json`, `acid_seq_card.s` (generated), `build.sh`, `acid seq.pack` (built)
+- `recipe.json`, `acid_seq_card.s` (generated), `build.sh`, `clawd acid seq.pack` (built)
 - `tests/host_test.cpp`, `tests/run.sh`

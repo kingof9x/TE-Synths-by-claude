@@ -1,7 +1,7 @@
-# 909 drums
+# clawd 909 drums
 
 A drum machine for the OP-1 Field, made as an [open-field](https://github.com/LaP0573/open-field) pack. It adds a new
-choice called **`909 drums`** to the drum engine list. Pick it, and each of the 24 keys plays a different drum in the
+choice called **`clawd 909 drums`** to the drum engine list. Pick it, and each of the 24 keys plays a different drum in the
 style of a classic mid-80s drum machine: punchy kicks, snares, claps, toms, hats and cymbals.
 
 Every sound is **made from scratch** by the pack while you play (oscillators, noise and filters). There are no
@@ -14,7 +14,7 @@ recordings or samples inside it, and nothing is copied from any other drum machi
 
 - An OP-1 Field running OS 1.7.3 with open-field installed (the open-field loader plus `base.pack`).
 - `base.pack` from base 63 or later (the first base that lets a drum engine make its own sound).
-- `drums909.pack` (built as described below) copied into the `packs` folder beside `base.pack`.
+- `clawd 909 drums.pack` (in this folder) copied into the `packs` folder beside `base.pack`.
 
 Copying files onto the OP-1 Field is something you do yourself, following open-field's
 [guide](https://github.com/LaP0573/open-field/blob/main/docs/guide.md).
@@ -22,8 +22,8 @@ Copying files onto the OP-1 Field is something you do yourself, following open-f
 ## How to use it
 
 1. Go to drum mode on a drum sound that uses the **drum sampler** (any kit works).
-2. Hold **shift** and press **T1** to open the drum engine list, and pick **`909 drums`**.
-3. Play the keys. The kit underneath stays saved with the sound, but you won't hear it while `909 drums` is picked.
+2. Hold **shift** and press **T1** to open the drum engine list, and pick **`clawd 909 drums`**.
+3. Play the keys. The kit underneath stays saved with the sound, but you won't hear it while `clawd 909 drums` is picked.
 
 The sound's effect (T3), LFO (T4), level, sequencers and MIDI all work as they do with the drum sampler.
 
@@ -31,7 +31,7 @@ The sound's effect (T3), LFO (T4), level, sequencers and MIDI all work as they d
 and **snap**. The numbers follow the knobs while that key is sounding. Above them Clawd is the DJ: kicks make the crowd
 jump, snares, claps and toms flash the wall, and hats and cymbals fire the lasers.
 
-![The 909 drums page](../docs/screens/drums909.gif)
+![The clawd 909 drums page](../docs/screens/drums909.gif)
 
 ## The 24 keys
 
@@ -69,9 +69,9 @@ from six buzzing, out-of-tune tones mixed with noise and filtered until they sou
 
 ## Shaping each key
 
-Each key keeps its own drum sampler settings. `909 drums` uses those same settings for something new:
+Each key keeps its own drum sampler settings. `clawd 909 drums` uses those same settings for something new:
 
-| Drum sampler setting | In `909 drums` | What it changes |
+| Drum sampler setting | In `clawd 909 drums` | What it changes |
 | --- | --- | --- |
 | pitch | **tune** | Higher or lower, up to 2 octaves each way. On claps, hats and cymbals it also moves the brightness |
 | start | **decay** | How long the drum rings: from about a quarter of the normal length up to about four times as long |
@@ -94,12 +94,12 @@ hardest).
 hi-hat closing. This works no matter how the play mode is set.
 
 **One-shot.** Every drum plays to its end even if you let go of the key. The play mode's choke group still works
-(the drum sampler cuts a sound short and `909 drums` fades it out quickly).
+(the drum sampler cuts a sound short and `clawd 909 drums` fades it out quickly).
 
 ## Without the pack
 
-A sound saved with `909 drums` keeps its kit. Without this pack, or on an OP-1 Field without open-field, it simply
-plays that kit. Put the pack back and `909 drums` returns.
+A sound saved with `clawd 909 drums` keeps its kit. Without this pack, or on an OP-1 Field without open-field, it simply
+plays that kit. Put the pack back and `clawd 909 drums` returns.
 
 ## What has been checked
 

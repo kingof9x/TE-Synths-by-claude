@@ -15,9 +15,9 @@ builds for the OP-1's processor, but nobody has yet loaded these on a device or 
 | clawd 808 drums | `dist/clawd_808_drums.op1p` | 24-key synthesized drum kit, 808 manner |
 | clawd 909 drums | `dist/clawd_909_drums.op1p` | 24-key synthesized drum kit, 909 manner |
 | clawd stretch | `dist/clawd_stretch.op1p` | Plays the slot's sample as a tempo-synced loop, stretched or repitched |
-| clawd macro osc | `dist/clawd_macro_osc.op1p` | One oscillator, eight models (not the 47-model Braids port of the Field version) |
+| clawd braids | `dist/clawd_braids.op1p` | Our own oscillator with eight models. Not a port of Braids, which the OP-1 Field and OP-XY versions are |
 | clawd acid seq | `dist/clawd_acid_seq.op1p` | Sequencer that makes 303-style lines with accents and slides and keeps one on every key |
-| clawd syncdelay | `dist/clawd_syncdelay.op1p` | Effect: clean repeats in time with the tempo |
+| clawd delay | `dist/clawd_delay.op1p` | Effect: clean repeats in time with the tempo |
 | clawd tape echo | `dist/clawd_tape_echo.op1p` | Effect: tape echo in time with the tempo, with repeats that darken and pitch slides |
 | clawd spew | `dist/clawd_spew.op1p` | Effect: a glitch delay that jumps on the beat to a metallic ring or a stutter |
 
@@ -32,7 +32,7 @@ so the stock firmware can be put back.
 3. Press **Connect OP-1**. In section 3, under **Own plugin files**, choose the `.op1p` files.
 4. The OP-1 asks before anything changes: T1 restarts and applies, T2 cancels.
 5. Synths: on a synth slot press **Shift + T1** and pick the engine by name. The sequencer: open the sequencer list and
-   pick **clawd acid seq**. Effects: pick **clawd syncdelay**, **clawd tape echo** or **clawd spew** in a sound's effect list or the master's.
+   pick **clawd acid seq**. Effects: pick **clawd delay**, **clawd tape echo** or **clawd spew** in a sound's effect list or the master's.
 
 Every name starts with **clawd**. Plugins installed before the new names count as other plugins: untick them in the web
 patcher. Sounds saved with them stay tied to the old names.
@@ -47,7 +47,7 @@ the plugin first: a sound whose plugin is missing plays op1r's stock engine inst
 | Folder | Plugin | Sounds |
 | --- | --- | --- |
 | `clawd acid rain` | clawd acid rain | drizzle, bubble, glide, storm, sub drip |
-| `clawd macro osc` | clawd macro osc | swarm, bell, fm bass, crushed, clouds (from its own eight models) |
+| `clawd braids` | clawd braids | swarm, bell, fm bass, crushed, clouds (from its own eight models) |
 | `clawd stretch` | clawd stretch | half speed, octave up, one shot, slice, back loop (load a recording first) |
 | `clawd 808 bass` | clawd 808 bass | short thump, dirty, sub only, kick bass, endless |
 
@@ -91,11 +91,11 @@ reverse, repitch / stretch. Press red for the sample browser. Record the sample 
 slot, then choose this engine. The A key plays the recording at its own pitch. The waveform on screen is drawn from
 the firmware's own peak data for the recording.
 
-### clawd macro osc
-![clawd macro osc](docs/screens/macroosc.png)
+### clawd braids
+![clawd braids](docs/screens/macroosc.png)
 
-Model, timbre, color, tone. Models: saw sq, super, sync, fold, fm, vowel, pluck, noise. What timbre and color do in
-each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c).
+Model, timbre, color, tone. Models: saw sq, super, sync, fold, fm, vowel, pluck, noise. This is our own oscillator, not a
+port of Braids. What timbre and color do in each model is listed at the top of [`macroosc.c`](plugins/macroosc/macroosc.c).
 
 ### clawd acid seq
 ![clawd acid seq](docs/screens/acidseq.png)
@@ -149,8 +149,8 @@ effect, 0 to 100 % (2 % a click, 100 to begin with). They work on the **master**
 Shift to see them. op1r's FX2 SOURCE has to stand on MASTER, as it does out of the box. While a send is under 100 op1r
 works out the tracks one by one, which costs 5 to 7 % of the CPU. Not yet tried on a unit. The last picture of each effect below is the page with Shift held.
 
-### clawd syncdelay
-![clawd syncdelay](docs/screens/syncdelay.png)
+### clawd delay
+![clawd delay](docs/screens/syncdelay.png)
 
 Time, feedback (to 95 %), spread, mix. Time steps through 1/32, 1/16t, 1/16, 1/8t, 1/16., 1/8, 1/4t, 1/8., 1/4, 1/4.,
 1/2 (t triplet, . dotted), one a click. Spread only works on the master, where the repeats bounce left and right.

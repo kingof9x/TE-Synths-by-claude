@@ -7,7 +7,7 @@ engine list (**shift + T1** on a drum sound), beside the unit's own engines.
 | Folder | Engine | What it is |
 | --- | --- | --- |
 | [acidrain](acidrain) | clawd acid rain | A TB-303 voice (Open303, from Acid Rain for the OP-XY), with accent and slide. Its page is Clawd in the rain under a smiley umbrella |
-| [macroosc](macroosc) | clawd macro osc | Mutable Instruments Braids' 47 models (Macro Osc for the OP-XY), with FM, bits, rate and drift |
+| [macroosc](macroosc) | clawd braids | 47 models based on Braids by Emilie Gillet (Macro Osc for the OP-XY), with FM, bits, rate and drift |
 | [timestretch](timestretch) | clawd stretch | Plays a clip lifted from the tape: like a tape, or timestretched to the project tempo |
 | [playloopkit](playloopkit) | playloop kit | A drum kit: 24 synthesized drums in the style of PlayLoop FM, with crush kept per key. Not yet tried on a unit |
 
@@ -19,7 +19,7 @@ Three effects in time with the tempo, in the unit's effect lists (**shift + T3**
 
 | Folder | Effect | What it is |
 | --- | --- | --- |
-| [syncdelay](syncdelay) | clawd syncdelay | Clean repeats that bounce left and right |
+| [syncdelay](syncdelay) | clawd delay | Clean repeats that bounce left and right |
 | [tapeecho](tapeecho) | clawd tape echo | A tape echo: repeats that darken, pitch slides, a little wobble |
 | [spew](spew) | clawd spew | A glitch delay that jumps on every step to a metallic ring or a stutter |
 
@@ -74,5 +74,5 @@ upsampler (`port.h`), the page's drawing helpers (`screen.h`, and `clawd.h` for 
 
 ## Licences
 
-Each engine keeps its source's licence: acid rain and macro osc MIT, timestretch AGPL-3.0-only, playloop kit MIT. `common/opxy` is the OP-XY SDK's,
+Each engine keeps its source's licence: clawd acid rain and clawd braids MIT, clawd stretch AGPL-3.0-only, playloop kit MIT. `common/opxy` is the OP-XY SDK's,
 MIT. The build script, workflow and the rest of `common/` have no licence chosen yet.

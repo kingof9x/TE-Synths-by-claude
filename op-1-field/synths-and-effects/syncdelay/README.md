@@ -1,4 +1,4 @@
-# sync delay
+# clawd delay
 
 Clean repeats in time with the tempo that bounce left and right. An effect for the OP-1 Field: pick it in a sound's effect list (**shift + T3**) or the master's on the mixer.
 

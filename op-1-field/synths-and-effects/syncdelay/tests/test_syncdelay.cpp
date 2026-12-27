@@ -5,7 +5,7 @@
 #include "../syncdelay.cpp"
 #include "../../common/host/fxsends.h"
 
-extern "C" const Op1fCard op1f_card_clawd_syncdelay = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_delay = Op1fCard();
 static unsigned char memory[STATE_BYTES] __attribute__((aligned(4)));
 static Stereo film_sound;
 
@@ -76,7 +76,7 @@ int main(int argc, char** argv) {
         syncdelay_shown(0, OP1F_SHOWN_UP);
         film_sound = fx_loop(120, 2, 0);
         static bool fresh = true;
-        fx_film(syncdelay_frame, &op1f_card_clawd_syncdelay, dir + "/syncdelay_film", 100, 1000, [](int k) {
+        fx_film(syncdelay_frame, &op1f_card_clawd_delay, dir + "/syncdelay_film", 100, 1000, [](int k) {
             Stereo part;
             const size_t from = (size_t)k * 1764 / 64 * 64, to = (size_t)(k + 1) * 1764 / 64 * 64;
             part.left.assign(film_sound.left.begin() + from, film_sound.left.begin() + to);
@@ -86,12 +86,12 @@ int main(int argc, char** argv) {
         const int ends[3][4] = {{0, 95, 0, 100}, {10, 95, 100, 100}, {0, 0, 0, 0}};
         for (int e = 0; e < 3; ++e) {
             for (int i = 0; i < 4; ++i) host_values[0][i] = ends[e][i];
-            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_syncdelay, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_delay, 0, (void*)1};
             host_check_page(syncdelay_frame, fr, 200, 300, e == 0 ? "sync delay, short and many" : e == 1 ? "sync delay, long" : "sync delay, all at 0");
         }
         syncdelay_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
         host_paint_file = fopen((dir + "/syncdelay_off.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_clawd_syncdelay, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_clawd_delay, 0, (void*)1};
         syncdelay_frame(&fr);
         fclose(host_paint_file);
         host_paint_file = 0;
@@ -101,10 +101,10 @@ int main(int argc, char** argv) {
         static const int knobs[5] = {2, 40, 100, 100, 0};
         fx_check_sends(syncdelay_process, memory, other, knobs);
         syncdelay_shown(OP1F_PLACE_MASTER, OP1F_SHOWN_UP);
-        fx_check_turns(syncdelay_input, syncdelay_frame, &op1f_card_clawd_syncdelay);
+        fx_check_turns(syncdelay_input, syncdelay_frame, &op1f_card_clawd_delay);
         host_more[1] = 40; host_more[3] = 0;
         host_paint_file = fopen((dir + "/syncdelay_shift.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_clawd_syncdelay, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_clawd_delay, 0, (void*)1};
         fr.shift = 1;
         syncdelay_frame(&fr);
         fclose(host_paint_file);

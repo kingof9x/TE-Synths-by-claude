@@ -1,0 +1,27 @@
+{
+  "id": "clawd braids",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "synths"
+  ],
+  "description": "47 synthesis models, based on Braids by Emilie Gillet, with FM, bit and rate reduction and drift.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/synths-and-effects/packs/clawd braids.pack",
+  "version": 4,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd braids/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd braids/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd braids/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

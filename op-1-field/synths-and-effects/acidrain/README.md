@@ -1,12 +1,11 @@
-# acid rain
+# clawd acid rain
 
 A TB-303 voice for the OP-1 Field, ported from
 [Acid Rain](https://github.com/frankoooooooo/acid-rain) (OP-XY, commit `346a0de`) by frankoooooooo.
 The sound is Robin Schmidt's [Open303](https://github.com/RobinSchmidt/Open303), in fixed point.
 
-Pick it on a synth sound with **shift + T1**, then **acid rain**. Its sounds are in the sound browser,
-in the folder **acid rain**, after the next restart: `rain`, `squelch`, `downpour`, `drizzle`,
-`bubble`, `glide`, `storm` and `sub drip`.
+Pick it on a synth sound with **shift + T1**, then **clawd acid rain**. Its five sounds are in the sound browser, in the folder
+**clawd acid rain**, after the next restart: `drizzle`, `bubble`, `glide`, `storm` and `sub drip`.
 
 | Knob | Turn | Shift + turn |
 | --- | --- | --- |

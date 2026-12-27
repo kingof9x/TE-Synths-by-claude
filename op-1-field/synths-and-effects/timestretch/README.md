@@ -1,11 +1,10 @@
-# timestretch
+# clawd stretch
 
 Plays a piece of your tape as a synth sound, two ways: **repitch** like a tape (faster is higher), or
 **timestretch**, where the clip keeps to the project's tempo and the keys set its pitch on their own.
 
-Pick it on a synth sound with **shift + T1**, then **timestretch**. Its sounds are in the sound browser, in the folder
-**timestretch**, after the next restart: `tape` (repitch), `stretch` (timestretch) `reverse` (repitch, reversed, once),
-`half speed`, `octave up`, `one shot`, `slice` and `back loop`.
+Pick it on a synth sound with **shift + T1**, then **clawd stretch**. Its five sounds are in the sound browser, in the folder
+**clawd stretch**, after the next restart: `half speed`, `octave up`, `one shot`, `slice` and `back loop`.
 
 ## Loading a clip
 

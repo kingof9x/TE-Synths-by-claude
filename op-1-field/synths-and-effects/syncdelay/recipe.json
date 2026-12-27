@@ -1,6 +1,6 @@
 {
-  "about": "clawd syncdelay: an effect in the unit's own lists of effects (a sound's, shift and T3, and the master's): clean repeats in time with the tempo that bounce left and right. Time (eleven note lengths, triplets and dotted among them), feedback, spread and mix on the four knobs. It stands on the unit's delay; switched off, its repeats ring out. 512 KiB of working memory a place. Its page shows Clawd and a row of its echoes. Shift and the knobs set how much of each tape track 1 to 4 goes into it on the master. It changes no place of the firmware and needs the base.",
-  "name": "clawd syncdelay",
+  "about": "clawd delay: an effect in the unit's own lists of effects (a sound's, shift and T3, and the master's): clean repeats in time with the tempo that bounce left and right. Time (eleven note lengths, triplets and dotted among them), feedback, spread and mix on the four knobs. It stands on the unit's delay; switched off, its repeats ring out. 512 KiB of working memory a place. Its page shows Clawd and a row of its echoes. Shift and the knobs set how much of each tape track 1 to 4 goes into it on the master. It changes no place of the firmware and needs the base.",
+  "name": "clawd delay",
   "version": 3,
   "interface": 1,
   "build": "build_syncdelay",
@@ -21,7 +21,7 @@
     "asks": [
       {
         "kind": "effect",
-        "name": "clawd syncdelay",
+        "name": "clawd delay",
         "rides": "delay",
         "mono": false,
         "tails": true,

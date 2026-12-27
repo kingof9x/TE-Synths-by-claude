@@ -1,4 +1,4 @@
-# clawd syncdelay
+# clawd delay
 
 Clean repeats in time with the tempo that bounce left and right.
 
@@ -10,7 +10,7 @@ Clean repeats in time with the tempo that bounce left and right.
 
 `shift` + `T3`
 
-Choose **clawd syncdelay** in a sound's effect list, or as the master effect on the mixer.
+Choose **clawd delay** in a sound's effect list, or as the master effect on the mixer.
 
 ## The knobs
 

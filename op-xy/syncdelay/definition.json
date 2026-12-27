@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "syncdelay",
-  "name": "Clawd Syncdelay",
+  "name": "Clawd Delay",
   "parameters": [
     {
       "id": "time",

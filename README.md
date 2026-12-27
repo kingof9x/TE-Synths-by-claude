@@ -54,7 +54,7 @@ file can't be shared, so the build runs on your computer.
 2. Follow its [build guide](https://github.com/etcetc000/open-xy/blob/staging/docs/build.md): fetch the tools and copy `os.ldr` from your OP-XY.
 3. Add the folders you want from [`op-xy/`](op-xy) as machines, build, and install the result.
 
-Clawd Acid Rain and Clawd Macro Osc keep the original machines' IDs, so build them in place of the originals.
+Clawd Acid Rain and Clawd Braids keep the original machines' IDs, so build them in place of the originals.
 
 
 ## Synths
@@ -72,17 +72,17 @@ A TB-303 style bass voice with accent, slide and a pH control that corrodes the 
 - **Original OP-1:** A 303 voice built on op1r's blot. Cutoff, resonance, envelope mod, decay. Shift gives accent and slide lanes (off, on, auto) and pH from clean to corroded. Clawd stands in the rain under a smiley umbrella.
 - **OP-XY:** The existing OP-XY Acid Rain with a new screen. The sound engine and saved sounds are untouched. Each note lands as rings on the water and an accent brings lightning.
 
-### clawd macro osc
+### clawd braids
 
 One oscillator with many models, from saws and FM to vowels and plucks. Clawd holds two braids that open and twist with the knobs.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/macroosc.gif" alt="clawd macro osc on the OP-1 Field" width="320"> | <img src="docs/og/macroosc.gif" alt="clawd macro osc on the Original OP-1" width="320"> | <img src="docs/xy/macroosc.gif" alt="clawd macro osc on the OP-XY" width="320"> |
+| <img src="docs/field/macroosc.gif" alt="clawd braids on the OP-1 Field" width="320"> | <img src="docs/og/macroosc.gif" alt="clawd braids on the Original OP-1" width="320"> | <img src="docs/xy/macroosc.gif" alt="clawd braids on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-macroosc.zip) · [Code](op-1-field/synths-and-effects/macroosc) | [Download](docs/dl/clawd-og-macroosc.zip) · [Code](op-1/plugins/macroosc) | [Download](docs/dl/clawd-xy-macroosc.zip) · [Code](op-xy/macroosc) |
 
 - **OP-1 Field:** Mutable Instruments Braids with all 47 models, plus FM, bits, rate and drift. Clawd between two braids.
-- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is not the Field's 47-model Braids port. Model, timbre, color, tone.
+- **Original OP-1:** A new oscillator with eight models: saw sq, super, sync, fold, fm, vowel, pluck, noise. It is our own, not a port of Braids like the other two. Model, timbre, color, tone.
 - **OP-XY:** The existing OP-XY Macro Osc (Braids) with a new screen. Timbre opens the braids, color twists them, FM shakes them.
 
 ### clawd stretch
@@ -162,13 +162,13 @@ Makes 303-style lines of up to 64 steps, in 64 types, and keeps a different one 
 On the OP-1 Field and the original OP-1, hold **shift** on any of the three for a send for each tape track. The sends work on the
 master effect. On the OP-XY each track already has its own send amount.
 
-### clawd syncdelay
+### clawd delay
 
 A clean delay that stays on the beat, with repeats that bounce left and right. Clawd claps and a row of small Clawds answers.
 
 | OP-1 Field | Original OP-1 | OP-XY |
 | --- | --- | --- |
-| <img src="docs/field/syncdelay.gif" alt="clawd syncdelay on the OP-1 Field" width="320"> | <img src="docs/og/syncdelay.png" alt="clawd syncdelay on the Original OP-1" width="320"> | <img src="docs/xy/syncdelay.gif" alt="clawd syncdelay on the OP-XY" width="320"> |
+| <img src="docs/field/syncdelay.gif" alt="clawd delay on the OP-1 Field" width="320"> | <img src="docs/og/syncdelay.png" alt="clawd delay on the Original OP-1" width="320"> | <img src="docs/xy/syncdelay.gif" alt="clawd delay on the OP-XY" width="320"> |
 | [Download](docs/dl/clawd-field-syncdelay.zip) · [Code](op-1-field/synths-and-effects/syncdelay) | [Download](docs/dl/clawd-og-syncdelay.zip) · [Code](op-1/plugins/syncdelay) | [Download](docs/dl/clawd-xy-syncdelay.zip) · [Code](op-xy/syncdelay) |
 
 - **OP-1 Field:** Clean repeats in time with the tempo that bounce left and right. Clawd claps and a row of small Clawds answers, one per repeat.
@@ -208,7 +208,7 @@ the device code running on a computer.
 
 | Folder | What it holds |
 | --- | --- |
-| [`op-1-field/synths-and-effects`](op-1-field/synths-and-effects) | acid rain, macro osc, timestretch, sync delay, tape echo, spew, and playloop kit (a drum kit still in progress). Built packs in `packs/` |
+| [`op-1-field/synths-and-effects`](op-1-field/synths-and-effects) | clawd acid rain, braids, stretch, delay, tape echo, spew, and playloop kit (a drum kit still in progress). Built packs in `packs/` |
 | [`op-1-field/bass-drums-and-sequencer`](op-1-field/bass-drums-and-sequencer) | 808 bass, 808 drums, 909 drums, acid seq, each with its built pack |
 | [`op-1-field/SUBMITTING.md`](op-1-field/SUBMITTING.md) | How to list the OP-1 Field packs on open-field as betas |
 | [`op-1-field/HARDWARE-TESTING.md`](op-1-field/HARDWARE-TESTING.md) | The order to try the packs on a unit, what to watch for, and how to recover |
@@ -228,7 +228,7 @@ Each part keeps its own licence. There is no single licence for the whole reposi
 | --- | --- |
 | Original OP-1 plugins | GPL-3.0-or-later with the OP-1 firmware permission ([LICENSE](op-1/LICENSE), [NOTICE](op-1/NOTICE)) |
 | OP-XY machines | Acid Rain and Macro Osc MIT, the others GPL-3.0-or-later ([op-xy](op-xy#licences)) |
-| OP-1 Field acid rain, macro osc, playloop kit | MIT |
+| OP-1 Field clawd acid rain, clawd braids, playloop kit | MIT |
 | OP-1 Field timestretch | AGPL-3.0-only ([LICENSE](op-1-field/synths-and-effects/timestretch/vendor/LICENSE)) |
 | OP-1 Field 808 bass, drum kits, acid seq | See the `NOTICE` in each folder |
 | OP-1 Field effects, build scripts and shared files | No licence chosen yet |
@@ -240,4 +240,4 @@ Built on the work of others:
 - [Mutable Instruments Braids](https://github.com/pichenettes/eurorack) by Emilie Gillet, by way of the [Open-XY core machines](https://github.com/etcetc000/open-xy-core-machines).
 - Clawd is Anthropic's mascot. Its motion follows timings measured by [Ayotomiwa Wale-Durojaye](https://tympanus.net/codrops/2026/05/05/reverse-engineering-claude-ais-mascot-animations-with-svg-and-gsap/).
 
-Not affiliated with Teenage Engineering or Anthropic. No Teenage Engineering firmware is included.
+Not affiliated with Teenage Engineering, Mutable Instruments or Anthropic. No Teenage Engineering firmware is included.

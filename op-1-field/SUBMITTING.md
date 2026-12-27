@@ -28,13 +28,13 @@ Ten new packs as betas (`"stage": "beta"`, following `main`), all with Clawd on 
 | Pack | Kind | What it is |
 | --- | --- | --- |
 | clawd acid rain | synth engine | A TB-303 voice (Open303) |
-| clawd macro osc | synth engine | Mutable Instruments Braids, 47 models |
+| clawd braids | synth engine | 47 synthesis models, based on Braids by Emilie Gillet |
 | clawd stretch | synth engine | Plays a clip from the tape, repitched or stretched to the tempo |
 | clawd 808 bass | synth engine | A long sine bass |
 | clawd 808 drums | drum engine | A synthesized 808-style kit |
 | clawd 909 drums | drum engine | A synthesized 909-style kit |
 | clawd acid seq | sequencer | A generated 303-style line on every key |
-| clawd syncdelay | effect | Clean repeats in time with the tempo |
+| clawd delay | effect | Clean repeats in time with the tempo |
 | clawd tape echo | effect | A tape echo in time with the tempo |
 | clawd spew | effect | A glitch delay that jumps on the beat |
 
@@ -54,7 +54,8 @@ builds listed here have passed their tests on a computer only: <say here what yo
 ## Credits / prior art
 
 - clawd acid rain: Acid Rain by frankoooooooo (MIT), Open303 by Robin Schmidt.
-- clawd macro osc: Mutable Instruments Braids by Emilie Gillet, by way of the Open-XY core machines (MIT).
+- clawd braids: based on Braids by Emilie Gillet (MIT), by way of the Open-XY core
+  machines. An independent port, not affiliated with or endorsed by Mutable Instruments.
 - clawd stretch is AGPL-3.0-only.
 - clawd spew: after the SPEW punch-in effect of the ACD-TRP app.
 - Made with Claude. Clawd is Anthropic's mascot.

@@ -6,11 +6,11 @@ into `packs/` in disk mode, restart, and play it for a few minutes before you ad
 | Order | Pack | Watch for |
 | --- | --- | --- |
 | 1 | clawd acid seq | Lowest risk: a sequencer with no audio code. |
-| 2 | clawd syncdelay, clawd tape echo, clawd spew | With all knobs up on spew: clicks, or a slow screen. |
+| 2 | clawd delay, clawd tape echo, clawd spew | With all knobs up on spew: clicks, or a slow screen. |
 | 3 | clawd 808 bass, clawd acid rain | Clicks at the start of notes. |
 | 4 | clawd 808 drums, clawd 909 drums | Crackle when many keys sound at once: their processor load is an estimate. |
 | 5 | clawd stretch | The sample's speed, and its start and end points. |
-| 6 | clawd macro osc | Crackle on the heavier models with FM up. |
+| 6 | clawd braids | Crackle on the heavier models with FM up. |
 
 The base switches off an engine that takes too long and logs the real figures about every 17 seconds
 (`drum voices: ... most <m>`). To correct a pack, set `cycles` in its `recipe.json` to the measured peak plus about

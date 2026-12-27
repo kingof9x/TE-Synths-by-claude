@@ -68,7 +68,7 @@ SOUNDS = [
         ("storm", acid(0.275, 0.885, 0.946, 0.122, 2, 2, 0.092)),
         ("sub drip", acid(0.092, 0.244, 0.366, 0.610, 0, 0, 1.0, octave=-1)),
     ]),
-    ("clawd macro osc", "clawd macro osc", [             # this plugin's own eight models, not the Field's 47
+    ("clawd braids", "clawd braids", [             # this plugin's own eight models, not the Field's 47
         ("swarm", macro("super", 0.61, 0.70, 0.75, PAD)),
         ("bell", macro("fm", 0.45, 0.80, 0.85, KEYS)),
         ("fm bass", macro("fm", 0.37, 0.15, 0.55, BASS, octave=-1)),

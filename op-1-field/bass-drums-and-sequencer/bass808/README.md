@@ -1,4 +1,4 @@
-# 808 bass
+# clawd 808 bass
 
 A boomy, melodic bass synth engine for the OP-1 Field, made as an
 [open-field](https://github.com/LaP0573/open-field) pack. You play it like any
@@ -25,7 +25,7 @@ Engineering.
 - An OP-1 Field on OS 1.7.3 with open-field installed (its patched firmware
   and `base.pack`). open-field's [guide](https://github.com/LaP0573/open-field/blob/main/docs/guide.md)
   explains that part.
-- The file `808 bass.pack`. A built copy sits in this folder (14,688 bytes,
+- The file `clawd 808 bass.pack`. A built copy sits in this folder (14,688 bytes,
   SHA-256 `9f40998764e86a642612cbb1193c3fa7e5e1bae79f4e1ef9f5710a2b69ecb7a4`),
   or build it yourself (below).
 
@@ -34,18 +34,18 @@ Engineering.
 You do these steps yourself; nothing in this folder touches the unit.
 
 1. Put the OP-1 Field in disk mode, the same way you would to copy samples.
-2. Open the `packs` folder on the OP-1 drive and copy `808 bass.pack` into it,
+2. Open the `packs` folder on the OP-1 drive and copy `clawd 808 bass.pack` into it,
    next to `base.pack`.
 3. Leave disk mode and restart the OP-1 Field.
 
-To remove it, delete `808 bass.pack` from `packs` in disk mode and restart.
+To remove it, delete `clawd 808 bass.pack` from `packs` in disk mode and restart.
 Sounds you saved with it then play silently (T1 says the engine is not on the
 unit) until you put the pack back; nothing is lost.
 
 ## Playing it
 
 - On a synth sound, hold **shift** and press **T1** to open the engine list.
-  The list is alphabetical, so `808 bass` should be near the top (not yet
+  The list is alphabetical, so `clawd 808 bass` should be near the top (not yet
   checked on a unit). Pick it and play.
 - Press **T1** to see its page: Clawd on a speaker, and four settings with their
   current values (values move when an LFO is moving them). Each note's punch
@@ -55,7 +55,7 @@ unit) until you put the pack back; nothing is lost.
 - The OP-1's own envelope, play modes, glide, effects and LFOs work as on any
   other engine.
 
-![The 808 bass page](../docs/screens/bass808.gif)
+![The clawd 808 bass page](../docs/screens/bass808.gif)
 
 | Knob | Setting | What it does |
 | --- | --- | --- |
@@ -71,16 +71,12 @@ unit) until you put the pack back; nothing is lost.
 Playing harder (higher velocity) gives a little more punch and a little more
 drive, on top of the louder note the OP-1 already gives you.
 
-### The two sounds it comes with
+### The five sounds it comes with
 
-After the first restart with the pack installed, the OP-1 adds a folder
-called `808 bass` to the sound browser, which shows up after the next restart.
-(It only does this if there is room for both sounds plus 20 spare slots.)
+After the next restart with the pack installed, the sound browser has a folder called `clawd 808 bass`.
+(The sounds are only written if there is room for all five plus 20 spare slots.)
 
-- **long boom**: clean, deep, long tail. Polyphonic.
-- **trap slide**: distorted, punchy, with a sub. It is set to legato play mode
-  with glide, so overlapping notes slide into each other. Play one note, then
-  press the next before letting go of the first to hear the slide.
+- **short thump**, **dirty**, **sub only**, **kick bass** and **endless**
 
 To get slides on any sound: set the play mode to legato and turn up
 portamento (glide) on the OP-1's play settings, then play overlapping notes.
@@ -104,7 +100,7 @@ plus Python 3 and Git Bash (or any bash). Then, from this repository's root:
 bass808/build.sh <path to your open-field copy>
 ```
 
-This writes `bass808/out/808 bass.pack`. open-field's tools only run from
+This writes `bass808/out/clawd 808 bass.pack`. open-field's tools only run from
 inside an open-field folder, so the script copies open-field into a temporary
 folder, puts this engine in it, builds there, and deletes the temporary copy.
 Your open-field copy is not changed. The build is repeatable: the same sources
@@ -131,8 +127,8 @@ seven different settings:
 - a glide between two notes lands on the new pitch without a click, and a
   new note over a sounding one doesn't click
 
-It also writes `bass808/out/demo.wav`: a short bass line, four bars of
-**long boom** and four bars of **trap slide** with slides. For the demo, the
+It also writes `bass808/out/demo.wav`: a short bass line, four bars of a
+clean long boom and four bars of a distorted sound with slides. For the demo, the
 computer imitates the OP-1's own part (envelope, velocity loudness, glide), so
 it is close to, but not exactly, what the unit will play.
 
@@ -153,9 +149,8 @@ Not tested (needs an OP-1 Field):
   unit, to calibrate), plus headroom. It has not been measured on the unit.
   open-field's notes say that having the OP-1's USB audio open on a computer
   adds a lot to the measured peak.
-- That the two bundled sounds load (their settings, including legato and glide
-  in **trap slide**, follow open-field's documented ranges, but haven't been
-  loaded on a unit).
+- That the five bundled sounds load (their settings follow open-field's
+  documented ranges, but haven't been loaded on a unit).
 - How legato and glide feel on the unit, and whether a legato note sends the
   engine a "new note" signal. The engine handles both cases (a new note over a
   sounding one restarts the punch and fade without a click; a pitch change
@@ -170,11 +165,11 @@ If you try it on an OP-1 Field, please note which of these worked.
 | --- | --- |
 | `bass808.cpp` | The engine: the sound (`bass808_render`) and the T1 page |
 | `bass808_tables.h` | Number tables the engine reads (sine wave, knob curves), generated by `tools/make_tables.py` |
-| `808 bass.pack` | The built pack, ready to copy to the unit |
+| `clawd 808 bass.pack` | The built pack, ready to copy to the unit |
 | `bass808_card.s` | The pack's card, generated from `recipe.json` by open-field's tool during the build (don't edit) |
 | `recipe.json` | Pack name, version, settings, declared cost, sounds |
-| `long_boom.json`, `trap_slide.json` | The two bundled sounds |
-| `build.sh` | Builds `808 bass.pack` |
+| `short_thump.json`, `dirty.json`, `sub_only.json`, `kick_bass.json`, `endless.json` | The five bundled sounds |
+| `build.sh` | Builds `clawd 808 bass.pack` |
 | `tests/` | The computer test and demo writer |
 | `tools/make_tables.py` | Regenerates `bass808_tables.h` |
 | `tools/estimate_cycles.py` | Estimates the engine's processing cost from the compiled code |

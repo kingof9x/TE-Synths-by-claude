@@ -314,7 +314,7 @@ static void mo_screen_update(void *scr, int dt)
     else cw_pct(val[2], k[2]);
     cw_pct(val[3], k[3]);
     char tag[16]; cw_put(cw_num(cw_put(tag, "model "), model + 1), " of 8");
-    cw_frame_draw(r, "clawd macro osc", tag, lab, (const char (*)[16])val, k);
+    cw_frame_draw(r, "clawd braids", tag, lab, (const char (*)[16])val, k);
 }
 
 const op1_screen_t SCREEN_macroosc = { mo_screen_init, mo_screen_update };

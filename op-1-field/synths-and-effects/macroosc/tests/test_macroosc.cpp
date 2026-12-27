@@ -6,7 +6,7 @@
 #include "host/host.h"
 #include "../macroosc.cpp"
 
-extern "C" const Op1fCard op1f_card_clawd_macro_osc = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_braids = Op1fCard();
 
 int main(int argc, char** argv) {
     std::string dir = argc > 1 ? argv[1] : ".";
@@ -60,7 +60,7 @@ int main(int argc, char** argv) {
         }
         for (int sh = 0; sh < 2; ++sh) {
             host_paint_file = fopen((dir + "/macroosc_" + c.name + (sh ? "_shift" : "") + ".page").c_str(), "w");
-            Op1fFrame fr = {40, 1, 1000, 0, 0, (unsigned)sh, 0, &op1f_card_clawd_macro_osc, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 1000, 0, 0, (unsigned)sh, 0, &op1f_card_clawd_braids, 0, (void*)1};
             macroosc_shown(0, OP1F_SHOWN_UP);
             macroosc_frame(&fr);
             fclose(host_paint_file);
@@ -68,7 +68,7 @@ int main(int argc, char** argv) {
         }
     }
     {
-        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_macro_osc, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_braids, 0, (void*)1};
         host_check_page(macroosc_frame, fr, 400, 900, "macroosc");
     }
     printf(host_failures ? "%d check(s) failed\n" : "all checks passed\n", host_failures);

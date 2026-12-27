@@ -1,5 +1,5 @@
 {
-  "id": "clawd syncdelay",
+  "id": "clawd delay",
   "author": "kingof9x",
   "status": "listed",
   "stage": "beta",
@@ -9,19 +9,19 @@
   "description": "Clean repeats in time with the tempo that bounce left and right.",
   "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
   "follow": "main",
-  "path": "op-1-field/synths-and-effects/packs/clawd syncdelay.pack",
+  "path": "op-1-field/synths-and-effects/packs/clawd delay.pack",
   "version": 3,
   "firmware": "1.7.3",
   "needs": [],
   "folders": [],
   "picture": {
-    "path": "op-1-field/synths-and-effects/catalog/clawd syncdelay/picture.png"
+    "path": "op-1-field/synths-and-effects/catalog/clawd delay/picture.png"
   },
   "changes": {
-    "path": "op-1-field/synths-and-effects/catalog/clawd syncdelay/changes.json"
+    "path": "op-1-field/synths-and-effects/catalog/clawd delay/changes.json"
   },
   "manual": {
-    "path": "op-1-field/synths-and-effects/catalog/clawd syncdelay/manual.md"
+    "path": "op-1-field/synths-and-effects/catalog/clawd delay/manual.md"
   },
   "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
 }

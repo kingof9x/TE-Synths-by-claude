@@ -31,7 +31,7 @@ slides are left to the notes (its presets are legato with portamento and sensiti
 | Folder | Engine | From | Screen |
 | --- | --- | --- | --- |
 | [acidrain](acidrain) | Acid Rain, a TB-303 voice | [frankoooooooo/acid-rain](https://github.com/frankoooooooo/acid-rain) at `bffa5ea` | Clawd in the rain under an acid smiley umbrella. Each note lands as rings on the water: cutoff spaces them, reso adds more, decay keeps them longer. Env mod leans the rain, drive makes it pour and, past half, brings lightning |
-| [macroosc](macroosc) | Macro Osc, Mutable Instruments Braids | [etcetc000/open-xy-core-machines](https://github.com/etcetc000/open-xy-core-machines) at `46feb22` | Clawd between two paisley ornaments, after the art printed on the Braids module. A wave runs round inside them: the model shapes it, timbre raises its overtones, color adds a second wave and eyes, fm shakes it, bits step it, rate holds it, drift bends it |
+| [macroosc](macroosc) | Macro Osc, Mutable Instruments Braids | [etcetc000/open-xy-core-machines](https://github.com/etcetc000/open-xy-core-machines) at `46feb22` | Clawd is patched with cables to two turning wheels of paisleys, after the art printed on the Braids module. A wave runs round inside each paisley: the model shapes it, timbre raises its overtones, color adds a second wave, fm shakes it, bits step it, rate holds it, drift bends it |
 
 Each keeps its original machine ID (`acidrain`, `macroosc`), so build it **in place of** the original, not beside it.
 Both draw correctly in the SDK's browser preview.
@@ -51,7 +51,7 @@ The OP-XY draws outlines, not pixels. So:
 - Scenery that never moves (clouds, hills, the umbrella, Clawd's legs) is plain artwork. Only what moves is a node the
   screen code places: 68 on acid rain, 43 on macro osc.
 - The unit redraws only what changed, and the SDK asks for about 20 changed parts a frame or fewer and none at rest. Rain
-  drops fall a row at a time at their own pace, rings grow in whole steps, and macro osc's two ornaments take turns. Acid
+  drops fall a row at a time at their own pace, rings grow in whole steps, and macro osc's two wheels take turns. Acid
   rain's test measures 9 to 14 a frame while playing and 0 at rest.
 - A reshaped outline can't be filled, so macro osc's waves are thin closed outlines with a heavy line.
 - The greys are the OP-XY's own; Clawd's orange is the only colour.

@@ -93,100 +93,101 @@ static void spool(void* canvas, int cx, int cy, int wound, int turn, unsigned ta
     }
 }
 
-enum { HEAP_X = 302, HEAP_HALF = 178, SOUTH = scene::BOTTOM, HIGH = scene::BOTTOM - scene::TOP, BENDS = 34, STRIDE = 241 };
-enum { RADIAN = 10430 };
+enum { SOUTH = scene::BOTTOM, FLOOR = SOUTH - 6, UNIT = 4, LOOPS = 4, POINTS = 152, WIDE = 5 };
+// A sine whose angle goes on by a radian every `ms` milliseconds, from `at` thousandths of a radian; Q8.
+static int sway(u32 now, u32 ms, int at) { return sine(spin(now, udiv(2670177u, ms)) + ((at * 10430) >> 10)) >> 6; }
 
-// The heap of tape: how high its top is over the page, always on the move.
-struct Heap {
-    int pile, rows, kick, run, slow, wave_a, wave_b, wave_k;
-    static int bell(int x) {                                  // 256 over its middle, 0 at its ends
-        const int u = ((x - HEAP_X) * 368) >> 8;
-        return scene::up_to(256 - ((u * u) >> 8), 256);
+// A sound on its way round: how far along the tape (0 to 4096), and how strong it still is (0 to 256).
+struct Sound { int along, strong; };
+
+// The strand of tape: a run of points from the machine's lower slot round to its upper one, and how far along each lies.
+struct Strand {
+    short x[POINTS], y[POINTS], far[POINTS];
+    int count;
+    void put(int px, int py) {
+        if (count >= POINTS) return;
+        px = clamp(px, 4, 474);
+        py = clamp(py, scene::TOP + 4, FLOOR - 3);
+        far[count] = (short)(count ? far[count - 1] + scene::far(px - x[count - 1], py - y[count - 1]) : 0);
+        x[count] = (short)px;
+        y[count++] = (short)py;
     }
-    int wobble(int x) const {
-        return (sine(x * 254 + wave_a) * 4 + sine(x * 453 - wave_b) * 3 + ((sine(x * 360 + wave_k) * kick) >> 5)) >> 14;
+    // A curve on from the last point, pulled towards b and c on its way to d.
+    void curve(int bx, int by, int cx, int cy, int dx, int dy, int steps, int step) {      // step: 64 / steps
+        const int ax = x[count - 1], ay = y[count - 1];
+        for (int i = 1; i <= steps; ++i) {
+            const int q = i * step, u = 64 - q, a = u * u * u, b = 3 * u * u * q, c = 3 * u * q * q, d = q * q * q;
+            put((a * ax + b * bx + c * cx + d * dx) >> 18, (a * ay + b * by + c * cy + d * dy) >> 18);
+        }
     }
-    int crest(int x) const {
-        const int up = bell(x);
-        return SOUTH - 4 - ((((pile * up) >> 8) * (256 + ((slow * 31) >> 14))) >> 8) - ((wobble(x) * up) >> 8);
+    int length() const { return far[count - 1]; }
+    // The place `v` px along it, and the segment that is in.
+    int at(int v, int& px, int& py) const {
+        int i = 1;
+        while (i < count - 1 && far[i] < v) ++i;
+        const int wide = far[i] - far[i - 1], part = wide > 0 ? (int)udiv((u32)clamp(v - far[i - 1], 0, wide) << 8, (u32)wide) : 0;
+        px = x[i - 1] + (((x[i] - x[i - 1]) * part) >> 8);
+        py = y[i - 1] + (((y[i] - y[i - 1]) * part) >> 8);
+        return i;
+    }
+    // Its points `from` to `to`: each piece with a black edge, so that it passes over what lies under it.
+    void paint(void* canvas, int from, int to, unsigned tape) const {
+        for (int i = from + 1; i <= to; ++i) {
+            op1f_paint_line(canvas, x[i - 1], y[i - 1], x[i], y[i], WIDE + 3, BLACK);
+            if (i > from + 1) op1f_paint_line(canvas, x[i - 2], y[i - 2], x[i - 1], y[i - 1], WIDE, tape);
+        }
+        op1f_paint_line(canvas, x[to - 1], y[to - 1], x[to], y[to], WIDE, tape);
+    }
+    // Dark ticks across it, which show it running, and the sounds on it, between its points `from` and `to`.
+    void running(void* canvas, int from, int to, int run, unsigned dark, const Sound* sound, int sounds) const {
+        const int all = length();
+        for (int v = far[from] + 16 - ((far[from] - run) & 15); v < far[to]; v += 16) {
+            int px, py;
+            const int i = at(v, px, py), dx = scene::size(x[i] - x[i - 1]), dy = scene::size(y[i] - y[i - 1]);
+            if (dx > dy) op1f_paint_box(canvas, px, py - 1, 1, 3, dark); else op1f_paint_box(canvas, px - 1, py, 3, 1, dark);
+        }
+        for (int n = 0; n < sounds; ++n) {
+            const int v = (sound[n].along * all) >> 12, strong = sound[n].strong;
+            if (v < far[from] || v >= far[to]) continue;
+            for (int i = 5; i >= 0; --i) {
+                const int e = v - i * 8;
+                if (e < far[from]) continue;
+                int px, py;
+                at(e, px, py);
+                const int z = ((i ? 7 - (i >> 1) : 11) * (150 + ((strong * 106) >> 8))) >> 8;
+                op1f_paint_box(canvas, px - (z >> 1), py - (z >> 1), z, z, scene::grey(i ? (strong * 5) >> 3 : strong < 128 ? 128 : strong));
+            }
+        }
     }
 };
-struct Dot { int x, y; };
 
-// One coil of the heap, from its feet (row 0) up: `along` runs 0 to 256 from one end to the other.
-struct Coil {
-    const Heap* heap;
-    int row, share, half, lift, ring, phase, loops, wind;
-    Coil(const Heap& h, int r, u32 ms) : heap(&h), row(r) {
-        share = (int)udiv((u32)r << 8, (u32)h.rows);
-        half = 166 - ((166 * share) >> 9);
-        lift = (h.pile * (26 + share)) >> 8;
-        ring = (int)udiv((u32)h.pile * 3u, (u32)h.rows * 4u) + 8;
-        ring = (ring * (256 + ((sine(r * 23989 + spin(ms, 4450u)) * 64) >> 14))) >> 8;
-        loops = share > 128 ? 3 : 4;
-        phase = (r & 1 ? h.run : -h.run) + r * 17731;
-        wind = h.run;
-    }
-    Dot at(int along) const {
-        const int e = row & 1 ? 256 - along : along, a = e * 256 * loops + phase;
-        const int r = ring + ((((ring * heap->kick) >> 8) * sine(e * 367 + row * RADIAN)) >> 15);
-        const int x = HEAP_X - half + ((2 * half * e) >> 8) + ((cosine(a) * r) >> 13);
-        Dot d;
-        d.x = x + ((sine(along * 367 + row * RADIAN - wind) * 4) >> 14);
-        const int up = Heap::bell(x);
-        d.y = SOUTH - 6 - ((lift * (64 + ((up * 3) >> 2))) >> 8) - ((ring * 5) >> 3) + ((sine(a) * r) >> 14) - ((heap->wobble(x) * share) >> 8);
-        if (d.y > SOUTH - 4) d.y = SOUTH - 4;
-        return d;
-    }
-};
-// The tape's flight from the machine's slot over to the heap.
-struct Flight {
-    int from_x, from_y, to_x, to_y, high, run;
-    Dot at(int along) const {
-        const int arch = (along * (256 - along)) >> 6;        // 0, 256 halfway, 0
-        Dot d;
-        d.x = from_x + (((to_x - from_x) * along) >> 8) + ((sine(along * 326 - run - (run >> 1)) * ((7 * along) >> 5)) >> 17);
-        d.y = from_y + (((to_y - from_y) * along) >> 8) - ((high * arch) >> 8) + ((((sine(along * 448 - 3 * run) * 5) >> 7) * arch) >> 15);
-        if (d.y < scene::TOP + 2) d.y = scene::TOP + 2;
-        return d;
-    }
-};
-// Tape along a path: a dark edge under it, then the tape.
-template <typename Path> static void ribbon(void* canvas, const Path& path, int bends, int stride, unsigned colour, unsigned edge) {
-    Dot was = path.at(0);
-    for (int i = 1; i <= bends; ++i) {
-        const Dot is = path.at((i * stride) >> 5);
-        op1f_paint_line(canvas, was.x, was.y + 3, is.x, is.y + 3, 2, edge);
-        op1f_paint_line(canvas, was.x, was.y, is.x, is.y, 4, colour);
-        was = is;
-    }
-}
-// A sound on its way down the tape: a bright bulge with a tail.
-template <typename Path> static void bulge(void* canvas, const Path& path, int along, int strong) {
-    for (int i = 5; i >= 0; --i) {
-        const int e = along - i * 6;
-        if (e < 0) continue;
-        const Dot d = path.at(e);
-        const int z = ((i ? 8 - i : 12) * (140 + ((strong * 154) >> 8))) >> 8;
-        op1f_paint_box(canvas, d.x - (z >> 1), d.y - (z >> 1), z, z, scene::grey(i > 2 ? strong >> 1 : strong < 128 ? 128 : strong));
-    }
-}
-
-// The haze over the heap, which thumps with each sound, and the machine's own dots.
-struct Haze {
-    int middle, bright, y;
+// The room, in halftone: it glows round Clawd, rolls in hills, and every sound sends a ring out through it. The machine's
+// case is dots too.
+struct Room {
+    int cx, cy, glow, ring, ringing, y;
+    short hill[80];
+    u32 ms;
     void row(int at) { y = at; }
     int operator()(int x) const {
-        if (x < 128 && y < 124) return y < 48 ? 150 : 128 - ((y - 40) * 3 >> 2);
-        const int far = scene::far(((x - HEAP_X) * 5) >> 3, y - middle), v = ((133 - far) * bright) >> 8;
-        return v < 0 ? 0 : v;
+        if (x < 132 && y > 40 && y < 126) return y < 48 ? 205 : 96 - ((y - 48) >> 1);
+        const int from = scene::far(((x - cx) * 184) >> 8, y - cy), over = scene::size(from - ring);
+        int v = 31 + ((scene::up_to(159 - ((from * 328) >> 8), 256) * glow) >> 8);
+        if (over < 11) v += ((11 - over) * ringing) >> 3;
+        const int column = (int)((u32)(x * 10923) >> 16), deep = y - hill[column];
+        if (deep > 0) v += 26 + (deep > 14 ? 30 : deep * 2);
+        else {
+            const int k = scatter((u32)column, (u32)y);
+            if (k > 249) v = 128 + ((sine((int)spin(ms, 6675u) + k * 9000 + x * 400) * 100) >> 14);
+        }
+        return y > FLOOR + 1 ? 190 : v > 220 ? 220 : v;
     }
 };
 
-// The tape has got out: the machine at the left whips it over in an arc to a heap that never lies still, as deep as
-// the feedback. Clawd stands on the heap, whirls a loop of it overhead, and is thrown up by every sound. The sound runs
-// down the tape as a bright bulge: to the heap in the time the echo takes, then down one coil of it a repeat, dimmer
-// by the feedback. Tone colours the tape: brown dark, tan open, blue thin.
+// Clawd keeps a loop of tape going. One strand leaves the machine at the bottom, runs along the floor and up over Clawd,
+// who feeds it back in at the top in loops. The loops are alive: each grows and shrinks and goes from round to wide to
+// tall by itself, and a sound that comes through blows it open. A sound rides the strand all the way round in the time
+// the echo takes, and goes back in to be heard; then round again, dimmer by the feedback. Time takes Clawd further from
+// the machine, feedback adds loops, tone colours the tape: brown dark, tan open, blue thin.
 static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
@@ -205,113 +206,142 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     page.last = ms;
     if (off) dt = 0;
 
-    const unsigned tape = tone < 40 ? OCHRE : tone > 60 ? LIGHT_BLUE : LIGHT_OCHRE, deep = tone < 40 ? OP1F_COLOUR(0x5c, 0x43, 0x27) : tone > 60 ? BLUE : OCHRE;
-    const unsigned edge = OP1F_COLOUR(0x1a, 0x12, 0x0b);
+    const unsigned tape = tone < 40 ? OCHRE : tone > 60 ? LIGHT_BLUE : LIGHT_OCHRE;
+    const unsigned dark = tone < 40 ? OP1F_COLOUR(0x4a, 0x36, 0x20) : tone > 60 ? BLUE : OCHRE;
     const u32 still = off ? 0u : ms;                                     // switched off, nothing moves
-    Heap heap;
-    heap.kick = fade(since, 170u) >> 7;
-    heap.pile = 18 + ((feedback * 55) >> 15);
-    heap.rows = 2 + ((feedback * 4 + 16384) >> 15);
-    heap.run = page.run.step(dt, 260u + (every >> 1));
-    heap.slow = sine(spin(still, 2967u));
-    heap.wave_a = spin(still, 6357u);
-    heap.wave_b = spin(still, 8613u);
-    heap.wave_k = spin(since < 4000u ? since : 4000u, 59336u);
-    const int turn = page.reels.step(dt, 60u + ((every * 3u) >> 3)), top = heap.crest(HEAP_X);
+    const int kick = fade(since, 170u) >> 7;                            // 256 as a sound comes in, dying away
+    page.run.step(dt, 60u + (every >> 4));
+    const int turn = page.reels.step(dt, 60u + ((every * 3u) >> 3));
 
-    Haze haze;
-    haze.middle = top - 16;
-    haze.bright = 141 + ((heap.kick * 141) >> 8);
-    // the machine shakes when a sound goes in
-    const int shake = (sine(spin(ms, 190720u)) * heap.kick) >> 21, mx = 6 + shake, my = 41 + (heap.kick >> 7);
-    scene::dots(canvas, 0, 480, scene::TOP, SOUTH, haze);
-    const int wound = 256 - ((feedback * 180) >> 15);
-    spool(canvas, mx + 32, my + 30, wound, turn, tape, deep);
-    spool(canvas, mx + 88, my + 30, 306 - wound, turn + (turn >> 3), tape, deep);
-    op1f_paint_box(canvas, mx + 24, my + 60, 72, 12, BLACK);
-    for (int i = 0; i < 9; ++i) op1f_paint_box(canvas, mx + 27 + i * 7, my + 63, 5, 6, i * 28 < heap.kick ? (i > 6 ? RED : LIGHT) : DIM);
+    // the sounds on their way
+    Sound sound[fx::Ear::STARTS];
+    int sounds = 0, repeat = 0;
+    for (u32 n = 0; n < (u32)fx::Ear::STARTS && !off; ++n) {
+        if (!page.ear.at[n]) continue;
+        u32 age = ms - page.ear.at[n];
+        int level = 32767, trips = 0;
+        while (age >= every && level > 2000) {
+            age -= every;
+            if (trips++) level = (level * feedback) >> 15;
+        }
+        if (trips && age < 200u && level > 2000) {                       // it has just gone back in, and is heard
+            const int heard = ((level >> 7) * (200 - (int)age)) >> 8;
+            if (heard > repeat) repeat = heard;
+        }
+        if (age >= every || (trips && ((level * feedback) >> 15) < 2000)) continue;
+        Sound& one = sound[sounds++];
+        one.along = (int)udiv(age << 10, every) << 2;
+        one.strong = (trips ? (level * feedback) >> 15 : level) >> 7;
+    }
 
-    // the coils behind Clawd
-    const int behind = (heap.rows * 141) >> 8;
-    for (int r = 1; r <= behind; ++r) ribbon(canvas, Coil(heap, r, still), BENDS, STRIDE, r & 1 ? tape : deep, edge);
-
-    // Clawd on the heap
+    // Clawd, thrown up a little by each sound
     Pose pose;
     pose.phones = 1;
     const bool up = since < 420u;
     int off_ground = 0;
     if (up) {
-        off_ground = jump(pose, since, 24, 4, 150u, 170u);
-        pose.left = pose.right = 3;
+        off_ground = jump(pose, since, 14, UNIT, 150u, 170u);
+        pose.left = 3;
+        pose.right = 2;
         pose.eyes = HAPPY;
     } else {
-        const int swing = off ? 0 : sine(spin(ms, 15706u)) >> 13;
-        pose.left = 1 + swing;
-        pose.right = 1 - swing;
+        pose.left = 2 + (off ? 0 : sway(ms, 170u, 0) >> 7);
+        pose.right = 1;
         pose.eyes = off || blink(ms) ? SHUT : OPEN;
     }
-    lean(pose, sine(spin(still, 7629u)) >> 6, 4);
-    const int cx = HEAP_X - 24 + ((sine(spin(still, 3814u)) * 17) >> 14);
-    const int cy = scene::up_to(top - 26 - off_ground, SOUTH - 40);
-    body(canvas, cx, cy, 4, pose);
+    lean(pose, sway(still, 350u, 0) >> 1, UNIT);
+    const int cx = 276 + length * 11 + ((sway(still, 900u, 0) * 3) >> 8), head = FLOOR - 10 * UNIT - off_ground;
 
-    // the loop it whirls
-    const int whirl = spin(still, 11609u), wide = 36 + ((heap.kick * 12) >> 8), lx = cx + 24, ly = cy - 12 < scene::TOP + 9 ? scene::TOP + 9 : cy - 12;
-    Dot was = {0, 0};
-    for (int i = 0; i <= 20; ++i) {
-        const int a = i * 3277 + whirl, c = cosine(a), n = sine(a);
-        const Dot is = {lx + ((c * (wide + ((sine(3 * i * 3277 + whirl) * 4) >> 14))) >> 14), ly + ((n * 8 + cosine(2 * i * 3277 + whirl) * 2) >> 14)};
-        if (i) op1f_paint_line(canvas, was.x, was.y, is.x, is.y, 3, n < 0 ? deep : tape);
-        was = is;
+    const int shake = (sine(spin(ms, 190720u)) * kick) >> 21, mx = 6 + shake, my = 41;
+    const int slot = mx + 126, out_y = my + 72, in_y = my + 17;
+
+    // the strand: along the floor, up behind Clawd, over to the hand
+    static Strand strand;
+    strand.count = 0;
+    strand.put(slot, out_y);
+    strand.curve(slot + 16, out_y, slot + 10, FLOOR - 5, slot + 30, FLOOR - 5, 8, 8);
+    const int start = strand.x[strand.count - 1];
+    for (int i = 1; i <= 8; ++i) {
+        const int ripple = sine(i * 12288 - (int)spin(still, 10270u)) >> 8;
+        strand.put(start + (((cx + 8 - start) * i) >> 3), FLOOR - 5 - ((scene::size(ripple) * (2 + (kick >> 6)) * (i < 8)) >> 6));
     }
-    op1f_paint_line(canvas, cx + 54, cy + (up ? 4 : 14), lx + ((cosine(whirl) * wide) >> 14), ly + ((sine(whirl) * 8) >> 14), 3, tape);
+    const int split = strand.count + 5;                                   // from here on it lies in front of Clawd
+    strand.curve(cx + 38, FLOOR - 5, cx + 52, FLOOR - 8, cx + 40, head + 16, 8, 8);
+    const int arch = ((17 + ((sway(still, 830u, 0) * 10) >> 8)) + ((kick * 10) >> 8)), side = 6 + ((sway(still, 620u, 1000) * 6) >> 8);
+    const int hand_x = cx - 36, hand_y = head + (up ? 2 : 10) + (sway(still, 170u, 0) >> 6);
+    strand.curve(cx + 44 + side, head - arch - 6, cx - 26 - (side >> 1), head - arch - 10, hand_x, hand_y, 8, 8);
 
-    // the coils in front, and the flight over
-    for (int r = behind + 1; r < heap.rows; ++r) ribbon(canvas, Coil(heap, r, still), BENDS, STRIDE, r & 1 ? tape : deep, edge);
-    ribbon(canvas, Coil(heap, 0, still), BENDS, STRIDE, tape, edge);
-    Flight flight;
-    flight.from_x = mx + 120;
-    flight.from_y = my + 44;
-    flight.to_x = HEAP_X - 10;
-    flight.to_y = top;
-    flight.high = 28 + ((sine(spin(still, 5563u)) * 13) >> 14) + ((heap.kick * 10) >> 8);
-    flight.run = heap.run;
-    ribbon(canvas, flight, 16, 512, tape, edge);
-    op1f_paint_box(canvas, mx + 116, my + 37, 8, 14, since < 140u ? RED : GREY);
-
-    // each sound on its way
-    for (u32 n = 0; n < (u32)fx::Ear::STARTS && !off; ++n) {
-        if (!page.ear.at[n]) continue;
-        u32 age = ms - page.ear.at[n];
-        int level = 32767;
-        for (int trip = 0; trip <= heap.rows && level > 2000; ++trip) {
-            if (age < every) {
-                const int along = (int)udiv(age << 8, every), strong = level >> 7;
-                if (!trip) { bulge(canvas, flight, along, strong); break; }
-                const Coil coil(heap, heap.rows - trip, still);
-                bulge(canvas, coil, along, strong);
-                if (age < 260u) {                                       // sparks where a repeat sets off
-                    const Dot d = coil.at(0);
-                    const int open = ((int)age * (128 + strong)) >> 10;
-                    for (int i = 0; i < 8; ++i) {
-                        const int a = 32768 + i * 4681;
-                        op1f_paint_box(canvas, d.x + ((cosine(a) * open) >> 13), d.y + ((sine(a) * open) >> 14), 3, 3, scene::grey(strong));
-                    }
-                }
-                break;
-            }
-            age -= every;
-            level = (level * feedback) >> 15;
+    // the way back: a slack line with whole loops laid in it
+    int loops = 1 + ((feedback * 3 + 16384) >> 15);
+    const int across = hand_x - slot, room = (int)udiv((u32)across, 36u);
+    if (loops > room) loops = room < 1 ? 1 : room;
+    if (loops > (int)LOOPS) loops = LOOPS;
+    const int share = (int)udiv(65536u, (u32)(loops * 256 + 141));       // a loop's share of the line, Q8
+    const int gap = (across * share) >> 8, slack = 12 + ((21 * (256 + sway(still, 1150u, 0))) >> 9), wind = (int)spin(still, 14053u);
+    int from = 0;
+    for (int l = 0; l <= loops; ++l) {
+        const int to = l < loops ? ((l * 256 + 159) * share) >> 8 : 256;
+        int px = 0, py = 0;
+        for (int i = 1; i <= 4; ++i) {
+            const int q = from + (((to - from) * i) >> 2), bow = sine(q << 7);
+            px = hand_x - ((across * q) >> 8);
+            py = hand_y + (((in_y - hand_y) * q) >> 8) + ((slack * bow) >> 14) + (((sine(q * 285 - wind) >> 7) * bow) >> 20);
+            strand.put(px, py);
         }
+        if (l == loops) break;
+        int open = 0;                                                       // a sound that comes through
+        for (int n = 0; n < sounds; ++n) {
+            const int near = 56 - scene::size((((sound[n].along - 2294) * 145) >> 10) - to);
+            if (near > 0 && near * sound[n].strong > open) open = near * sound[n].strong;
+        }
+        open = (open * 5) >> 8;                                             // to about 256
+        const int big = 190 + ((sway(still, 470u, -2100 * l) * 77) >> 8) + ((open * 154) >> 8) + ((kick * 51) >> 8);
+        const int shape = sway(still, 690u, 2400 * l), tilt = (sway(still, 880u, 1700 * l) * 77) >> 8;
+        const int wide = clamp((((big * 19) >> 8) * (512 + shape)) >> 9, 9, (gap * 159) >> 8);
+        const int tall = clamp((((big * 21) >> 8) * (569 - shape)) >> 9, 9, (py - scene::TOP - 6) >> 1);
+        for (int i = 1; i <= 16; ++i) {
+            const int a = i * 4096, rise = ((16384 - cosine(a)) * tall) >> 14;
+            strand.put(px - ((sine(a) * wide) >> 14) + ((rise * tilt) >> 8) - (i >> 2), py - rise);
+        }
+        from = to + (int)udiv(4u << 8, (u32)across);
     }
-    // snippets of tape in the air after a sound
-    if (since < 900u)
-        for (u32 i = 0; i < 8u; ++i) {
-            const int far = (int)(since * 73u) >> 8, aim = scatter(page.ear.last, i) - 128;
-            const int x = HEAP_X + ((aim * far) >> 7), y = top - (((97 * far) >> 8) * (384 - ((far * 346) >> 8)) >> 8), a = spin(ms, 29665u) + (int)i * RADIAN;
-            const int dx = (cosine(a) * 5) >> 14, dy = (sine(a) * 4) >> 14;
-            if (y > scene::TOP + 4 && y < SOUTH - 4) op1f_paint_line(canvas, x - dx, y - dy, x + dx, y + dy, 2, i & 1u ? tape : deep);
-        }
+
+    static Room picture;
+    picture.cx = cx;
+    picture.cy = FLOOR - 7 * UNIT;
+    picture.glow = 184 + ((kick * 102) >> 8);
+    picture.ring = since < 900u ? (int)(since * 61u) >> 8 : -99;
+    picture.ringing = since < 900u ? ((900 - (int)since) * 84) >> 10 : 0;
+    picture.ms = still;
+    for (int i = 0; i < 80; ++i)
+        picture.hill[i] = (short)(scene::TOP + 65 + ((sine(i * 1098 + (int)spin(still, 513u)) * 15 + sine(i * 2721 - (int)spin(still, 685u)) * 9) >> 14));
+    scene::dots(canvas, 0, 480, scene::TOP, SOUTH, picture);
+
+    // the machine
+    op1f_paint_box(canvas, mx - 1, my - 2, 126, 1, GREY);
+    op1f_paint_box(canvas, mx - 1, my + 84, 126, 1, GREY);
+    op1f_paint_box(canvas, mx - 1, my - 2, 1, 87, GREY);
+    op1f_paint_box(canvas, mx + 124, my - 2, 1, 87, GREY);
+    spool(canvas, mx + 32, my + 34, 150, turn, tape, dark);
+    spool(canvas, mx + 92, my + 34, 256, turn, tape, dark);
+    op1f_paint_box(canvas, mx + 24, my + 64, 76, 12, BLACK);
+    for (int i = 0; i < 9; ++i) op1f_paint_box(canvas, mx + 29 + i * 7, my + 67, 5, 6, i * 28 < kick ? (i > 6 ? RED : LIGHT) : DIM);
+
+    const int run = (int)((page.run.at >> 15) & 0xffffu);
+    strand.paint(canvas, 0, split, tape);
+    strand.running(canvas, 0, split, run, dark, sound, sounds);
+    body(canvas, cx - 6 * UNIT, FLOOR - 10 * UNIT - off_ground, UNIT, pose);
+    strand.paint(canvas, split, strand.count - 1, tape);
+    strand.running(canvas, split, strand.count - 1, run, dark, sound, sounds);
+
+    // the two heads: red as a sound goes on, white as its repeat comes off
+    for (int e = 0; e < 2; ++e) {
+        const int y = e ? in_y : out_y, on = e ? repeat : since < 150u ? 256 : 0;
+        op1f_paint_box(canvas, slot - 5, y - 9, 10, 18, BLACK);
+        op1f_paint_box(canvas, slot - 4, y - 8, 8, 16, on > 30 ? (e ? scene::grey(on < 128 ? 128 : on) : RED) : GREY);
+        if (on > 30)
+            for (int i = -2; i <= 2; ++i) op1f_paint_box(canvas, slot + 9 + ((256 - on) >> 4) + 2 * (2 - scene::size(i)), y + i * 6, 2, 2, scene::grey(on));
+    }
 
     clawd::header(canvas, "tape echo", fxc_length_name[length], shift, off);
     if (shift) { fx::send_slots(canvas, &op1f_card_tapeecho, ASK, where); return; }

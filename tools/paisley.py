@@ -1,78 +1,111 @@
 #!/usr/bin/env python3
-"""The paisley ornament of the macro osc screens (after the art printed on Mutable Instruments' Braids, drawn anew):
-a drop with its tail curled round, in layers, with a lace of small rings outside it. One shape for all three devices.
+"""The paisley wheels of the braids screens, after the art printed on Mutable Instruments' Braids, drawn anew: two
+large paisleys curled round each other inside a scalloped lace edge. One shape for all three devices.
 
-    python3 tools/paisley.py        # writes the two OP-1 tables; op-xy/macroosc/tools/make_panel.py imports `Paisley`
+    python3 tools/paisley.py        # writes the two OP-1 tables; op-xy/macroosc/tools/make_panel.py imports `Wheel`
 
-Only the left ornament is stored: the right one is its mirror image.
+Only one paisley of the left wheel is stored: the other is the same turned by half a turn, and the right wheel is the
+mirror image.
 """
 import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+FULL = 2 * math.pi
 
 
-class Paisley:
-    """`tall` px from the drop's top to the tip of its tail, about (0, 0); `at(a, k)` is a point of the layer `k`
-    (1 the edge, smaller further in), `a` 0..1 along it from the tail round to the tail, `out` px outwards."""
-
-    TURN, CURL = -0.62, 1.6
-
-    def __init__(self, tall):
-        self.r, self.y = 1.0, 0.0
-        self.x = 0.0
-        edge = [self.at(i / 48, 1) for i in range(2, 47)]
-        self.r = tall / (max(y for _, y in edge) - min(y for _, y in edge))
-        edge = [self.at(i / 48, 1) for i in range(2, 47)]
-        self.y = -(max(y for _, y in edge) + min(y for _, y in edge)) / 2
-        self.x = -(max(x for x, _ in edge) + min(x for x, _ in edge)) / 2
-
-    def _plain(self, a, k):
-        z = a * 2 * math.pi
-        x, y = math.cos(z), math.sin(z) * abs(math.sin(z / 2)) ** 1.25 * 0.86
-        x, y = -0.42 + (x + 0.42) * k, y * k
-        u = max(0.0, (x + 0.25) / 1.25)
-        t, bent = u * u * self.CURL, x - u * u * 0.12
-        c, s = math.cos(t), math.sin(t)
-        return -0.25 + (bent + 0.25) * c - y * s, (bent + 0.25) * s + y * c
-
-    def normal(self, a, k):
-        """Outwards, one px long."""
-        (p, q), (r, s) = self._plain(a - 0.004, k), self._plain(a + 0.004, k)
-        length = math.hypot(r - p, s - q) or 1
-        return self._turned((s - q) / length, -(r - p) / length)
-
-    def _turned(self, x, y):
-        c, s = math.cos(self.TURN), math.sin(self.TURN)
-        return x * c - y * s, x * s + y * c
-
-    def at(self, a, k, out=0.0):
-        x, y = self._turned(*self._plain(a, k))
-        nx, ny = self.normal(a, k) if out else (0, 0)
-        return self.x + x * self.r + nx * out, self.y + y * self.r + ny * out
+def through(points, x):
+    """The value at x of a line through `points`."""
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x <= x1 or (x1, y1) == points[-1]:
+            return y0 + (y1 - y0) * min(1.0, max(0.0, (x - x0) / (x1 - x0)))
 
 
-LAYERS = (("EDGE", 1.0), ("RIM", 0.90), ("BEADS", 0.82), ("WAVE", 0.72), ("INNER", 0.56), ("SEED_OUT", 0.5), ("SEED_IN", 0.3), ("HEART", 0.24))
+class Wheel:
+    """A wheel of radius `r` about (0, 0). A paisley is a comma: a round head, and a body that thins as it runs round
+    the rim. `spine(z)` is a point of its middle line, `z` radians round from the head; `edge(k)` is the outline of the
+    layer `k` (1 the edge, smaller further in), tail to tail round the head, as points with their way outwards."""
+
+    FROM_MIDDLE = ((0, .46), (.5, .485), (1, .535), (1.5, .615), (1.85, .69), (2.14, .755), (2.4, .82), (2.7, .89), (3, .955))
+    HALF_WIDTH = ((0, .415), (.5, .41), (1, .375), (1.5, .305), (1.85, .24), (2.14, .18), (2.4, .12), (2.7, .055), (3, .012))
+    TAIL = 3.0
+
+    def __init__(self, r, steps):
+        self.r, self.inner, self.steps = r, r * 0.985, steps
+        self.head = round(steps * 0.7)                        # points round the head
+        self.points = 2 * (steps + 1) + self.head - 1
+
+    def spine(self, z):
+        d = through(self.FROM_MIDDLE, z) * self.inner
+        return math.cos(z) * d, math.sin(z) * d
+
+    def half(self, z):
+        return through(self.HALF_WIDTH, z) * self.inner
+
+    def edge(self, k):
+        end, left, right = self.TAIL - (1 - k) * 1.5, [], []
+        for i in range(self.steps + 1):
+            z = end * i / self.steps
+            (x, y), (p, q) = self.spine(z), self.spine(z + 0.02)
+            length = math.hypot(p - x, q - y)
+            nx, ny, w = (q - y) / length, -(p - x) / length, self.half(z) * k
+            left.append((x + nx * w, y + ny * w, nx, ny))
+            right.append((x - nx * w, y - ny * w, -nx, -ny))
+        x, y = self.spine(0)
+        nx, ny = left[0][2], left[0][3]
+        turn, w, cap = math.atan2(-ny, -nx), self.half(0) * k, []
+        ahead = self.spine(0.02)
+        back = math.atan2(y - ahead[1], x - ahead[0])
+        way = 1 if (back - turn) % FULL < math.pi else -1
+        for i in range(1, self.head):
+            a = turn + way * math.pi * i / self.head
+            cap.append((x + math.cos(a) * w, y + math.sin(a) * w, math.cos(a), math.sin(a)))
+        return right[::-1] + cap + left
+
+    def lace(self, scallops, arc):
+        """The scalloped edge as one closed run of points, `arc` a scallop, from the middle of the first dip."""
+        size, out = self.r * math.pi / scallops * 1.02, []
+        for i in range(scallops):
+            a = (i + 0.5) / scallops * FULL
+            x, y = math.cos(a) * self.r * 1.01, math.sin(a) * self.r * 1.01
+            out += [(x + math.cos(a + math.pi * (j / arc - 0.5)) * size, y + math.sin(a + math.pi * (j / arc - 0.5)) * size) for j in range(arc)]
+        return out
+
+    def leaves(self, first, step, most=6, least=1.4, wide=0.22):
+        """Chevrons down the middle of the body, small towards the tail: each three points."""
+        out = []
+        for i in range(most):
+            z = first + i * step
+            w = self.half(z) * wide
+            if w < least:
+                break
+            (x, y), q = self.spine(z), z + math.pi / 2
+            tip = (x + math.cos(q) * w * 0.8, y + math.sin(q) * w * 0.8)
+            ends = [(x + math.cos(q + e * 2.2) * w * 1.3, y + math.sin(q + e * 2.2) * w * 1.3) for e in (-1, 1)]
+            out.append((ends[0], tip, ends[1]))
+        return out
+
+    def hook(self):
+        """The middle of the ring at the end of the tail."""
+        return math.cos(3.02) * self.inner * 0.9, math.sin(3.02) * self.inner * 0.9
 
 
-def table(tall, points, lace, ticks, lace_out, short):
-    """The layers as a C header, Q4 pixels."""
-    p = Paisley(tall)
+def table(r, steps, layers, scallops, arc, leaf, short):
+    """The layers as a C header, Q4 pixels; the ways outwards 256 long."""
+    w = Wheel(r, steps)
     q = lambda v: round(v * 16)
-    ends = 4 / 96
-    along = [ends + (1 - 2 * ends) * i / (points - 1) for i in range(points)]
-    rows = lambda pts: ", ".join("{%d, %d}" % (q(x), q(y)) for x, y in pts)
-    out = [f"enum {{ PAISLEY_POINTS = {points}, PAISLEY_LACE = {lace}, PAISLEY_TICKS = {ticks} }};",
-           "enum { " + ", ".join("PAISLEY_" + n for n, _ in LAYERS) + ", PAISLEY_LAYERS };",
+    rows = lambda points: ", ".join("{%d, %d}" % (q(p[0]), q(p[1])) for p in points)
+    leaves = w.leaves(*leaf)
+    out = [f"enum {{ PAISLEY_POINTS = {w.points}, PAISLEY_SCALLOPS = {scallops}, PAISLEY_ARC = {arc}, PAISLEY_LACE = {scallops * arc}, PAISLEY_LEAVES = {len(leaves)}, PAISLEY_RADIUS = {r} }};",
+           "enum { " + ", ".join("PAISLEY_" + n for n, _ in layers) + ", PAISLEY_LAYERS };",
            f"static const {short} PAISLEY_AT[PAISLEY_LAYERS][PAISLEY_POINTS][2] = {{"]
-    out += ["    {" + rows(p.at(a, k) for a in along) + "}," for _, k in LAYERS]
-    out += ["};", "// Outwards from the wave's layer, 256 long.",
-            f"static const {short} PAISLEY_OUT[PAISLEY_POINTS][2] = {{" +
-            ", ".join("{%d, %d}" % tuple(round(v * 256) for v in p.normal(a, 0.72)) for a in along) + "};",
-            f"static const {short} PAISLEY_RING[PAISLEY_LACE][2] = {{" +
-            rows(p.at(0.05 + 0.9 * (i + 1) / (lace + 1), 1, lace_out) for i in range(lace)) + "};",
-            f"static const {short} PAISLEY_TICK[PAISLEY_TICKS][4] = {{" +
-            ", ".join("{%d, %d, %d, %d}" % tuple(q(v) for k in (0.985, 0.92) for v in p.at(0.05 + 0.9 * i / ticks, k)) for i in range(ticks)) + "};"]
+    out += ["    {" + rows(w.edge(k)) + "}," for _, k in layers]
+    waves = [(n, k) for n, k in layers if n in ("WAVE", "SECOND")]
+    out += ["};", "// Outwards from the two waves' layers, 256 long.", f"static const {short} PAISLEY_OUT[{len(waves)}][PAISLEY_POINTS][2] = {{"]
+    out += ["    {" + ", ".join("{%d, %d}" % (round(p[2] * 256), round(p[3] * 256)) for p in w.edge(k)) + "}," for _, k in waves]
+    out += ["};", f"static const {short} PAISLEY_SCALLOP[PAISLEY_LACE][2] = {{" + rows(w.lace(scallops, arc)) + "};",
+            f"static const {short} PAISLEY_LEAF[PAISLEY_LEAVES][3][2] = {{" + ", ".join("{" + rows(v) + "}" for v in leaves) + "};",
+            f"static const {short} PAISLEY_HEART[2] = {rows([w.spine(0)])}, PAISLEY_HOOK[2] = {rows([w.hook()])};"]
     return "\n".join(out)
 
 
@@ -87,13 +120,13 @@ def wrapped(text, width=118):
     return "\n".join(lines) + "\n"
 
 
-NOTE = "Written by tools/paisley.py (the repository's): the paisley ornament's layers about its middle, in 16ths of a pixel."
+NOTE = "Written by tools/paisley.py (the repository's): a paisley of the left wheel about the wheel's middle, in 16ths of a pixel."
 if __name__ == "__main__":
+    layers = (("EDGE", .99), ("LADDER_OUT", .88), ("LADDER_IN", .78), ("BEADS", .655), ("WAVE", .5), ("SECOND", .36))
     (ROOT / "op-1-field/synths-and-effects/macroosc/paisley.h").write_text(
-        f"// {NOTE}\n#pragma once\n\n" + wrapped(table(110, 89, 27, 54, 8, "short")))
+        f"// {NOTE}\n#pragma once\n\n" + wrapped(table(51, 30, layers, 22, 6, (.62, .24), "short")))
+    layers = (("EDGE", .97), ("BEADS", .77), ("WAVE", .54), ("SECOND", .38))
     (ROOT / "op-1/plugins/macroosc/paisley.h").write_text(
         f"/* {NOTE} */\n#ifndef PAISLEY_H\n#define PAISLEY_H\n#include <stdint.h>\n\n" +
-        wrapped(table(64, 45, 17, 24, 5, "int16_t")).replace("// Outwards from the wave's layer, 256 long.", "/* outwards from the wave's layer, 256 long */") + "#endif\n")
-    p = Paisley(100)
-    xs = [p.at(i / 96, 1)[0] for i in range(4, 93)]
-    print(f"100 px tall, {max(xs) - min(xs):.0f} wide")
+        wrapped(table(36, 16, layers, 14, 3, (.62, .33, 4, 1.4, .2), "int16_t"))
+        .replace("// Outwards from the two waves' layers, 256 long.", "/* outwards from the two waves' layers, 256 long */") + "#endif\n")

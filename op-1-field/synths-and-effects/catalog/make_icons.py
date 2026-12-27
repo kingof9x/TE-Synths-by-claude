@@ -20,7 +20,7 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 # The scene on a 480 x 224 screen: left, top, right, bottom.
 SCENES = {
-    "acidrain": (140, 22, 345, 165), "macroosc": (18, 34, 462, 160), "timestretch": (60, 24, 420, 160),
+    "acidrain": (140, 22, 345, 165), "macroosc": (2, 30, 478, 160), "timestretch": (60, 24, 420, 160),
     "syncdelay": (10, 30, 470, 158), "tapeecho": (0, 28, 470, 158), "spew": (6, 32, 330, 154),
     "808 bass": (120, 28, 360, 165), "808 drums": (15, 28, 465, 165), "drums909": (105, 22, 385, 165), "acid seq": (130, 37, 400, 160),
 }

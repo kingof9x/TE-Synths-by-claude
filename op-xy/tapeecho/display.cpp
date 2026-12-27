@@ -1,11 +1,12 @@
 #include "display.h"
 
-// The tape has got out: the machine at the left whips it over to a heap of coils, as
-// many as Feedback lets you hear repeats of, that never lies still while the tape
-// sounds. Clawd stands on the heap, whirls a loop of it overhead, and is thrown up by
-// each sound that goes in. The sound rides over in the time the echo takes, then runs
-// down one coil a repeat, dimmer each time. Tone sets the tape's shade: dark, open or
-// thin. Nothing moves at rest.
+// Clawd keeps a loop of tape going: out of the machine at the bottom, along the floor, up
+// over Clawd and back in at the top, in as many loops as Feedback lets you hear repeats of.
+// While the tape sounds, each loop grows and shrinks and goes from round to wide to tall
+// by itself, and a sound that comes through blows it open. A sound rides the tape all the
+// way round in the time the echo takes and lights the upper head as it is heard, then goes
+// round again, dimmer each time. Tone sets the tape's shade: dark, open or thin. Nothing
+// moves at rest.
 namespace tapeecho {
 using opxy::i32;
 using opxy::u32;
@@ -18,6 +19,54 @@ inline void display_reset(DisplayState& state) { state.started = 0; }
 static inline i32 swing(i32 angle) {
     const i32 half = angle & 511, arch = half * (512 - half) >> 6;
     return angle & 512 ? -arch : arch;
+}
+
+struct Place { i32 x, y; };                 // Q10 px
+
+// The slack line from Clawd's hand (q 0) to the upper head (q 1024).
+struct Line {
+    Place hand;
+    i32 slack, ripple;                      // px, and the ripple's angle
+    Place at(i32 q) const {
+        const i32 bow = swing(q >> 1);
+        return {hand.x + (s::slot_x + 5 - s::hand_x) * q, hand.y + ((s::in_y * unit - hand.y) >> 5) * q / 32 + slack * bow + swing(q * 2 - ripple) * 3 / 2 * (bow >> 4) / 64};
+    }
+};
+// A loop laid in it: the place on the line it stands on, its half width and half height, and how far its top leans.
+struct Ring {
+    Place foot;
+    i32 q, wide, tall, lean;                // q along the line, Q10 px, Q10 px, Q10
+    Place at(u32 k) const {
+        const i32 rise = s::round_at[k][1] * (tall >> 4) >> 6;
+        return {foot.x - (s::round_at[k][0] * (wide >> 4) >> 6) + ((rise >> 4) * lean >> 6), foot.y - rise};
+    }
+};
+// The arc over Clawd, from the floor to the hand.
+struct Arc {
+    Place to[4];
+    Place at(i32 q) const {                 // q 0 .. 64
+        const i32 u = 64 - q, a = u * u * u >> 6, b = 3 * u * u * q >> 6, c = 3 * u * q * q >> 6, d = q * q * q >> 6;        // together 4096
+        return {(a * (to[0].x >> 6) + b * (to[1].x >> 6) + c * (to[2].x >> 6) + d * (to[3].x >> 6)) >> 6,
+                (a * (to[0].y >> 6) + b * (to[1].y >> 6) + c * (to[2].y >> 6) + d * (to[3].y >> 6)) >> 6};
+    }
+};
+static inline Place mix(const Place& a, const Place& b, i32 part) {     // part 0 .. 256
+    return {a.x + (b.x - a.x) / 256 * part, a.y + (b.y - a.y) / 256 * part};
+}
+
+// A strip of tape drawn as a hair-thin outline, out and back, about a middle (px): the line round it gives it its width.
+template <class Way> static inline void strip(DisplayState& state, Frame& frame, u32 node, i32 mx, i32 my, const Way& way) {
+    auto& path = frame.paths[node];
+    const u32 half = s::points / 2;
+    for (u32 k = 0; k < half; ++k) {
+        const Place p = way(static_cast<i32>(k));
+        const i32 x = clamp(p.x - mx * unit, -63 * unit, 63 * unit), y = clamp(p.y - my * unit, -63 * unit, 63 * unit);
+        path.points[k].x = x - 300;
+        path.points[k].y = y - 500;
+        path.points[s::points - 1 - k].x = x + 300;
+        path.points[s::points - 1 - k].y = y + 500;
+    }
+    path.key = ++state.key ? state.key : ++state.key;
 }
 
 inline void display(DisplayState& state, const opxy::EffectScreenInput& input, Frame& frame) {
@@ -45,8 +94,8 @@ inline void display(DisplayState& state, const opxy::EffectScreenInput& input, F
     const u32 length = time < 0 ? 0 : static_cast<u32>(time) >> 28;
     static const i32 at_120[8] = {64, 96, 128, 192, 256, 384, 512, 1024};
     const i32 every = state.heard.known ? clamp(fxpage::seconds(state.heard.value), 16, 5 * unit) : at_120[length];
-    const u32 rows = 2 + static_cast<u32>((feedback * 3 + 16384) >> 15);      // the heap's coils
-    const u32 shade = tone < 13107 ? 0 : tone > 19660 ? 4 : 2;              // the tape's, and one on the coils' behind it
+    const u32 loops = 1 + static_cast<u32>((feedback * 3 + 16384) >> 15);
+    const u32 shade = tone < 13107 ? 0 : tone > 19660 ? 2 : 1;
 
     // Everything sways by one clock that runs while the tape sounds: 1024 a second.
     if (sounding) state.angle = (state.angle + dt) & 0xffffff;
@@ -56,78 +105,111 @@ inline void display(DisplayState& state, const opxy::EffectScreenInput& input, F
     // The spools: the more feedback, the more has come off the first. They turn in steps of 15 degrees.
     for (u32 k = 0; k < 2; ++k) {
         const i32 x = (s::spool_x[k]) * unit, wound = k ? 560 + feedback * 400 / 32768 : 1000 - feedback * 400 / 32768;
-        place(frame, s::spool + k, x, s::spool_y * unit, wound, shade, Paint::fill_and_stroke);
+        place(frame, s::spool + k, x, s::spool_y * unit, wound, s::wound_shade + shade, Paint::fill_and_stroke);
         place(frame, s::spoke + k, x, s::spool_y * unit, unit, 0, Paint::keep);
         turn(frame, s::spoke + k, rotation(t / 48 % 24 * 150));
     }
-    const bool in = !still && since < 142;
-    for (u32 k = 0; k < 2; ++k) if (in) place(frame, s::flash + k, 0, 0, unit, 0, Paint::keep); else hide(frame, s::flash + k);
-    place(frame, s::haze, s::heap_x * unit, s::haze_y * unit, unit + kick / 128 * 24, 0, Paint::keep);
+    place(frame, s::haze, s::feet_x * unit, s::haze_y * unit, unit + kick / 128 * 24, 0, Paint::keep);
+    if (still || since >= 820) hide(frame, s::ring); else place(frame, s::ring, s::feet_x * unit, s::haze_y * unit, unit / 3 + since * 13 / 10, 0, Paint::keep);
 
-    // The coils: each slides, bobs, breathes and rocks at its own pace. They take turns, half of them a frame.
-    state.turn ^= 1;
-    for (u32 r = 0; r < s::row_count; ++r) {
-        const u32 node = s::row_node[r];
-        if (r >= rows) { hide(frame, node); continue; }
-        if (!fresh && ((r ^ state.turn) & 1) != 0) {                        // its place holds, its shade may change
-            if (frame.nodes[node].x != opxy::draw::hidden_x * unit) { opxy::draw::shade(frame, node, shade + (r == 2 || r == 4), Paint::fill_and_stroke); continue; }
-        }
-        const i32 k = static_cast<i32>(r), way = r & 1 ? 1 : -1;
-        const i32 x = s::heap_x * unit + way * swing(t * 3 / 8 + k * 300) * 14, y = (s::ground - s::lift * k) * unit + swing(t * 5 / 8 + k * 210) * 3 - kick * k * 2;
-        place(frame, node, x, y, unit + swing(t / 2 + k * 370) * 45 / 1024, shade + (r == 2 || r == 4), Paint::fill_and_stroke);
-        turn(frame, node, rotation(way * swing(t * 3 / 4 + k * 140) * 25 / 1024));
-    }
-    // The flight over, whipping, to the top of the heap.
-    const i32 drop = 8 + (5 - static_cast<i32>(rows)) * 6;                  // degrees
-    const auto lean = rotation(drop * 10 + swing(t * 7 / 8) * 45 / 1024 - kick * 50 / 1024);
-    place(frame, s::tape, s::slot_x * unit, s::slot_y * unit, unit, shade, Paint::fill_and_stroke);
-    turn(frame, s::tape, lean);
-
-    // Each sound: over to the heap, then down one coil a repeat.
-    for (u32 h = 0; h < s::bulge_count; ++h) {
-        const i32 age = state.hits.age[h];
-        const u32 pass = static_cast<u32>(age / every);
-        if (age >= fxpage::Hits::far || pass > rows) { hide(frame, s::bulge + h); continue; }
-        const i32 along = (age - static_cast<i32>(pass) * every) * s::steps * 1024 / every, step = along >> 10, part = along & 1023;
-        const u32 row = pass ? rows - pass : 0;
-        const opxy::i16 (*const way)[2] = pass ? s::coil[row] : s::flight;
-        const i32 ax = way[step][0] * 1024 + (way[step + 1][0] - way[step][0]) * part, ay = way[step][1] * 1024 + (way[step + 1][1] - way[step][1]) * part;
-        const auto& on = frame.nodes[pass ? s::row_node[row] : s::tape];
-        const i32 px = ax >> 4, py = ay >> 4;                               // turned and scaled with the tape it runs on
-        const i32 x = on.x + ((px * on.cos - py * on.sin) >> 10) * (on.scale >> 2) / 16, y = on.y + ((px * on.sin + py * on.cos) >> 10) * (on.scale >> 2) / 16;
-        const u32 dim = pass < s::mark_shades ? pass : s::mark_shades - 1;
-        place(frame, s::bulge + h, x, y, unit - static_cast<i32>(dim) * 130, s::mark_shade + dim, Paint::fill_and_stroke);
-        turn(frame, s::bulge + h, rotation(pass && (row & 1) ? 1800 : 0));
-    }
-    // Scraps of tape fly up from the heap on each sound.
-    const i32 feet = (s::ground - s::lift * static_cast<i32>(rows - 1) + 6) * unit;
-    for (u32 k = 0; k < s::scrap_count; ++k) {
-        if (still || since >= 900) { hide(frame, s::scrap + k); continue; }
-        static const i32 aim[4] = {-130, -62, 74, 140};
-        const i32 x = (s::heap_x + (k & 2 ? 48 : -48)) * unit + aim[k] * since * 3 / 4, up = since * (1400 - since) / 512 * 110;
-        place(frame, s::scrap + k, clamp(x, 0, 470 * unit), feet - 20 * unit - up, unit, shade, Paint::fill_and_stroke);
-        turn(frame, s::scrap + k, rotation(since * 4 % 3600 * (k & 1 ? 1 : -1)));
-    }
-
-    // Clawd dances on the heap and is thrown up by each sound; the headphones go along.
+    // Clawd rocks on its feet and is thrown up by each sound; the headphones go along.
     if (sounding) state.lean.to(swing(t * 3 / 8 + 200));
     if (still) state.lean = clawd::Lean(); else state.lean.step(dt);
-    clawd::Pose body = clawd::pose(s::heap_x, 0, state.lean, -1);
-    body.x += swing(t / 4) * 14;
-    const i32 thrown = still || since >= 430 ? 0 : since * (430 - since) * 24 / 45;           // up to 24 px, and down
-    body.y = feet - swing(t * 5 / 8) * 2 - thrown;
+    clawd::Pose body = clawd::pose(s::feet_x, 0, state.lean, -1);
+    const i32 thrown = still || since >= 430 ? 0 : since * (430 - since) * 12 / 45;           // up to 12 px, and down
+    body.y = s::feet_y * unit - thrown;
     const bool blink = !still && since < 266;
-    for (u32 node = s::body; node < s::loop; ++node) {
+    for (u32 node = s::body; node <= s::phones; ++node) {
         const bool open_eye = node >= s::eye_open && node < s::eye_shut, shut_eye = node >= s::eye_shut && node < s::phones;
         if ((open_eye && blink) || (shut_eye && !blink)) { hide(frame, node); continue; }
-        const i32 x = body.x + (open_eye || shut_eye ? state.lean.amount * 3 : 0);
-        place(frame, node, x, body.y, unit, 0, Paint::keep);
+        place(frame, node, body.x + (open_eye || shut_eye ? state.lean.amount * 3 : 0), body.y, unit, 0, Paint::keep);
         turn(frame, node, body.turn);
     }
-    // The loop it whirls overhead, and the glint that runs round it.
-    const i32 loop_y = clamp(body.y - 64 * unit, 54 * unit, 200 * unit), wide = unit + kick / 5;
-    place(frame, s::loop, body.x, loop_y, wide, shade, Paint::fill_and_stroke);
-    turn(frame, s::loop, rotation(swing(t * 3 / 2) * 70 / 1024));
-    place(frame, s::loop + 1, body.x + swing(t * 2 + 256) * 46 * (wide >> 4) / 64, loop_y + swing(t * 2) * 8, unit, 0, Paint::keep);
+
+    // The tape: the arc over Clawd stretches, the line sags and pulls up, and the loops breathe, each at its own pace.
+    const i32 arch = 22 * unit + swing(t * 25 / 128) * 12 + kick * 12, side = 10 * unit + swing(t / 4 + 163) * 9;
+    const Line line = {{s::hand_x * unit, s::hand_y * unit - thrown + swing(t) * 2}, 12 + 9 * swing(t * 9 / 64) / unit, t};
+    const Arc arc = {{{s::floor_end * unit, s::floor_y * unit}, {(s::floor_end + 74) * unit + side * 2, (s::floor_y - 14) * unit - arch},
+                      {(s::hand_x - 8) * unit - side, 112 * unit - thrown - arch}, line.hand}};
+    const i32 share = 65536 * 4 / (static_cast<i32>(loops) * 256 + 141);                       // a loop's part of the line, Q10
+    Ring ring[s::loop_count];
+    for (u32 l = 0; l < loops; ++l) {
+        const i32 k = static_cast<i32>(l), q = (k * 256 + 199) * share >> 8;
+        i32 open = 0;                                                   // a sound that comes through
+        for (u32 h = 0; h < s::mark_count; ++h) {
+            const i32 age = state.hits.age[h];
+            if (age >= 6 * every) continue;
+            const i32 off = (age % every) * 1024 / every - 594 - q * 430 / 1024, near = 110 - (off < 0 ? -off : off);
+            const i32 much = near * 9 >> (age / every < 3 ? age / every : 3);
+            if (near > 0 && much > open) open = much;
+        }
+        const i32 big = 760 + swing(t * 11 / 32 - k * 342) * 5 / 16 + open * 5 / 8 + kick / 5;       // Q10
+        const i32 shape = swing(t * 15 / 64 + k * 391);
+        ring[l].q = q;
+        ring[l].foot = line.at(q);
+        ring[l].wide = clamp(17 * big * ((2048 + shape) >> 4) / 128, 8 * unit, 124 * share * 5 / 8);
+        ring[l].tall = clamp(19 * big * ((2276 - shape) >> 4) / 128, 8 * unit, clamp((ring[l].foot.y - s::top * unit) / 2, 8 * unit, 31 * unit));
+        ring[l].lean = swing(t * 23 / 128 + k * 277) * 5 / 16;
+    }
+    if (fresh || sounding || kick || thrown || loops != state.loops) {
+        strip(state, frame, s::line, s::line_x, s::line_y, [&](i32 k) { return line.at(k * 1024 / 15); });
+        strip(state, frame, s::arc, s::arc_x, s::arc_y, [&](i32 k) { return arc.at(k * 64 / 15); });
+        for (u32 l = 0; l < (fresh ? s::loop_count : loops); ++l) {         // the first frame needs a shape for every one
+            const Ring& one = ring[l < loops ? l : 0];
+            auto& path = frame.paths[s::loop + l];
+            for (u32 k = 0; k < s::points; ++k) {
+                const Place p = one.at(k);
+                path.points[k].x = p.x - one.foot.x;
+                path.points[k].y = p.y - one.foot.y;
+            }
+            path.key = ++state.key ? state.key : ++state.key;
+            place(frame, s::loop + l, one.foot.x, one.foot.y, unit, shade, Paint::stroke);
+        }
+        state.loops = loops;
+    }
+    place(frame, s::line, s::line_x * unit, s::line_y * unit, unit, shade, Paint::stroke);
+    place(frame, s::arc, s::arc_x * unit, s::arc_y * unit, unit, shade, Paint::stroke);
+    place(frame, s::floor, s::slot_x * unit, s::floor_y * unit, unit, shade, Paint::stroke);
+    for (u32 l = 0; l < s::loop_count; ++l) if (l < loops) opxy::draw::shade(frame, s::loop + l, shade, Paint::stroke); else hide(frame, s::loop + l);
+
+    // Each sound on its way: along the floor, over Clawd, then down the line and once round each loop.
+    bool heard = false;
+    for (u32 n = 0; n < 2 * s::mark_count; ++n) {
+        const i32 age = state.hits.age[n >> 1] - (n & 1 ? every / 24 : 0);
+        const u32 pass = age < 0 ? 0 : static_cast<u32>(age / every);
+        if (age < 0 || age >= fxpage::Hits::far || pass > loops) { hide(frame, s::mark + n); continue; }
+        const i32 into = age - static_cast<i32>(pass) * every, along = into * 1024 / every;
+        if (pass && !(n & 1) && into < 142) heard = true;
+        Place p;
+        if (along < 368) {
+            const i32 step = along * s::floor_steps * 256 / 368, k = step >> 8;
+            const Place a = {s::floor_at[k][0] * unit, s::floor_at[k][1] * unit}, b = {s::floor_at[k + 1][0] * unit, s::floor_at[k + 1][1] * unit};
+            p = mix(a, b, step & 255);
+        } else if (along < 594) {
+            p = arc.at((along - 368) * 64 / 226);
+        } else {
+            // the line is as long as two loops: each stretch of it, then the loop at its end
+            const i32 whole = 1024 + static_cast<i32>(loops) * 512;
+            i32 left = (along - 594) * whole / 430, from = 0;
+            p = line.at(1024);
+            for (u32 l = 0; l <= loops; ++l) {
+                const i32 to = l < loops ? ring[l].q : 1024;
+                if (left < to - from) { p = line.at(from + left); break; }
+                left -= to - from;
+                from = to;
+                if (l == loops) break;
+                if (left < 512) {
+                    const u32 k = static_cast<u32>(left) >> 4;
+                    p = mix(ring[l].at(k), ring[l].at((k + 1) % s::points), (left & 15) * 16);
+                    break;
+                }
+                left -= 512;
+            }
+        }
+        const u32 dim = pass < s::mark_shades ? pass : s::mark_shades - 1;
+        place(frame, s::mark + n, p.x, p.y, unit - static_cast<i32>(dim) * 90, s::mark_shade + dim, Paint::fill_and_stroke);
+    }
+    const bool in = !still && since < 142;
+    for (u32 k = 0; k < 3; ++k) if (k < 2 ? in : heard) place(frame, s::flash + k, 0, 0, unit, 0, Paint::keep); else hide(frame, s::flash + k);
 }
 }

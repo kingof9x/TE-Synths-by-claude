@@ -91,10 +91,7 @@ def film(sdk, name, scratch):
 
 def drawn(name, frame):
     """The artwork with one frame's nodes, outlines and texts in it, and no stand-in header."""
-    svg = re.sub(r'<rect width="480" height="38" fill="#000"/>.*(?=</svg>)', "", picture(name, frame["nodes"]))
-    for p, points in enumerate(frame["paths"]):
-        d = "M" + " L".join(f"{x / 1024:.2f},{y / 1024:.2f}" for x, y in points) + " Z"
-        svg = re.sub(r'(<path id="' + name + rf'_node_{p}"[^>]* d=")[^"]*', lambda m: m.group(1) + d, svg)
+    svg = re.sub(r'<rect width="480" height="38" fill="#000"/>.*(?=</svg>)', "", picture(name, frame))
     for t, (x, y, scale, value) in enumerate(frame["texts"]):
         svg = re.sub(r'(<text id="' + name + rf'_text_{t}" transform=")[^"]*("[^>]*>)[^<]*',
                      lambda m: f"{m.group(1)}matrix({scale / 1024:.4f} 0 0 {scale / 1024:.4f} {x / 1024:.2f} {y / 1024:.2f}){m.group(2)}{value}", svg)
@@ -112,7 +109,9 @@ def main():
             for n, frame in enumerate(shot):
                 (scratch / f"{n:04d}.svg").write_text(drawn(name, frame))
             subprocess.run(["node", "-e", SHOOT, str(scratch)], check=True)
-            shots = [Image.open(p).convert("P", palette=Image.ADAPTIVE, colors=32) for p in sorted(scratch.glob("*.png"))]
+            shots = [Image.open(p).convert("RGB") for p in sorted(scratch.glob("*.png"))]
+            inks = shots[len(shots) // 3].quantize(32)              # one palette for all, or still parts flicker and the file grows
+            shots = [shot.quantize(palette=inks, dither=Image.Dither.NONE) for shot in shots]
             shots[0].save(HERE / "pictures" / f"op-xy-{name}.gif", save_all=True, append_images=shots[1:], duration=1000 // FPS, loop=0)
         print(name, len(shot), "frames")
 

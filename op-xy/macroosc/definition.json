@@ -345,11 +345,11 @@
     "display": {
       "stateBytes": 76,
       "stateAlignment": 4,
-      "paths": 4,
-      "points": 64,
-      "nodes": 43,
-      "texts": 17,
-      "palette": 1
+      "paths": 6,
+      "points": 40,
+      "nodes": 51,
+      "texts": 16,
+      "palette": 5
     }
   },
   "savedOrder": {

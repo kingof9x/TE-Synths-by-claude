@@ -1,5 +1,5 @@
 {
-  "about": "Macro Osc (etcetc000/open-xy-core-machines, machines/macroosc at v1.10.0, MIT) for the OP-1 Field: Mutable Instruments Braids' 47 synthesis models with FM, bit and rate reduction and drift, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: model, timbre, color, fm depth on the knobs; fm ratio, bits, rate, drift with shift. Its page is Clawd between two paisley ornaments with the wave running round inside them. Needs the base.",
+  "about": "Macro Osc (etcetc000/open-xy-core-machines, machines/macroosc at v1.10.0, MIT) for the OP-1 Field: Mutable Instruments Braids' 47 synthesis models with FM, bit and rate reduction and drift, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: model, timbre, color, fm depth on the knobs; fm ratio, bits, rate, drift with shift. Its page is Clawd patched to two wheels of paisleys with the wave running round inside them. Needs the base.",
   "name": "macroosc",
   "version": 4,
   "interface": 1,

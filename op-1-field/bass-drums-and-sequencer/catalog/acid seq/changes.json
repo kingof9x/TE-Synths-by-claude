@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 4,
+      "date": "2026-12-27",
+      "items": [
+        "Press the red knob for a new pattern, the grey one for the pattern before it (up to five back), and the blue one to undo your last change (up to five). Ochre turns the page."
+      ]
+    },
+    {
       "version": 3,
       "date": "2026-12-27",
       "items": [

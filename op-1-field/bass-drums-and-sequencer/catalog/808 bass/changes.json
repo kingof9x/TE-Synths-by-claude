@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 2,
+      "date": "2026-12-27",
+      "items": [
+        "Louder and harder: more punch, drive and click to begin with.",
+        "Plays two octaves lower: the lowest F at octave 0 is 44 Hz."
+      ]
+    },
+    {
       "version": 1,
       "date": "2026-12-26",
       "items": [

@@ -1,7 +1,7 @@
 {
-  "about": "Acid Rain (frankoooooooo/acid-rain at 346a0de, MIT) for the OP-1 Field: a TB-303 voice from Robin Schmidt's Open303, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: cutoff, reso, env mod, decay on the knobs; accent, slide, ph, dew with shift. Its page is a smiley under water. Needs the base.",
+  "about": "Acid Rain (frankoooooooo/acid-rain at 346a0de, with v1.0.2's note-start fix, MIT) for the OP-1 Field: a TB-303 voice from Robin Schmidt's Open303, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Eight values: cutoff, reso, env mod, decay on the knobs; accent, slide, ph, dew with shift. Its page is a smiley under water. Needs the base.",
   "name": "acidrain",
-  "version": 3,
+  "version": 4,
   "interface": 1,
   "build": "build_acidrain",
   "sources": [

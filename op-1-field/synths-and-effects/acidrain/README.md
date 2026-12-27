@@ -29,8 +29,8 @@ an accented note strikes lightning.
 
 ## How it is ported
 
-`vendor/` is Acid Rain's DSP as it was made for the OP-XY, changed in one line (its one divide, done by shifts:
-a pack links no division). It runs at the OP-XY's rate, 64 frames at 44.1 kHz a block, and
+`vendor/` is Acid Rain's DSP as it was made for the OP-XY, with v1.0.2's fix for the click at the start of a note
+(commit `39be753`), and changed in one line (its one divide, done by shifts: a pack links no division). It runs at the OP-XY's rate, 64 frames at 44.1 kHz a block, and
 [`common/port.h`](../common/port.h) brings each block up to the OP-1's 128 frames at 88.2 kHz.
 
 Licences: MIT. Acid Rain's [LICENSE](vendor/LICENSE) and Open303's notice ([NOTICE](vendor/NOTICE)).

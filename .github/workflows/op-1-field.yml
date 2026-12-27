@@ -66,7 +66,7 @@ jobs:
           if-no-files-found: error
       - name: The packs in the repository are the ones this build made
         run: |
-          same() { cmp "$1" "$2" && echo "same: $1" || { echo "::error::$1 differs from this build: take the new pack from this run's artifact and commit it"; bad=1; }; }
+          same() { cmp "$1" "$2" && echo "same: $1" || { echo "::error::$1 differs from this build: take the new pack from this run's artifact (or the PACK lines below) and commit it"; echo "PACK-BEGIN $1"; base64 -w 200 "$2"; echo PACK-END; bad=1; }; }
           bad=0
           if [ -d packs ]; then
             for f in packs/*.pack; do same "$f" "out/$(basename "$f")"; done

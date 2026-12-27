@@ -205,6 +205,7 @@ the device code running on a computer.
 | --- | --- |
 | [`op-1-field/synths-and-effects`](op-1-field/synths-and-effects) | acid rain, macro osc, timestretch, sync delay, tape echo, spew, and playloop kit (a drum kit still in progress). Built packs in `packs/` |
 | [`op-1-field/bass-drums-and-sequencer`](op-1-field/bass-drums-and-sequencer) | 808 bass, 808 drums, 909 drums, acid seq, each with its built pack |
+| [`op-1-field/HARDWARE-TESTING.md`](op-1-field/HARDWARE-TESTING.md) | The order to try the packs on a unit, what to watch for, and how to recover |
 | [`op-1`](op-1) | The original OP-1 plugins. Built files and sounds in `dist/` |
 | [`op-xy`](op-xy) | The OP-XY machines |
 | [`docs`](docs) | The [web page](https://kingof9x.github.io/TE-Synths-by-claude/), its pictures and the download zips |

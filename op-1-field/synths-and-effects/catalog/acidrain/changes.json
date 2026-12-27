@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 4,
+      "date": "2026-12-27",
+      "items": [
+        "Fix: notes no longer start with a click at high cutoff, reso and env mod (from Acid Rain v1.0.2)."
+      ]
+    },
+    {
       "version": 3,
       "date": "2026-12-26",
       "items": [

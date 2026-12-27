@@ -85,11 +85,10 @@ def main(path):
     put("")
 
     # drive 0..100: gain after the clipper, so heavy drive is not much louder
-    # than clean. Includes the 0.7 output scale (headroom for the click and the
-    # DC filter's overshoot). Q15.
-    put("// drive 0..100 -> gain after the clipper, Q15 (loudness make-up, with 0.7 output headroom).")
+    # than clean. Hot on purpose: the engine's last soft clip catches the top. Q15.
+    put("// drive 0..100 -> gain after the clipper, Q15 (loudness make-up; a soft clip follows).")
     put("static const unsigned short DRIVE_AFTER[101] = {")
-    vals = [int(round(32767 * 0.7 * (1.0 - 0.45 * i / 100.0))) for i in range(101)]
+    vals = [int(round(32767 * (1.0 - 0.12 * i / 100.0))) for i in range(101)]
     for i in range(0, 101, 12):
         put("    " + ", ".join(str(v) for v in vals[i:i + 12]) + ",")
     put("};")

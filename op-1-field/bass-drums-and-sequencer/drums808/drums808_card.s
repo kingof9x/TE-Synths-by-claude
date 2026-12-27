@@ -17,6 +17,8 @@
  * word in front of it names the mark op1f_drum_engine_1, and a base before 43 leaves the pack out. Nothing reads it.
  * Base 63 (module/build_r6e_card.h, "Base 63: a drum engine that sounds"): a drum engine sounds, so a
  * word behind op1f_drum_engine_1's names the mark op1f_drum_voices_1, and a base before 63 leaves the pack out. Nothing reads it.
+ * Base 65 (module/build_r6e_card.h, "Base 65: more values"): a table has more values, so a word
+ * behind the other marks' names the mark op1f_more_1, and a base before 65 leaves the pack out. Nothing reads it.
  */
 .section .rodata
 .balign 4
@@ -35,16 +37,21 @@ op1f_card_808_drums_drum_engine:
 op1f_card_808_drums_drum_voices:
     .long op1f_drum_voices_1
 .size op1f_card_808_drums_drum_voices, .-op1f_card_808_drums_drum_voices
+.global op1f_card_808_drums_more
+.type op1f_card_808_drums_more, STT_OBJECT
+op1f_card_808_drums_more:
+    .long op1f_more_1
+.size op1f_card_808_drums_more, .-op1f_card_808_drums_more
 .global op1f_card_808_drums
 .type op1f_card_808_drums, STT_OBJECT
 op1f_card_808_drums:
-    .long 0x44524143, 64, 10, 1
+    .long 0x44524143, 64, 10, 2
     .ascii "808 drums"
     .fill 7, 1, 0
     .long drums808_frame
     .long 0
     .long 0
-    .long 0
+    .long drums808_input
     .long 0
     .long 0
     .long op1f_card_808_drums_asks
@@ -53,12 +60,12 @@ op1f_card_808_drums:
 .global op1f_card_808_drums_asks
 .type op1f_card_808_drums_asks, STT_OBJECT
 op1f_card_808_drums_asks:
-    .long 12, 48, op1f_card_808_drums_ask_0
+    .long 12, 56, op1f_card_808_drums_ask_0
 .size op1f_card_808_drums_asks, .-op1f_card_808_drums_asks
 .global op1f_card_808_drums_ask_0
 .type op1f_card_808_drums_ask_0, STT_OBJECT
 op1f_card_808_drums_ask_0:
-    .long 48
+    .long 56
     .ascii "808 drums"
     .fill 7, 1, 0
     .long 3
@@ -68,4 +75,315 @@ op1f_card_808_drums_ask_0:
     .long 4
     .long drums808_render
     .long 0
+    .long 61
+    .long op1f_card_808_drums_ask_0_more
 .size op1f_card_808_drums_ask_0, .-op1f_card_808_drums_ask_0
+.global op1f_card_808_drums_ask_0_more
+.type op1f_card_808_drums_ask_0_more, STT_OBJECT
+op1f_card_808_drums_ask_0_more:
+    .ascii "preset"
+    .fill 10, 1, 0
+    .long 1
+    .long 5
+    .long 1
+    .ascii "kit tune"
+    .fill 8, 1, 0
+    .long -12
+    .long 12
+    .long 0
+    .ascii "kick decay"
+    .fill 6, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "long kick decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "snare decay"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "rim decay"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "snare 2 decay"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "clap decay"
+    .fill 6, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "low tom decay"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "shut hat decay"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "mid tom decay"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "open hat decay"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "high tom decay"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cymbal decay"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "low conga decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cowbell decay"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "mid conga decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "claves decay"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "top conga decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "maracas decay"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "hard kick decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "pedal hat decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "floor tom decay"
+    .fill 1, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "long hat decay"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "clap 2 decay"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cymbal 2 decay"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "kick tone"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "long kick tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "snare tone"
+    .fill 6, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "rim tone"
+    .fill 8, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "snare 2 tone"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "clap tone"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "low tom tone"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "shut hat tone"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "mid tom tone"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "open hat tone"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "high tom tone"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cymbal tone"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "low conga tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cowbell tone"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "mid conga tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "claves tone"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "top conga tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "maracas tone"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "hard kick tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "pedal hat tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "floor tom tone"
+    .fill 2, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "long hat tone"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "clap 2 tone"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cymbal 2 tone"
+    .fill 3, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "kick snap"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "snare snap"
+    .fill 6, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "clap snap"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "rim snap"
+    .fill 8, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "claves snap"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "maracas snap"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "tom snap"
+    .fill 8, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "conga snap"
+    .fill 6, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cowbell snap"
+    .fill 4, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "hat snap"
+    .fill 8, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "cymbal snap"
+    .fill 5, 1, 0
+    .long 0
+    .long 100
+    .long 50
+.size op1f_card_808_drums_ask_0_more, .-op1f_card_808_drums_ask_0_more

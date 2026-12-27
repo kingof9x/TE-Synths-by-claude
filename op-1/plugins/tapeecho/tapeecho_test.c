@@ -64,19 +64,27 @@ int main(int argc, char **argv)
     }
     fx_host_beat.len = 22050 << 14; fx_host_beat.next = 0;
 
-    /* screen: draws inside the 320 x 160 frame at any knob position */
+    /* screen: draws inside the 320 x 160 frame at any knob position, with no more lines than the busiest
+     * screen here (acid rain: 931), while a beat plays */
     SCREEN_tapeecho.init(0);
     static const int16_t states[3][4] = { { 22937, 18390, 11468, 11468 }, { 0, 0, 0, 0 }, { 32767, 32767, 32767, 32767 } };
     static const char *labels[3] = { "defaults", "all knobs min", "all knobs max" };
     for (int s = 0; s < 3; s++) {
         for (int i = 0; i < 4; i++) host_fx_knobs[0][i] = states[s][i];
         FX_tapeecho.init(0);
-        for (int f = 0; f < 30; f++) {
-            pt_fx_run(&FX_tapeecho, 0, host_fx_knobs[0], 11, f % 12 == 0 ? 16000 : 0);
+        int most = 0, inside = 1, drawn = 1;
+        for (int f = 0; f < 700; f++) {                      /* 11 s at 16 ms */
+            pt_fx_run(&FX_tapeecho, 0, host_fx_knobs[0], 11, f % 30 == 0 ? 16000 : 0);
+            pt_frame_start();
             SCREEN_tapeecho.update(0, 16);
+            if (pt_nlines > most) most = pt_nlines;
+            inside &= pt_lines_on_screen();
+            drawn &= pt_nlines > 0;
+            if (argc > 1 && !strcmp(argv[1], "render") && (f == 209 || f == 219 || f == 440)) pt_frame(labels[s]);
         }
-        CHECK(pt_nlines > 0 && pt_lines_on_screen(), "screen (%s): no lines, or lines off the screen", labels[s]);
-        if (argc > 1 && !strcmp(argv[1], "render")) pt_frame(labels[s]);
+        fprintf(stderr, "screen (%s): at most %d lines a frame\n", labels[s], most);
+        CHECK(drawn && inside, "screen (%s): no lines, or lines off the screen", labels[s]);
+        CHECK(most <= 930, "screen (%s): %d lines a frame", labels[s], most);
     }
     static const int16_t wet[8] = { 1000, 15000, 16384, 32767 };
     ft_sends(&FX_tapeecho, &SCREEN_tapeecho, wet, 0, argc > 1 && !strcmp(argv[1], "render"));

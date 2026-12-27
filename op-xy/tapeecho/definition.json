@@ -63,13 +63,13 @@
     "busShift": 11,
     "tailFrames": 8388608,
     "display": {
-      "stateBytes": 60,
+      "stateBytes": 68,
       "stateAlignment": 4,
-      "paths": 0,
-      "points": 0,
-      "nodes": 14,
+      "paths": 6,
+      "points": 32,
+      "nodes": 30,
       "texts": 0,
-      "palette": 7,
+      "palette": 10,
       "audioTransport": 1,
       "audioWords": 4,
       "audioMode": 0

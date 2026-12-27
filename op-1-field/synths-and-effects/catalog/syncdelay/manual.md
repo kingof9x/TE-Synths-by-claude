@@ -2,7 +2,7 @@
 
 Clean repeats in time with the tempo that bounce left and right.
 
-![Clawd claps and a row of small Clawds answers](screen.png)
+![Clawd shouts across a canyon and the wall answers](screen.png)
 
 > Not yet tried on an OP-1 Field: it builds and passes its tests on a computer. Please report what you find.
 
@@ -44,4 +44,4 @@ Hold shift to see them. They work where the whole tape can be heard: on the mast
 
 ## The page
 
-Clawd claps when a sound comes in, and each small Clawd hops when its repeat sounds. They stand as far apart as the time is long, and dimmer with less feedback.
+Clawd stands on a pillar of rock in a canyon at night. When a sound comes in, Clawd shouts, the shout crosses to the left wall, and the wall lights up and answers when the repeat sounds; the next repeat goes to the right wall, each dimmer by the feedback. The walls stand as far apart as the spread.

@@ -1,6 +1,16 @@
 {
   "changes": [
     {
+      "version": 2,
+      "date": "2026-12-27",
+      "items": [
+        "Decay, tone and snap are the kit's own now. They came from the slices of the kit underneath, which made many drums too short or too dull.",
+        "Five kits built in: hold shift and turn blue. Shift and ochre tune the whole kit.",
+        "A new order of the keys, the same on every device, with the cowbell on key 14.",
+        "The page shows all 15 pieces, and Clawd hits the one you play."
+      ]
+    },
+    {
       "version": 1,
       "date": "2026-12-26",
       "items": [

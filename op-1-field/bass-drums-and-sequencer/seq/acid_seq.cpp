@@ -19,11 +19,12 @@
 //   the knobs, only while its page is on the screen:
 //     turn   the four values of the page shown; there are four pages of four (make, feel, play, keys). The four of
 //            "make" (type, density, steps, octaves) are the chosen key's own; the rest are for every key
-//     blue press    generate into the chosen key: new notes, octaves, accents and gates (but the locked parts);
-//                   with shift, into every key
+//     blue press    undo the last change (a knob's turn, a new pattern, a pattern brought back), up to five of them;
+//                   with shift, a new pattern into every key
 //     second press  the next page (with shift, the one before)
-//     third press   new notes and octaves only (but the locked parts)
-//     red press     new rhythm only: gates and accents (but the locked parts)
+//     third press   the chosen key's previous pattern, up to five back; with shift, new notes and octaves only
+//     red press     a new pattern into the chosen key: notes, octaves, accents and gates (but the locked parts); with
+//                   shift, new rhythm only: gates and accents
 //   everything kept in acid.bin, in a folder of its own the computer does not see: the knob values and the
 //     24 keys' patterns (each is four seeds and four values, twenty bytes).
 //
@@ -45,6 +46,7 @@ using namespace acidseq;
 
 enum { KNOBS = 4, PAGES = 4, PRESS0 = 61, CLICK0 = 54, KNOB_BLUE = 0, KNOB_SECOND = 1, KNOB_THIRD = 2, KNOB_RED = 3 };
 enum { FOLDER = 0, ASK = 0, SETTLE_MS = 1000, PERIOD_FRAMES = 256 };
+enum { KEPT = 5 /* changes to undo, and patterns a key goes back to */, TURN_MS = 700 /* a rest this long ends a turn */ };
 enum { FRAME_LEVEL_4 = 40, INPUT_LEVEL_2 = 36, TICK_LEVEL_5 = 32, KEY_LEVEL_5 = 32 };
 enum { PLACES = 128, PLACE_OF_KEY = 53, SOURCES = 2, SYNTH = 0 };
 enum { FILE_MAGIC = 0x51534341u /* "ACSQ" */, FILE_VERSION = 3, FILE_BEFORE = 2 /* density in 16ths, swing late only */, FILE_WORDS = 2 + PARAMS + 1 + KEYS * 5, FILE_BYTES = FILE_WORDS * 4 };
@@ -87,9 +89,8 @@ static struct {
 static volatile u32 mode_now;                         // hold or latch: written by the frame function only
 static volatile u32 page_now;                         // the page shown: written by the frame function only
 static volatile i32 turned[PAGES * KNOBS];            // the knobs' detents, by page: written by `input` only
-static volatile u32 pressed[KNOBS], pressed_back;     // knob presses: written by `input` only
+static volatile u32 pressed[KNOBS], shifted[KNOBS];   // knob presses, and those with shift: written by `input` only
 static volatile u32 auto_asks;                        // tick's asks for a new pattern
-static volatile u32 pressed_all;                      // shift and the blue knob's press: written by `input` only
 static volatile u32 auto_key;                         // the key tick asks the new pattern for
 static volatile i32 playing_step = -1;                // the pattern step last played, for the page
 static volatile i32 playing_key = -1;                 // the key whose pattern plays, for the page
@@ -270,8 +271,7 @@ extern "C" int acid_input(const Op1fInput* e) {
         if (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) {
             u32 k = e->key - PRESS0;
             const bool shift = e->what == (u32)OP1F_DOWN_SHIFT || e->shift;
-            if (k == (u32)KNOB_SECOND && shift) pressed_back = pressed_back + 1u;
-            else if (k == (u32)KNOB_BLUE && shift) pressed_all = pressed_all + 1u;
+            if (shift) shifted[k] = shifted[k] + 1u;
             else pressed[k] = pressed[k] + 1u;
         }
         return 1;
@@ -282,14 +282,22 @@ extern "C" int acid_input(const Op1fInput* e) {
 
 // ---------------------------------------------------------------- the frame function's work
 
+// What undo goes back to: every value and every key, as they were before a change.
+struct Moment { i32 params[PARAMS]; KeyPattern bank[KEYS]; };
+// The patterns a key had before the one it has, the newest last.
+struct Before { KeyPattern was[KEPT]; u32 count; };
+
 static struct {
     u32 started, stood, refusal_said;
     i32 params[PARAMS];
     KeyPattern bank[KEYS];
     Pattern patterns[KEYS];
-    u32 chosen, stale, params_dirty, seen_all;
+    u32 chosen, stale, params_dirty;
     i32 seen_turned[PAGES * KNOBS];
-    u32 seen_pressed[KNOBS], seen_back, seen_auto;
+    u32 seen_pressed[KNOBS], seen_shifted[KNOBS], seen_auto;
+    Moment undo[KEPT];
+    u32 undo_count, turning, turned_at;   // turning: the knob under way (its place + 1): its whole turn is one change
+    Before before[KEYS];
     u32 page, serial, entropy, generated;
     u32 changed_at, unsaved, writes, failed;
     u32 file[FILE_WORDS];
@@ -435,9 +443,70 @@ static void publish() {
     mode_now = (u32)state.params[MODE];
 }
 
-// New seeds for a key's parts that are not locked.
+// Copied field by field, as `copy` above and for its reason.
+static void put_key(KeyPattern& to, const KeyPattern& from) {
+    to.seeds.notes = from.seeds.notes; to.seeds.accents = from.seeds.accents;
+    to.seeds.gates = from.seeds.gates; to.seeds.octaves = from.seeds.octaves;
+    to.type = from.type; to.density = from.density; to.length = from.length; to.range = from.range;
+}
+
+static void put_moment(Moment& to, const Moment& from) {
+    for (u32 i = 0; i < (u32)PARAMS; ++i) to.params[i] = from.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) put_key(to.bank[k], from.bank[k]);
+}
+
+// Before a change: what there is now goes on the undo pile, the oldest of five off it.
+static void remember() {
+    if (state.undo_count == (u32)KEPT) {
+        for (u32 i = 0; i + 1u < (u32)KEPT; ++i) put_moment(state.undo[i], state.undo[i + 1u]);
+        --state.undo_count;
+    }
+    Moment& now = state.undo[state.undo_count++];
+    for (u32 i = 0; i < (u32)PARAMS; ++i) now.params[i] = state.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) put_key(now.bank[k], state.bank[k]);
+}
+
+static bool same_key(const KeyPattern& a, const KeyPattern& b) {
+    return a.seeds.notes == b.seeds.notes && a.seeds.accents == b.seeds.accents && a.seeds.gates == b.seeds.gates &&
+           a.seeds.octaves == b.seeds.octaves && a.type == b.type && a.density == b.density && a.length == b.length &&
+           a.range == b.range;
+}
+
+// The last change taken back. The knobs stay on the key chosen now.
+static bool undo() {
+    if (!state.undo_count) return false;
+    const Moment& was = state.undo[--state.undo_count];
+    for (u32 i = 0; i < (u32)PARAMS; ++i) state.params[i] = was.params[i];
+    for (u32 k = 0; k < (u32)KEYS; ++k) {
+        if (same_key(state.bank[k], was.bank[k])) continue;
+        put_key(state.bank[k], was.bank[k]);
+        state.stale |= 1u << k;
+    }
+    show_key();
+    state.params_dirty = 1;
+    return true;
+}
+
+// The pattern the chosen key had before the one it has.
+static bool previous_pattern() {
+    Before& b = state.before[state.chosen];
+    if (!b.count) return false;
+    remember();
+    put_key(state.bank[state.chosen], b.was[--b.count]);
+    show_key();
+    state.stale |= 1u << state.chosen;
+    return true;
+}
+
+// New seeds for a key's parts that are not locked. The pattern it had is kept, to go back to.
 static void generate(u32 key, u32 parts, u32 ms) {
     if (key >= (u32)KEYS) return;
+    Before& b = state.before[key];
+    if (b.count == (u32)KEPT) {
+        for (u32 i = 0; i + 1u < (u32)KEPT; ++i) put_key(b.was[i], b.was[i + 1u]);
+        --b.count;
+    }
+    put_key(b.was[b.count++], state.bank[key]);
     state.entropy = mix(state.entropy + ms + 0x51ed27u + key * 0x9e3779b9u);
     reseed(state.bank[key].seeds, parts & ~(u32)state.params[LOCK], state.entropy);
     ++state.generated;
@@ -646,10 +715,8 @@ extern "C" void acid_frame(const Op1fFrame* now) {
         defaults();
         load();
         for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) state.seen_turned[i] = turned[i];
-        for (u32 k = 0; k < (u32)KNOBS; ++k) state.seen_pressed[k] = pressed[k];
-        state.seen_back = pressed_back;
+        for (u32 k = 0; k < (u32)KNOBS; ++k) { state.seen_pressed[k] = pressed[k]; state.seen_shifted[k] = shifted[k]; }
         state.seen_auto = auto_asks;
-        state.seen_all = pressed_all;
         state.entropy = mix(now->ms ^ 0xacacu);
         state.stale = (1u << KEYS) - 1u;
         state.params_dirty = 1;
@@ -670,13 +737,17 @@ extern "C" void acid_frame(const Op1fFrame* now) {
     if (chosen < (u32)KEYS && chosen != state.chosen) {
         state.chosen = chosen;
         show_key();
+        state.turning = 0;
     }
+    if (state.turning && now->ms - state.turned_at >= (u32)TURN_MS) state.turning = 0;
     for (u32 i = 0; i < (u32)(PAGES * KNOBS); ++i) {     // the knobs, as far as the limits let them
         i32 t = turned[i], d = t - state.seen_turned[i];
         state.seen_turned[i] = t;
         if (!d) continue;
         i32 v = clamp(state.params[i] + d * (i32)TURN_STEP[i], LIMITS[i].low, LIMITS[i].high);
         if (v == state.params[i]) continue;
+        if (state.turning != i + 1u) { remember(); state.turning = i + 1u; }   // the whole turn is one change
+        state.turned_at = now->ms;
         state.params[i] = v;
         changed = 1;
         if (i < (u32)KEY_PARAMS) {                       // one of the chosen key's own
@@ -687,23 +758,25 @@ extern "C" void acid_frame(const Op1fFrame* now) {
         } else state.params_dirty = 1;
     }
     for (u32 k = 0; k < (u32)KNOBS; ++k) {
-        u32 p = pressed[k];
+        const u32 p = pressed[k];
         if (p == state.seen_pressed[k]) continue;
         state.seen_pressed[k] = p;
-        if (k == (u32)KNOB_BLUE) generate(state.chosen, 15u, now->ms);
+        state.turning = 0;
+        if (k == (u32)KNOB_BLUE) { if (undo()) changed = 1; }
         else if (k == (u32)KNOB_SECOND) state.page = (state.page + 1u) & (PAGES - 1);
-        else if (k == (u32)KNOB_THIRD) generate(state.chosen, LOCK_NOTES | LOCK_OCTAVES, now->ms);
-        else generate(state.chosen, LOCK_GATES | LOCK_ACCENTS, now->ms);
-        changed = 1;
+        else if (k == (u32)KNOB_THIRD) { if (previous_pattern()) changed = 1; }
+        else { remember(); generate(state.chosen, 15u, now->ms); changed = 1; }
     }
-    if (pressed_all != state.seen_all) {                 // shift and the blue knob: a new pattern into every key
-        state.seen_all = pressed_all;
-        for (u32 key = 0; key < (u32)KEYS; ++key) generate(key, 15u, now->ms);
+    for (u32 k = 0; k < (u32)KNOBS; ++k) {               // the same with shift
+        const u32 p = shifted[k];
+        if (p == state.seen_shifted[k]) continue;
+        state.seen_shifted[k] = p;
+        state.turning = 0;
+        if (k == (u32)KNOB_SECOND) { state.page = (state.page + PAGES - 1u) & (PAGES - 1); continue; }
+        remember();
+        if (k == (u32)KNOB_BLUE) for (u32 key = 0; key < (u32)KEYS; ++key) generate(key, 15u, now->ms);
+        else generate(state.chosen, k == (u32)KNOB_THIRD ? LOCK_NOTES | LOCK_OCTAVES : LOCK_GATES | LOCK_ACCENTS, now->ms);
         changed = 1;
-    }
-    if (pressed_back != state.seen_back) {
-        state.seen_back = pressed_back;
-        state.page = (state.page + PAGES - 1u) & (PAGES - 1);
     }
     page_now = state.page;
     if (auto_asks != state.seen_auto) {

@@ -1,12 +1,13 @@
-// Braids, literally. Clawd stands in the middle with a braid of three strands
-// running out each side. Timbre opens the strands, color twists them, fm depth
-// shakes them at the fm ratio, and drift sways them. Bits and rate turn them
-// into steps. A note makes them swing and Clawd hop and lean, one way then the
-// other (clawd_motion.h); nothing moves at rest.
-// The model's code is written large over Clawd.
+// Clawd patched with dotted cables to two wheels of paisleys, after the art printed on the module the sound comes from.
+// The wave runs round inside each paisley: the model gives its turns and its overtone, timbre how high that stands, color
+// how bright a second one is; fm depth shakes it at the fm ratio, drift bends it slowly, bits step its height and rate
+// holds it. The wheels turn against each other while a note sounds, and the cables swing as the wave does. A note sends a
+// light round the lace and out along the cables, swells the waves, and makes Clawd hop and lean, one way then the other
+// (clawd_motion.h); nothing moves at rest.
 //
-// The strands are six outlines (tools/make_panel.py). Reshaping one redraws the
-// whole outline, so while a note sounds only one braid is reshaped a frame.
+// The waves and the cables are six outlines (tools/make_panel.py). Reshaping or turning one redraws the whole of it, so
+// the work goes round in four frames: one wheel turns, then the other's waves and a cable are reshaped, and the same again
+// the other way about.
 #include "display.h"
 #include "fm.h"
 #include "lofi.h"
@@ -105,60 +106,113 @@ inline opxy::i32 wave(opxy::i32 turns_q16) {
 }
 // A Q31 control as Q15, 0..32767.
 inline opxy::i32 knob(opxy::i32 value) { return value < 0 ? 0 : value >> 16; }
-// How wide a caption draws, in 1/32 of its size: narrow letters, wide ones and the rest.
-inline opxy::i32 width(const char* text) {
-  opxy::i32 total = 0;
-  for (; *text; ++text) {
-    const char c = *text;
-    total += c == 'f' || c == 'i' || c == 'j' || c == 'l' || c == 't' || c == '1' || c == '*' ? 9
-           : c == 'm' || c == 'w' ? 26 : 17;
-  }
-  return total;
-}
 // 65536 / n, for stepping a height to whole steps of n px without dividing.
 const unsigned kInverse[13] = {0, 65536, 32768, 21846, 16384, 13108, 10923, 9363, 8192, 7282, 6554, 5958, 5462};
 
-// One braid's three strands, reshaped: `side` 0 is the left one.
-inline void braid(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame, unsigned side) {
+// The wave at a phase (turns, Q16): the model's overtone, as strong as timbre. Q10 of up to 1, and 1.2 more with timbre.
+inline opxy::i32 tone(opxy::i32 phase, unsigned model, opxy::i32 timbre) {
+  return wave(phase) + (wave(phase * static_cast<opxy::i32>(2 + (model & 3))) * (timbre >> 5) * 5 >> 12);
+}
+inline opxy::u32 next_key(DisplayState& state) { return ++state.key ? state.key : ++state.key; }
+// How far a wheel is turned, tenths of a degree 0 to 3599: a turn takes 24 s, and drift makes it waver.
+inline opxy::i32 angle_of(const DisplayState& state, opxy::i32 drift) {
+  const opxy::i32 a = static_cast<opxy::i32>(state.clock % 24576u) * 75 / 512 + (wave(state.sway) * (drift >> 9) >> 10);
+  return a < 0 ? a + 3600 : a >= 3600 ? a - 3600 : a;
+}
+
+// One wheel's two waves, reshaped: `side` 0 is the left wheel, 1 its mirror image.
+inline void waves(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame, unsigned side, unsigned model) {
   namespace s = screen;
-  const opxy::i32 timbre = knob(input.slots()[kTimbreSlot]), color = knob(input.slots()[kColorSlot]);
+  const opxy::i32 timbre = knob(input.slots()[kTimbreSlot]);
   const opxy::i32 depth = knob(input.slots()[kDepthSlot]), drift = knob(input.slots()[kDriftSlot]);
   const opxy::i32 ratio = static_cast<opxy::i32>(RatioQ16FromParameter(input.slots()[kRatioSlot]) >> 6);  // Q10, 0.5 to 8
-  const opxy::i32 amp = 6 + (timbre * 20 >> 15);                    // px
-  const opxy::i32 twists = 1229 + (color * 3482 >> 15);             // turns along the braid, Q10: 1.2 to 4.6
-  const opxy::i32 live = 461 + (state.energy * 563 >> 10);          // a note swings it wider, Q10
-  // Rate holds a height over 1 to 8 points; bits step it by up to 12 px.
-  const unsigned hold = 1 + static_cast<unsigned>((32767 - knob(input.slots()[kRateSlot])) * 7 >> 15);
+  const opxy::i32 live = (1536 + (timbre >> 3)) * (512 + (state.energy >> 1)) >> 10;     // Q10 px; a note swells it
+  const opxy::i32 turns = static_cast<opxy::i32>(3 + model * 4 / kModels);
+  // Rate holds a height over 1 to 6 points; bits step it by up to 5 px.
+  const unsigned hold = 1 + static_cast<unsigned>((32767 - knob(input.slots()[kRateSlot])) * 5 >> 15);
   const unsigned bits = BitsFromParameter(input.slots()[kBitsSlot]);
-  const unsigned step = bits >= 14 ? 0 : 14 - bits;                 // px
-  const opxy::i32 sign = side ? 1 : -1;
-  for (unsigned i = 0; i < 3; ++i) {
-    Frame::path_type& path = frame.paths[s::strand + side * 3 + i];
-    opxy::i32 y = 0;
-    for (unsigned k = 0; k < s::samples; ++k) {
-      if (k % hold == 0) {
-        const opxy::i32 f = static_cast<opxy::i32>(k) * 1024 / static_cast<opxy::i32>(s::samples - 1);  // along the braid, Q10
-        const opxy::i32 shake = depth * wave((f * ratio >> 4) - state.shake) >> 10;      // turns Q16, up to half
-        const opxy::i32 sway = (drift * wave(f * 151 + state.sway) >> 10) * 358 >> 10;   // up to 0.35 turns
-        const opxy::i32 phase = (f * twists >> 4) - state.scroll + shake + sway + static_cast<opxy::i32>(i) * 21845;
-        const opxy::i32 open = f * 6 + 358 > 1024 ? 1024 : f * 6 + 358;                  // the strands leave Clawd together
-        y = wave(phase) * amp;                                                           // Q10 px
-        y = (y >> 4) * open >> 6;
-        y = (y >> 4) * live >> 6;
-        y = (y >> 4) * (1024 - (f * 358 >> 10)) >> 6;
-        y += f * 8;
-        if (step) y = static_cast<opxy::i32>(((y >> 6) + static_cast<opxy::i32>(step) * 8) * static_cast<opxy::i32>(kInverse[step]) >> 20) * static_cast<opxy::i32>(step) * 1024;
-      }
-      // Drawn at half size: out along the top edge, back along the bottom.
-      const opxy::i32 x = sign * (static_cast<opxy::i32>(k) * (s::braid_length * 512) / static_cast<opxy::i32>(s::samples - 1) - s::braid_length * 256);
-      path.points[k].x = x;
-      path.points[k].y = y / 2 - s::strand_half;
-      path.points[2 * s::samples - 1 - k].x = x;
-      path.points[2 * s::samples - 1 - k].y = y / 2 + s::strand_half;
+  const unsigned step = bits >= 10 ? 0 : 10 - bits;                 // half px
+  Frame::path_type& one = frame.paths[s::wave + 2 * side];
+  Frame::path_type& other = frame.paths[s::wave + 2 * side + 1];
+  opxy::i32 height = 0;                                             // Q10 px
+  for (unsigned k = 0; k < s::samples; ++k) {
+    if (k % hold == 0) {
+      const opxy::i32 f = static_cast<opxy::i32>(k) * 1024 / static_cast<opxy::i32>(s::samples - 1);  // along the wave, Q10
+      const opxy::i32 shake = depth * wave((f * ratio >> 4) - state.shake) >> 11;      // turns Q16, up to a quarter
+      const opxy::i32 sway = (drift * wave(f * 151 + state.sway) >> 10) * 358 >> 10;   // up to 0.35 turns
+      height = tone(f * turns * 64 - state.scroll + shake + sway, model, timbre) * live >> 10;
+      height = height * wave(f * 32) >> 10;                         // nothing at the tail's two ends
+      height = opxy::draw::clamp(height, -7168, 7168);
+      if (step) height = static_cast<opxy::i32>(((height >> 4) + static_cast<opxy::i32>(step) * 512) * static_cast<opxy::i32>(kInverse[step]) >> 21) * static_cast<opxy::i32>(step) * 512 - static_cast<opxy::i32>(step) * 8192;
     }
-    path.key = ++state.key ? state.key : ++state.key;
-    opxy::draw::place(frame, s::strand + side * 3 + i, (s::centre_x + sign * (s::braid_reach + s::braid_length / 2)) * opxy::draw::unit,
-                      s::braid_y * opxy::draw::unit, 2 * opxy::draw::unit, 0, opxy::draw::Paint::keep);
+    const opxy::i32 x = s::wave_at[k][0] * 4 + (s::wave_out[k][0] * height >> 8), y = s::wave_at[k][1] * 4 + (s::wave_out[k][1] * height >> 8);
+    one.points[k].x = side ? -x : x;
+    one.points[k].y = y;
+    other.points[k].x = side ? x : -x;
+    other.points[k].y = -y;
+  }
+  one.key = next_key(state);
+  other.key = next_key(state);
+}
+
+// A wheel, turned: every part of it at once, so that none lags behind. The flowers in the heads turn the other way.
+inline void turned(const DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame, unsigned side) {
+  namespace s = screen;
+  using namespace opxy::draw;
+  const opxy::i32 a = angle_of(state, knob(input.slots()[kDriftSlot])), color = knob(input.slots()[kColorSlot]);
+  const opxy::i32 x = (side ? 2 * s::centre_x - s::middle_x : s::middle_x) * unit, y = s::middle_y * unit;
+  const opxy::draw::Turn way = rotation(side && a ? 3600 - a : a), left = rotation(a), back = rotation(side ? a * 3 % 3600 : (3600 - a) * 3 % 3600);
+  const opxy::u32 shade = color < 1000 ? 0 : 1 + static_cast<opxy::u32>(color * (static_cast<opxy::i32>(s::shades) - 1) >> 15);
+  for (unsigned i = 0; i < s::parts; ++i) {
+    const unsigned node = s::rigid + side * s::parts + i;
+    const bool second = i == s::second_part[0] || i == s::second_part[1];
+    if (second && !shade) { hide(frame, node); continue; }
+    place(frame, node, x, y, unit, second ? shade : 0, second ? Paint::stroke : Paint::keep);
+    turn(frame, node, way);
+  }
+  for (unsigned e = 0; e < 2; ++e) {
+    const unsigned node = s::wave + 2 * side + e;
+    place(frame, node, x, y, unit, 0, Paint::keep);
+    turn(frame, node, way);
+    const opxy::i32 hx = (s::heart_x * left.cos - s::heart_y * left.sin) >> 4, hy = (s::heart_x * left.sin + s::heart_y * left.cos) >> 4;
+    const opxy::i32 dx = e ? -hx : hx;
+    place(frame, s::flower + 2 * side + e, x + (side ? -dx : dx), y + (e ? -hy : hy), unit + state.energy / 4, 0, Paint::keep);
+    turn(frame, s::flower + 2 * side + e, back);
+  }
+}
+
+// A cable between a wheel and Clawd's hand, swinging as the wave does.
+inline void cord(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame, unsigned side, unsigned model) {
+  namespace s = screen;
+  const opxy::i32 timbre = knob(input.slots()[kTimbreSlot]), live = (4096 + timbre / 3) * (256 + state.energy * 3 / 4) >> 10;       // Q10 px
+  Frame::path_type& path = frame.paths[s::cord + side];
+  for (unsigned k = 0; k < s::cord_points; ++k) {
+    const opxy::i32 f = static_cast<opxy::i32>(k) * 1024 / static_cast<opxy::i32>(s::cord_points - 1);
+    const opxy::i32 x = s::cord_at[k][0] * 64;
+    const opxy::i32 y = s::cord_at[k][1] * 64 + ((tone(f * 80 - state.scroll * 2, model, timbre) * live >> 10) * wave(f * 32) >> 10);
+    const opxy::i32 on = x - s::cord_x * opxy::draw::unit, top = (78 - s::cord_y) * opxy::draw::unit, low = (s::feet_y + 4 - s::cord_y) * opxy::draw::unit;
+    const opxy::i32 at = opxy::draw::clamp(y - s::cord_y * opxy::draw::unit, top, low);
+    path.points[k].x = path.points[s::samples - 1 - k].x = side ? -on : on;
+    path.points[k].y = at - s::cord_half;
+    path.points[s::samples - 1 - k].y = at + s::cord_half;
+  }
+  path.key = next_key(state);
+  opxy::draw::place(frame, s::cord + side, (side ? 2 * s::centre_x - s::cord_x : s::cord_x) * opxy::draw::unit, s::cord_y * opxy::draw::unit, opxy::draw::unit, 0, opxy::draw::Paint::keep);
+}
+
+// What a note sets off: a light round the lace of both wheels, and one out along each cable.
+inline void struck(const DisplayState& state, Frame& frame, bool still) {
+  namespace s = screen;
+  using namespace opxy::draw;
+  const opxy::i32 t = state.since_note;
+  const bool on = !still && t < 400;
+  for (unsigned side = 0; side < 2; ++side) {
+    if (!on) { hide(frame, s::light + side); hide(frame, s::light + 2 + side); continue; }
+    const unsigned round = (static_cast<unsigned>(t) * 32 / 400 + 26) & 31;
+    const opxy::i32 x = s::middle_x + s::rim[round][0], k = (400 - t) * (static_cast<opxy::i32>(s::cord_points) - 1) / 400;
+    place(frame, s::light + side, (side ? 2 * s::centre_x - x : x) * unit, (s::middle_y + s::rim[round][1]) * unit, unit, 0, Paint::keep);
+    const opxy::i32 along = s::cord_at[k][0] * 64;
+    place(frame, s::light + 2 + side, side ? 2 * s::centre_x * unit - along : along, s::cord_at[k][1] * 64, unit, 0, Paint::keep);
   }
 }
 
@@ -175,12 +229,6 @@ inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Fr
   unsigned index = model < 0 ? 0 : ((static_cast<unsigned>(model) >> 16) * kModels) >> 15;
   namespace s = screen;
   const bool fresh = !state.drawn || state.track != input.track().firmwareIndex();
-  // The model's code, large and centred over Clawd.
-  if (state.model != index + 1 || fresh) {
-    const opxy::i32 x = s::centre_x * opxy::draw::unit - width(models[index].code) * s::name_size * 16;
-    opxy::draw::text(frame, s::name_text, x, s::name_y * opxy::draw::unit, opxy::draw::unit, models[index].code);
-    state.model = index + 1;
-  }
   // The page being edited: page 2 once the first position shows an alternate.
   const unsigned page = input.shown(0) >= 4 ? 1 : 0;
   if (state.page && state.track == input.track().firmwareIndex() && state.page != page + 1 && !input.reducedMotion())
@@ -227,7 +275,7 @@ inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Fr
       opxy::draw::text(frame, values + i, x + kValueX, value_y, scale, value);
     }
   }
-  // A note swings the braids and dips Clawd; the swing dies away in about a second.
+  // A note swells the waves and makes Clawd hop; the swell dies away in about a second.
   const bool still = input.reducedMotion();
   const opxy::i32 dt = fresh ? 0 : opxy::draw::clamp(input.elapsed(), 0, 205);
   const bool held = input.heldNotes() && input.heldNotes().value() > 0;
@@ -252,29 +300,33 @@ inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Fr
     state.sway += dt * 38;     // 1.7 s
     state.clock += static_cast<unsigned>(dt);
   }
-  // The controls that shape the strands, to see a turn of any of them.
-  unsigned controls = 0;
+  // The controls that shape the waves, to see a turn of any of them.
+  unsigned controls = index;
   for (unsigned slot = kTimbreSlot; slot <= kDriftSlot; ++slot)
     controls = controls * 31 + (static_cast<unsigned>(input.slots()[slot]) >> 21);
-  if (fresh || moving || controls != state.controls) state.stale = 3;
+  if (moving || controls != state.controls) state.stale = 4;
   state.controls = controls;
   if (fresh) {
-    braid(state, input, frame, 0);
-    braid(state, input, frame, 1);
+    for (unsigned side = 0; side < 2; ++side) {
+      waves(state, input, frame, side, index);
+      turned(state, input, frame, side);
+      cord(state, input, frame, side, index);
+    }
     state.stale = 0;
   } else if (state.stale) {
-    // One braid a frame, taking turns.
-    unsigned side;
-    if (state.stale == 3) {
-      side = state.turn;
-      state.stale = side ? 1 : 2;   // the other braid is still to do
-      state.turn = 1 - state.turn;
+    // A quarter of the work a frame; four more frames once the last note has gone, so that all of it ends alike.
+    const unsigned side = state.turn >> 1;
+    if (state.turn & 1) {
+      waves(state, input, frame, 1 - side, index);
+      cord(state, input, frame, side, index);
     } else {
-      side = state.stale == 1 ? 0 : 1;
-      state.stale = 0;
+      waves(state, input, frame, side, index);
+      turned(state, input, frame, side);
     }
-    braid(state, input, frame, side);
+    state.turn = (state.turn + 1) & 3;
+    --state.stale;
   }
+  struck(state, frame, still);
   // Clawd: a hop and a lean on the note, happy eyes for half a second after it, a blink now and then while it plays.
   const clawd::Pose body = clawd::pose(s::centre_x, s::feet_y, state.lean, still ? -1 : state.since_note);
   const bool blink = moving && state.clock % 3482 < 133;
@@ -288,10 +340,11 @@ inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Fr
         opxy::draw::hide(frame, eye + k);
         continue;
       }
-      // The eyes look the way Clawd leans: 3 px further across.
-      opxy::draw::place(frame, eye + k, body.x + state.lean.amount * 3, body.y, opxy::draw::unit, 0, opxy::draw::Paint::keep);
+      // The eyes look the way Clawd leans: 2 px further across.
+      opxy::draw::place(frame, eye + k, body.x + state.lean.amount * 2, body.y, opxy::draw::unit, 0, opxy::draw::Paint::keep);
       opxy::draw::turn(frame, eye + k, body.turn);
     }
+  state.model = index + 1;
   state.drawn = 1;
 }
 }  // namespace macroosc

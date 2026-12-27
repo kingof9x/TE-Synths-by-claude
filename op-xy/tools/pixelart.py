@@ -93,8 +93,9 @@ class Panel:
                         f'd="{path_d(points, ox, oy)}" fill="{fill}" stroke="{stroke or fill}" stroke-width="{fmt(width)}"/>')
 
     def palette(self, entries):
-        for i, (colour, width) in enumerate(entries):
-            self.out.append(f'<circle id="{self.prefix}_palette_{i}" cx="640" cy="0" r="1" fill="{colour}" stroke="{colour}" stroke-width="{fmt(width)}"/>')
+        """Each entry a fill and a line's width, and the line's own colour if it isn't the fill's."""
+        for i, (colour, width, *line) in enumerate(entries):
+            self.out.append(f'<circle id="{self.prefix}_palette_{i}" cx="640" cy="0" r="1" fill="{colour}" stroke="{line[0] if line else colour}" stroke-width="{fmt(width)}"/>')
 
     def text(self):
         assert self.nodes == set(range(len(self.nodes))), "node numbers must run from 0 without gaps"

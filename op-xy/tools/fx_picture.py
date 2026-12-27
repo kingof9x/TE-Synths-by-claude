@@ -23,7 +23,7 @@ FPS, SECONDS = 15, 8
 # For each machine: the four control words, the input (C++, from frame n), the tempo and the header's captions.
 MACHINES = {
     "syncdelay": ("length(5), knob(0.6), knob(1), full", "click(n, 22050)", ["time 1/8.", "feedback 60", "spread 99", "dry 99"]),
-    "tapeecho": ("length(5), knob(0.6), knob(0.35), full", "click(n, 22050)", ["time 1/8.", "feedback 60", "tone 35", "dry 99"]),
+    "tapeecho": ("length(5), knob(0.6), knob(0.5), full", "click(n, 22050)", ["time 1/8.", "feedback 60", "tone 50", "dry 99"]),
     "spew": ("knob(0.5), knob(0.55), choice(7, 15), full", "(n < 44100 * 6 ? int((n % 22050 < 11025 ? 22000 : 9000) * (1 - n % 11025 / 11025.0) * (n % 100 < 50 ? 1 : -1)) : 0)", ["chaos 50", "feedback 55", "rate 1/16", "dry 99"]),
 }
 PROGRAM = """
@@ -48,12 +48,20 @@ int main() {
         opxy::ScreenAudio audio = {};
         audio.words = {words, snapshot_words};
         NAME::display(state, opxy::EffectScreenInput(input, false, audio, {}, {}), frame);
-        std::printf("[");
+        std::printf("{\\"nodes\\":[");
         for (u32 i = 0; i < NAME::Frame::node_count; ++i) {
             const auto& node = frame.nodes[i];
             std::printf("%s[%d,%d,%d,%d,%d,%u,%u]", i ? "," : "", node.x, node.y, node.scale, node.cos, node.sin, node.shade, static_cast<unsigned>(node.paint));
         }
-        std::printf("]\\n");
+        std::printf("],\\"paths\\":[");
+#ifdef PATHS
+        for (u32 p = 0; p < NAME::Frame::path_count; ++p) {
+            std::printf("%s[", p ? "," : "");
+            for (u32 i = 0; i < NAME::Frame::point_count; ++i) std::printf("%s[%d,%d]", i ? "," : "", frame.paths[p].points[i].x, frame.paths[p].points[i].y);
+            std::printf("]");
+        }
+#endif
+        std::printf("]}\\n");
     }
 }
 """
@@ -81,7 +89,7 @@ def frames(sdk, name, scratch):
     program.write_text(text.replace("FPS", str(FPS)).replace("SECONDS", str(SECONDS)))
     try:
         binary = scratch / (name + "-film")
-        subprocess.run(["g++", "-std=c++17", "-O2", "-DOPXY_SDK_V2=1", "-DOPXY_PLAYER_FEATURES=0", "-I" + str(sdk / "sdk/include"), "-I" + str(machine / ".opxy/generated"),
+        subprocess.run(["g++", "-std=c++17", "-O2", *(["-DPATHS"] if json.loads((machine / "definition.json").read_text())["resources"]["display"]["paths"] else []), "-DOPXY_SDK_V2=1", "-DOPXY_PLAYER_FEATURES=0", "-I" + str(sdk / "sdk/include"), "-I" + str(machine / ".opxy/generated"),
                         "-I" + str(machine), str(program), "-o", str(binary)], check=True)
         out = subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout
     finally:
@@ -89,11 +97,15 @@ def frames(sdk, name, scratch):
     return [json.loads(line) for line in out.splitlines()]
 
 
-def picture(name, nodes):
+def picture(name, frame):
     """The artwork with its nodes where one frame put them."""
     art = (HERE / name / "panel.svg.fragment").read_text()
-    palette = {int(i): (colour, width) for i, colour, width in
-               re.findall(name + r'_palette_(\d+)" [^>]*fill="([^"]+)"[^>]*stroke-width="([^"]+)"', art)}
+    nodes = frame["nodes"]
+    for p, points in enumerate(frame["paths"]):             # the outlines the page reshapes are its first nodes
+        d = "M" + " L".join(f"{x / 1024:.2f},{y / 1024:.2f}" for x, y in points) + " Z"
+        art = re.sub(r'(<path id="' + name + rf'_node_{p}"[^>]* d=")[^"]*', lambda m: m.group(1) + d, art)
+    palette = {int(i): (colour, line, width) for i, colour, line, width in
+               re.findall(name + r'_palette_(\d+)" [^>]*fill="([^"]+)"[^>]*stroke="([^"]+)"[^>]*stroke-width="([^"]+)"', art)}
 
     def moved(match):
         tag, index = match.group(0), int(match.group(1))
@@ -101,8 +113,8 @@ def picture(name, nodes):
         a, b = scale * cos / 1024 ** 2, scale * sin / 1024 ** 2
         tag = re.sub(r'transform="[^"]*"', f'transform="matrix({a:.4f} {b:.4f} {-b:.4f} {a:.4f} {x / 1024:.2f} {y / 1024:.2f})"', tag)
         if paint and shade in palette:
-            colour, width = palette[shade]
-            tag = re.sub(r'stroke="[^"]*"', f'stroke="{colour}"', tag)
+            colour, line, width = palette[shade]
+            tag = re.sub(r'stroke="[^"]*"', f'stroke="{line}"', tag)
             tag = re.sub(r'stroke-width="[^"]*"', f'stroke-width="{width}"', tag)
             if paint == 2:
                 tag = re.sub(r'fill="[^"]*"', f'fill="{colour}"', tag)
@@ -122,10 +134,12 @@ def main():
         with tempfile.TemporaryDirectory() as folder:
             scratch = pathlib.Path(folder)
             film = frames(sdk, name, scratch)
-            for n, nodes in enumerate(film):
-                (scratch / f"{n:04d}.svg").write_text(picture(name, nodes))
+            for n, frame in enumerate(film):
+                (scratch / f"{n:04d}.svg").write_text(picture(name, frame))
             subprocess.run(["node", "-e", SHOOT, str(scratch)], check=True)
-            shots = [Image.open(p).convert("P", palette=Image.ADAPTIVE, colors=32) for p in sorted(scratch.glob("*.png"))]
+            shots = [Image.open(p).convert("RGB") for p in sorted(scratch.glob("*.png"))]
+            inks = shots[len(shots) // 3].quantize(32)              # one palette for all, or still parts flicker and the file grows
+            shots = [shot.quantize(palette=inks, dither=Image.Dither.NONE) for shot in shots]
             shots[0].save(HERE / "pictures" / f"{name}.gif", save_all=True, append_images=shots[1:], duration=1000 // FPS, loop=0)
             Image.open(scratch / f"{len(film) // 3:04d}.png").save(HERE / "pictures" / f"{name}.png")
         print(name, len(film), "frames")

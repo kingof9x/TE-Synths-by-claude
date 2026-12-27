@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "Louder, by about 9 dB.",
+        "The line \"timestretch sample drop 1\" no longer shows at the top of the screen."
+      ]
+    },
+    {
       "version": 2,
       "date": "2026-12-26",
       "items": [

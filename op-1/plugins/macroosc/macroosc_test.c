@@ -76,6 +76,7 @@ int main(int argc, char **argv)
             for (int b = 0; b < 12; b++) ENGINE_macroosc.render(v, out, states[s]);
         }
         for (int f = 0; f < 30; f++) SCREEN_macroosc.update(0, 16);
+        CHECK(pt_nlines <= 930, "screen (%s): %d lines a frame, more than 930", labels[s], pt_nlines);
         CHECK(pt_nlines > 0 && pt_lines_on_screen(), "screen (%s): no lines, or lines off the screen", labels[s]);
         if (argc > 1 && !strcmp(argv[1], "render")) pt_frame(labels[s]);
     }

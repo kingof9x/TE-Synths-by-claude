@@ -2,7 +2,7 @@
 
 A tape echo in time with the tempo: repeats that darken or thin, a pitch slide when the time changes, and a little wow and flutter.
 
-![Clawd in headphones at a tape machine](screen.png)
+![Clawd feeding loops of tape back into the machine](screen.png)
 
 > Not yet tried on an OP-1 Field: it builds and passes its tests on a computer. Please report what you find.
 
@@ -41,4 +41,4 @@ Hold shift to see them. They work where the whole tape can be heard: on the mast
 
 ## The page
 
-Each sound is a mark on the tape at the record head. It reaches the play head when its repeat sounds. The loop is as long as the time, and tone colours the tape.
+One strand of tape leaves the machine at the bottom, runs along the floor and up over Clawd, who feeds it back in at the top in loops. The loops are alive: each grows and shrinks and goes from round to wide to tall by itself, and a sound that comes through blows it open. Every sound rides the tape all the way round in the time the echo takes and goes back in as its repeat is heard, then round again, dimmer. Time takes Clawd further from the machine, feedback adds loops, and tone colours the tape: dark brown, tan, or thin blue.

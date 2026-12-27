@@ -2,17 +2,18 @@
 // (shift and T1 on a synth sound).
 //
 // The sound is Acid Rain by frankoooooooo (github.com/frankoooooooo/acid-rain at 346a0de, MIT): Robin Schmidt's
-// Open303 in fixed point, with accent and slide lanes, pH corrosion and the rain. Its DSP lies in vendor/ as it was
-// made for the OP-XY, with one change (vendor/engine.cpp: its one divide by shifts, as a pack links no division).
-// It runs at the OP-XY's rate, 64 frames at 44.1 kHz a block, and common/port.h brings each block up to the OP-1's
+// Open303 in fixed point, with pH corrosion. Its DSP lies in vendor/ as our OP-XY machine has it (a square wave, a sub
+// and a drive added, the accent and slide lanes taken out), with one change (vendor/engine.cpp: its one divide by
+// shifts, as a pack links no division). It runs at the OP-XY's rate, 64 frames at 44.1 kHz a block, and common/port.h brings each block up to the OP-1's
 // 128 frames at 88.2 kHz.
 //
-// Values: knobs cutoff, reso, env mod, decay; with shift accent, slide, pH, dew (Acid Rain's own eight, in its
-// order). The unit's own envelope, play mode, effect and LFOs work on it as on any engine; its sounds set the
-// unit's play mode to mono with no portamento, as Acid Rain slides by itself.
+// Values: knobs cutoff, reso, env mod, decay; with shift wave, sub, pH, drive. Accents and slides come from the notes,
+// as our acid seq sends them: a note at velocity 100 or more is accented, and a note begun while the one before is
+// still held slides, in the unit's mono play mode. Its sounds set mono with no portamento, as it slides by itself.
+// The unit's own envelope, effect and LFOs work on it as on any engine.
 //
 // The page: Clawd in the rain under a smiley umbrella. Each note makes it hop and sends a ring out over the water:
-// cutoff sets the rings' spacing, reso how many, decay how long they last. Dew thickens the rain, env mod slants it,
+// cutoff sets the rings' spacing, reso how many, decay how long they last. Drive thickens the rain, env mod slants it,
 // and an accented note strikes lightning.
 #include "build_r6e_card.h"
 #include "port.h"
@@ -28,17 +29,19 @@ extern "C" const Op1fCard op1f_card_acidrain OP1F_NAMED("op1f_card_acidrain");
 extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") __attribute__((weak));
 
 enum { VALUES = 8, FRAMES = 128, HALF = 64, ASK = 0, FRAME_LEVEL_4 = 40, BLOCK_LEVEL_9 = 52 };
-enum { CUTOFF, RESO, ENVMOD, DECAY, ACCENT, SLIDE, PH, DEW };
+enum { CUTOFF, RESO, ENVMOD, DECAY, WAVE, SUB, PH, DRIVE };
+enum { ACCENTED = 100 };                // the velocity an accent begins at, as acid seq sends them
 
 struct VoiceMemory {
     acidrain::Voice voice;
     port::Up2 up;
     u32 owner;
     u32 begun;          // a note began since the voice was handed over
+    u32 held;           // and has not been let go of
     i32 half[HALF];     // the block at 44.1 kHz
 };
 
-// Shared by every voice, as on the OP-XY (README: slide and rain follow one line reliably on one sound).
+// Shared by every voice, as on the OP-XY (README: slides follow one line reliably on one sound).
 static acidrain::Shared shared;
 static u32 calls, ticker_seen;
 
@@ -47,8 +50,7 @@ static volatile u32 notes_count;
 static volatile unsigned char notes_lane[16];
 
 static void to_q31(const int* value, i32* q) {
-    for (u32 i = 0; i < (u32)VALUES; ++i)
-        q[i] = (i == ACCENT || i == SLIDE) ? port::q31_of_choice(value[i]) : port::q31_of(value[i]);
+    for (u32 i = 0; i < (u32)VALUES; ++i) q[i] = port::q31_of(value[i]);
 }
 
 extern "C" void acidrain_render(const Op1fVoiceBlock* now) OP1F_NAMED("acidrain_render");
@@ -64,12 +66,23 @@ extern "C" void acidrain_render(const Op1fVoiceBlock* now) {
         for (u32 i = 0; i < 7; ++i) m->up.history[i] = 0;
         acidrain::initialize(m->voice, shared, owner);
         m->owner = owner;
-        m->begun = 0;
+        m->begun = m->held = 0;
     }
+    u32 step = now->step;
+    if (step > 0x3fffffffu) step = 0x3fffffffu;
     if (now->events & (u32)OP1F_VOICE_BEGINS) {
-        acidrain::start(m->voice, shared, owner);
-        m->begun = 1;
-    }
+        const bool accented = (now->velocity >> 24) >= (int)ACCENTED;
+        // In mono every note comes on one voice: a note that begins with the one before still held slides.
+        if (m->held && !(now->events & (u32)OP1F_VOICE_ENDS)) acidrain::carry(m->voice, shared, owner, step << 1, accented);
+        else {
+            acidrain::start(m->voice, shared, owner);
+            acidrain::ask(m->voice, accented ? acidrain::lane_accent : 0u);
+        }
+        const u32 n = notes_count;
+        notes_lane[n & 15u] = (unsigned char)((accented ? acidrain::lane_accent : 0u) | 128u);
+        notes_count = n + 1u;
+        m->begun = m->held = 1;
+    } else if (now->events & (u32)OP1F_VOICE_ENDS) m->held = 0;
     if (!m->begun) {
         for (u32 k = 0; k < (u32)FRAMES; ++k) out[k] = 0;
         return;
@@ -82,21 +95,18 @@ extern "C" void acidrain_render(const Op1fVoiceBlock* now) {
 
     i32 q[VALUES];
     to_q31(now->values, q);
-    u32 step = now->step;
-    if (step > 0x7fffffffu) step = 0x7fffffffu;
     opxy::u32 pitch[HALF];                                 // (opxy's words: long on the unit, int on a PC)
     for (u32 i = 0; i < (u32)HALF; ++i) pitch[i] = step << 1;   // the same frequency at half the rate
-    const u32 age = m->voice.age;
     acidrain::render(m->voice, shared, owner, m->half, q, pitch);
     if (shared.ticker == owner) ticker_seen = calls;
-    if (age == 0) {
-        const u32 n = notes_count;
-        notes_lane[n & 15u] = (unsigned char)(m->voice.lane | 128u);
-        notes_count = n + 1u;
-    }
     i32 doubled[FRAMES];
     port::up2(m->up, m->half, doubled);
-    for (u32 k = 0; k < (u32)FRAMES; ++k) out[k] = (int)doubled[k];
+    // The engine reaches half scale and the unit's own synths come close to full: twice as loud, held at the ends (the
+    // interpolator goes a little past a peak).
+    for (u32 k = 0; k < (u32)FRAMES; ++k) {
+        const i32 x = doubled[k];
+        out[k] = x > 0x3fffffff ? 0x7fffffff : x < -0x3fffffff ? -0x7fffffff : (int)(x * 2);
+    }
 }
 
 extern "C" void acidrain_reset(unsigned slot, unsigned voice, void* state) OP1F_NAMED("acidrain_reset");
@@ -132,8 +142,7 @@ static int across(const int (&t)[33], int v) {               // v 0 to 32767
     const int i = v >> 10, f = v & 1023;
     return i >= 32 ? t[32] : t[i] + (((t[i + 1] - t[i]) * f) >> 10);
 }
-static const char* const CHOICE[3] = {"off", "on", "auto"};
-static const char* const NAMES[VALUES] = {"cutoff", "reso", "env mod", "decay", "accent", "slide", "ph", "dew"};
+static const char* const NAMES[VALUES] = {"cutoff", "reso", "env mod", "decay", "wave", "sub", "ph", "drive"};
 
 static void value_text(u32 i, int v, screen::Text& t, int& fraction) {
     fraction = v >> 5;
@@ -145,12 +154,11 @@ static void value_text(u32 i, int v, screen::Text& t, int& fraction) {
             break;
         }
         case DECAY: t.fixed((across(DECAY_MS, v) * 3277 + 16384) >> 15, 2).put(" s"); break;   // ms / 10: hundredths of a second
-        case ACCENT: case SLIDE: {
-            const int c = v < 0 ? 0 : v > 2 ? 2 : v;
-            t.put(CHOICE[c]);
-            fraction = c * 512;
+        case WAVE:
+            if (v < 164) t.put("saw");
+            else if (v > 32603) t.put("square");
+            else t.put((v * 100 + 16384) >> 15).put("%");
             break;
-        }
         case PH: t.fixed(20 + ((v * 50) >> 15), 1); break;
         default: t.put((v * 100 + 16384) >> 15).put("%"); break;
     }
@@ -216,10 +224,10 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     Clouds clouds = {(int)((ms * 3u) >> 8) & 0xffff, struck};
     halftone(canvas, 28, 68, clouds);
 
-    // Rain and water, on one grid: dew thickens the rain, env mod slants it.
+    // Rain and water, on one grid: drive thickens the rain, env mod slants it.
     static const unsigned INKS[Field::COLOURS] = {GREY, MID, DIM, LIGHT, BLUE, LIGHT_BLUE};
     field.clear();
-    const int thick = 33 + ((value[DEW] * 146) >> 15);
+    const int thick = 33 + ((value[DRIVE] * 146) >> 15);
     const bool slant = value[ENVMOD] > 16384;
     for (int c = 0; c < 78; ++c)
         for (int r = 0; r < 13; ++r) {

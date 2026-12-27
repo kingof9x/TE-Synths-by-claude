@@ -18,9 +18,11 @@ flutter (6.2 Hz) move the pitch by about 0.3 % at most. The line holds 2.97 s.
 
 ## The screen
 
-Clawd, in headphones, stands at a reel-to-reel. Each sound that goes in is a mark on the tape at the record head; it
-rides to the play head in the time the echo takes, the play head lights as the repeat sounds, and the mark goes round
-again dimmer. Tone sets the tape's shade. The reels turn while the tape still sounds. Nothing moves at rest.
+One strand of tape leaves the machine at the bottom, runs along the floor and up over Clawd, who feeds it back in at
+the top in loops. While the tape sounds, each loop grows and shrinks and goes from round to wide to tall by itself, and
+a sound that comes through blows it open. Each sound rides the tape all the way round in the time the echo takes, lights
+the upper head as it is heard, and goes round again, dimmer each time. More feedback makes more loops. Tone sets the
+tape's shade. Nothing moves at rest.
 
 ## Putting it on an OP-XY
 

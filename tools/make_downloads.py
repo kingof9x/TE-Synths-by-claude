@@ -21,8 +21,8 @@ THINGS = {
     "macroosc": ("macro osc", f"{FIELD}/packs/macroosc.pack", f"{FIELD}/macroosc", "macro_osc", "macroosc", "macroosc"),
     "timestretch": ("timestretch", f"{FIELD}/packs/timestretch.pack", f"{FIELD}/timestretch", "timestretch", "timestretch", "stretch"),
     "bass808": ("808 bass", f"{KITS}/bass808/808 bass.pack", f"{KITS}/bass808", "808_bass", "bass808", "bass808"),
-    "drums808": ("808 drums", f"{KITS}/drums808/808 drums.pack", f"{KITS}/drums808", "808_drums", None, "drums808"),
-    "drums909": ("909 drums", f"{KITS}/drums909/drums909.pack", f"{KITS}/drums909", "909_drums", None, "drums909"),
+    "drums808": ("808 drums", f"{KITS}/drums808/808 drums.pack", f"{KITS}/drums808", "808_drums", "drums808", "drums808"),
+    "drums909": ("909 drums", f"{KITS}/drums909/drums909.pack", f"{KITS}/drums909", "909_drums", "drums909", "drums909"),
     "acidseq": ("acid seq", f"{KITS}/seq/acid seq.pack", f"{KITS}/seq", "acid_seq", None, "acidseq"),
     "syncdelay": ("sync delay", f"{FIELD}/packs/syncdelay.pack", f"{FIELD}/syncdelay", "sync_delay", None, "syncdelay"),
     "tapeecho": ("tape echo", f"{FIELD}/packs/tapeecho.pack", f"{FIELD}/tapeecho", "tape_echo", None, "tapeecho"),
@@ -42,8 +42,11 @@ keep its steps for going back to the stock firmware at hand.
 4. Synths: shift + T1 on a synth sound. Drums: shift + T1 on a drum sound that
    uses the drum sampler. Effects: shift + T3 on a sound, or the master's
    effect on the mixer. acid seq: the synth sequencer list.
+5. The drum kits' presets: hold shift and turn the blue knob on the kit's page.
+   They are also drum sounds here: in disk mode, copy the folders in presets/
+   into the unit's drum folder.
 The effects' track sends need open-field base 71 or later, the drum kits base
-63, timestretch base 39.
+65, timestretch base 39.
 """,
     "og": """For the original OP-1 running the op1r custom firmware (built against op1r 84).
 
@@ -94,7 +97,8 @@ def legal(folder, into):
 def files(device, thing):
     name, pack, notes, plugin, sounds, machine = THINGS[thing]
     if device == "field":
-        return [(ROOT / pack, pathlib.Path(pack).name)] + legal(notes, f"licences/{thing}")
+        have = [(ROOT / pack, pathlib.Path(pack).name)] + legal(notes, f"licences/{thing}")
+        return have + (tree(f"{KITS}/presets/{thing}", f"presets/{thing}") if thing.startswith("drums") else [])
     if device == "og":
         have = [(ROOT / OG / "dist" / f"{plugin}.op1p", f"{plugin}.op1p"),
                 (ROOT / OG / "LICENSE", "LICENSE"), (ROOT / OG / "NOTICE", "NOTICE")]

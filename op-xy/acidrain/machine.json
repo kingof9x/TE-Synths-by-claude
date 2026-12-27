@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "sdk": "1.7",
+  "sdk": "1.47",
   "kind": "synth",
-  "description": "Highly optimized Open303 port: auto accent, gate, slide and octave jump, off or p-locked. pH and dew drive the sound and the rain lane. Melt your face off :)",
+  "description": "Acid Rain's Open303 voice with wave, sub, pH and drive. Play it legato with portamento: loud notes stand out, overlapping notes slide.",
   "presets": "presets",
   "presetDefaults": {
     "amp": {

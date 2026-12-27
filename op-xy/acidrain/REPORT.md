@@ -1,5 +1,9 @@
 # Acid Rain report
 
+> This is the original Acid Rain's report. This copy's sound has changed since (wave, sub and drive, no rain model, see
+> [README.md](README.md)), and it has not been measured on a device. The SDK's host estimate for it, from a cloud
+> computer, is about 26,800 instructions a block, inside the spread given below for the original.
+
 Host measurements at commit time. The machine targets SDK 1.7, checked against open-xy `main` 9ff4c0f (CI) and `staging`.
 Nothing here is a device measurement: hardware CPU and the device checks below
 are still to do.

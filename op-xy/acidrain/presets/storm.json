@@ -20,13 +20,13 @@
         "target": 0
       }
     },
-    "playmode": "mono",
-    "portamento.amount": 0,
+    "playmode": "legato",
+    "portamento.amount": 6554,
     "portamento.type": 0,
     "transpose": 0,
     "tuning.root": 0,
     "tuning.scale": 0,
-    "velocity.sensitivity": 0,
+    "velocity.sensitivity": 24576,
     "volume": 16384,
     "width": 0,
     "params": [
@@ -34,10 +34,10 @@
       28999,
       30998,
       3998,
-      27305,
-      27305,
+      32767,
+      9830,
       3015,
-      32767
+      16384
     ]
   },
   "envelope": {

@@ -14,6 +14,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include "host/more.h"
+
+enum { K_KICK = 0, K_LONG = 1, K_SNARE = 2, K_CLAP = 5, K_CLOSED = 7, K_OPEN = 9, K_CRASH = 11, K_SOFT = 12, K_HARD = 18 };
 
 // What the base would provide to the frame function: stubs.
 extern "C" const Op1fCard op1f_card_drums909 = {};
@@ -29,26 +32,30 @@ static const double SECOND_BLOCKS = 88200.0 / 128.0;
 struct Player {
     unsigned char mem[8][VOICE_BYTES];
     int values[8];
+    int more[64];               // the panel's: the preset, the kit's tune, decay and tone by key, snap by kind
     int out[256];
     Player() { memset(mem, 0, sizeof mem); defaults(); }
     void defaults() {
         values[0] = 0;              // pitch: 0 semitones
-        values[1] = 0x40000000;     // start: middle (decay as designed)
-        values[2] = 0x40000000;     // end: middle (tone as designed)
+        values[1] = 0x31000000;     // start and end: a slice's, which must not matter
+        values[2] = 0x33000000;
         values[3] = 1 << 29;        // play mode: one shot
         values[4] = 0;              // direction
         values[5] = 0x40000000;     // pan: centre
-        values[6] = 0x40000000;     // fade: middle (snap as designed)
+        values[6] = 0;              // fade: none, which must not matter
         values[7] = 0x40000000;     // gain: middle
+        for (int i = 0; i < 64; ++i) more[i] = i == panel::PRESET ? 1 : i == panel::TUNE ? 0 : 50;
     }
     unsigned block(unsigned slot, unsigned voice, unsigned key, int velocity, unsigned events, unsigned step = 1u << 27) {
-        Op1fDrumVoiceBlock b;
-        memset(&b, 0, sizeof b);
-        b.bytes = sizeof b; b.slot = slot; b.voice = voice; b.frames = 128; b.rate = 88200;
+        Op1fDrumVoiceBlockMore whole;
+        memset(&whole, 0, sizeof whole);
+        Op1fDrumVoiceBlock& b = whole.block;
+        whole.more = more; whole.more_count = panel::SNAP + GROUPS;
+        b.bytes = sizeof whole; b.slot = slot; b.voice = voice; b.frames = 128; b.rate = 88200;
         b.out = out; b.values = values; b.step = step; b.velocity = velocity; b.events = events;
         b.state = mem[voice]; b.key = key;
         for (int i = 0; i < 256; ++i) out[i] = 0x5a5a5a5a;    // render must write every word
-        return drums909_render(&b);
+        return drums909_render(&whole.block);
     }
 };
 
@@ -111,7 +118,7 @@ static void test_every_key() {
 
 static void test_accent_brightness() {
     printf("accent: harder snare, hat and clap are brighter (more high end relative to their level):\n");
-    unsigned keys[3] = {4, 13, 8};
+    unsigned keys[3] = {K_SNARE, K_CLOSED, K_CLAP};
     for (int i = 0; i < 3; ++i) {
         Result soft = play(keys[i], 32 << 24), hard = play(keys[i], 127 << 24);
         printf("  %-12s high-end ratio soft %.3f  hard %.3f\n", KIT[keys[i]].name, soft.hf_ratio, hard.hf_ratio);
@@ -122,11 +129,11 @@ static void test_accent_brightness() {
 static void test_kick_pitch_falls() {
     printf("kick: pitch falls from about 200 Hz toward about 50 Hz:\n");
     static double x[88200];
-    unsigned kicks[4] = {0, 1, 2, 3};
+    unsigned kicks[4] = {K_KICK, K_LONG, K_HARD, K_KICK};
     for (int i = 0; i < 4; ++i) {
         memset(x, 0, sizeof x);
         Player noclick;
-        noclick.values[6] = 0;                                    // snap (fade) at zero: no click, the sine alone
+        noclick.more[panel::SNAP + G_KICK] = 0;                   // snap at zero: no click, the sine alone
         play(kicks[i], 127 << 24, x, 88200, &noclick);
         double early = frequency(x, 0.000, 0.012), late = frequency(x, 0.120, 0.300);
         printf("  %-11s first 12 ms ~%5.0f Hz, 120-300 ms ~%4.0f Hz\n", KIT[kicks[i]].name, early, late);
@@ -141,10 +148,10 @@ static int open_hat_life(bool strike_closed, unsigned closed_slot) {
     unsigned events = OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS;
     unsigned events_c = OP1F_VOICE_FRESH;
     for (int b = 0; b < (int)(10 * SECOND_BLOCKS); ++b) {
-        unsigned alive = p.block(0, 0, 15, 100 << 24, events);   // open hat, slot 0, voice 0
+        unsigned alive = p.block(0, 0, K_OPEN, 100 << 24, events);   // open hat, slot 0, voice 0
         events = 0;
         if (strike_closed && b >= 20) {                           // closed hat from block 20, voice 1
-            p.block(closed_slot, 1, 13, 100 << 24, b == 20 ? (events_c | OP1F_VOICE_BEGINS) : 0);
+            p.block(closed_slot, 1, K_CLOSED, 100 << 24, b == 20 ? (events_c | OP1F_VOICE_BEGINS) : 0);
         }
         if (!alive) return b + 1;
     }
@@ -167,7 +174,7 @@ static void test_cut_event() {
     int ended = -1;
     for (int b = 0; b < 400; ++b) {
         unsigned ev = b == 0 ? (OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS) : b == 30 ? OP1F_VOICE_CUT : 0;
-        unsigned alive = p.block(0, 0, 17, 127 << 24, ev);
+        unsigned alive = p.block(0, 0, K_CRASH, 127 << 24, ev);
         if (!alive) { ended = b; break; }
     }
     printf("  cut at block 30, ended at block %d\n", ended);
@@ -218,10 +225,10 @@ static void test_pan_and_gain() {
 }
 
 static void test_settings_move_the_sound() {
-    printf("settings: decay (start) lengthens, tune (pitch) raises the kick:\n");
+    printf("settings: decay lengthens, tune (pitch) raises the kick:\n");
     Player shortp, longp;
-    shortp.values[1] = 0; longp.values[1] = FULL;
-    Result s = play(13, 127 << 24, 0, 0, &shortp), l = play(13, 127 << 24, 0, 0, &longp);
+    for (int i = 0; i < 24; ++i) { shortp.more[panel::DECAY + i] = 0; longp.more[panel::DECAY + i] = 100; }
+    Result s = play(K_CLOSED, 127 << 24, 0, 0, &shortp), l = play(K_CLOSED, 127 << 24, 0, 0, &longp);
     printf("  closed hat: decay min %d blocks, max %d blocks\n", s.blocks, l.blocks);
     CHECK(l.blocks > 2 * s.blocks, "decay setting does not lengthen the hat");
     static double lo[88200], hi[88200];
@@ -253,16 +260,16 @@ static void demo(const char* path) {
     struct Lane { unsigned key; const char* steps; };
     static const Lane lanes[] = {
         {0,  "X...x...x...x...X...x...x...x.x."},  // kick
-        {8,  "....x.......x.......x.......X..."},  // clap
-        {5,  "....x.......x..x....x.......x..x"},  // snare snappy (with the clap)
-        {13, "x.x...x.x.x...x.x.x...x.x.x...x."},  // closed hat
-        {15, "....X.......X.......X.......X.x."},  // open hat (offbeats are spaced so closed hats cut them)
-        {10, "...........................x...."},  // tom low
-        {11, ".........................x......"},  // tom mid
-        {12, ".......................x........"},  // tom high
-        {7,  "..x.......x.......x.......x....."},  // rim
-        {17, "X..............................."},  // crash
-        {19, "........x.......x.......x.......x"}, // ride
+        {5,  "....x.......x.......x.......X..."},  // clap
+        {4,  "....x.......x..x....x.......x..x"},  // snare snappy (with the clap)
+        {7,  "x.x...x.x.x...x.x.x...x.x.x...x."},  // closed hat
+        {9,  "....X.......X.......X.......X.x."},  // open hat (offbeats are spaced so closed hats cut them)
+        {6,  "...........................x...."},  // tom low
+        {8,  ".........................x......"},  // tom mid
+        {10, ".......................x........"},  // tom high
+        {3,  "..x.......x.......x.......x....."},  // rim
+        {11, "X..............................."},  // crash
+        {13, "........x.......x.......x.......x"}, // ride
     };
     const int lanes_n = sizeof lanes / sizeof lanes[0];
     const double bpm = 126.0;
@@ -321,18 +328,35 @@ static void demo(const char* path) {
 static void test_page(const char* path) {
     static Player p;
     int canvas;
+    more_start();
     Op1fFrame f = {40, 0, 1000, 0, 0, 0, 0, &op1f_card_drums909, 0, &canvas};
     drums909_shown(OP1F_PLACE_DRUM + 5, OP1F_SHOWN_UP);
     page_shot(drums909_frame, f, 0);
     CHECK(page_says("strike a key"), "the page asks for a key before the first");
     p.block(5, 0, 0, 100 << 24, OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS);
-    p.block(5, 1, 15, 100 << 24, OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS);
+    p.block(5, 1, K_OPEN, 100 << 24, OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS);
     f.ms += 16;
     page_shot(drums909_frame, f, 0);
-    CHECK(page_says("hat open") && page_says("key 16") && page_says("snap") && page_says("50"), "the page names the hat and its settings");
+    CHECK(page_says("open hat") && page_says("key 10") && page_says("snap") && page_says("50"), "the page names the hat and its settings");
     CHECK(seen.at[P_CROWD] && seen.at[P_LASERS] && !seen.at[P_WALL], "the kick moves the crowd, the hat the lasers");
     f.ms += 50;
     page_shot(drums909_frame, f, path ? (std::string(path) + ".page").c_str() : 0);
+    // The knobs: decay, tone and snap of the last struck key, presets and the kit's tune with shift.
+    const int* m = more_values[5];
+    CHECK(more_turn(drums909_input, 0, 3, false) == 0, "blue alone must stay the drum sampler's own pitch");
+    CHECK(more_turn(drums909_input, 1, 5, false) && more_turn(drums909_input, 2, -4, false) && more_turn(drums909_input, 3, 100, false), "the panel does not take its turns");
+    f.ms += 16; page_shot(drums909_frame, f, 0);
+    CHECK(m[panel::DECAY + K_OPEN] == 60 && m[panel::TONE + K_OPEN] == 42 && m[panel::SNAP + G_HAT] == 100 && m[panel::DECAY] == 50, "the knobs do not set the hat's own values");
+    for (int n = 2; n <= 5; ++n) {
+        more_turn(drums909_input, 0, 1, true);
+        f.ms += 16; f.shift = 1; page_shot(drums909_frame, f, 0);
+        CHECK(m[panel::PRESET] == n && m[panel::TUNE] == PRESETS[n - 1].tune && m[panel::DECAY + K_OPEN] == PRESETS[n - 1].decay[G_HAT] && page_says(PRESETS[n - 1].name), "preset %d does not load", n);
+    }
+    more_turn(drums909_input, 0, -9, true); more_turn(drums909_input, 1, 50, true);
+    f.ms += 16; page_shot(drums909_frame, f, 0);
+    f.shift = 0;
+    CHECK(m[panel::PRESET] == 1 && m[panel::TUNE] == 12 && m[panel::DECAY + K_OPEN] == 50 && !more_refused, "classic and the kit's tune do not come back");
+    more_start();
     for (unsigned k = 0; k < 24; ++k) p.block(5, 2, k, 100 << 24, OP1F_VOICE_BEGINS);     // more than the record holds
     const int worst = page_worst(drums909_frame, f, 200);
     CHECK(worst > 20 && worst <= PAGE_CALLS_MOST, "a picture takes %d paint calls", worst);

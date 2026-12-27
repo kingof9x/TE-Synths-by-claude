@@ -1,8 +1,9 @@
 #include "display.h"
 #include "tables.h"
 
-// Clawd behind a drum kit, a stick in each hand. The piece a key plays lights up
-// and a stick comes down on it; the kick makes Clawd hop. A piece stays lit for as
+// Clawd behind the whole kit, a stick in each hand and a piece for every drum. The
+// piece a key plays lights up, Clawd dashes to it and a stick comes down on that
+// one; the kick makes Clawd hop, and for a clap the sticks knock together. A piece stays lit for as
 // long as its sound rings (its key's decay), an open hat lifts its top plate, and
 // the cymbal swings. Snap sets how many sparks fly off a hit and tone how far.
 // The row of marks is the 24 keys: the last one played is lit, and the one
@@ -61,7 +62,14 @@ inline void display(DisplayState& state, const opxy::KitScreenInput& input, Fram
         state.sparks = static_cast<u32>(snap * 5 >> 15);
         if (state.sparks > s::spark_count) state.sparks = s::spark_count;
         state.spread = 12 + (tone * 18 >> 15);
+        if (!still) state.go = s::strike_go[sound.piece] * unit;
         if (!still) state.lean.to(s::strike_hand[sound.piece] == 0 ? -unit : s::strike_hand[sound.piece] == 1 ? unit : 0);
+    }
+    // Clawd stays where it struck for half a second, then strolls back to the middle.
+    if (still) state.go = 0;
+    else if (state.since_note > second / 2) {
+        const i32 by = dt * 256;
+        state.go = state.go > by ? state.go - by : state.go < -by ? state.go + by : 0;
     }
     const bool hit = !still && state.piece < s::piece_count && state.since_note < swing;
 
@@ -69,6 +77,7 @@ inline void display(DisplayState& state, const opxy::KitScreenInput& input, Fram
     for (u32 piece = 0; piece < s::piece_count; ++piece) {
         const u32 shade = state.ringing[piece] == 0 ? idle : state.struck[piece] < 72 ? hot : lit;
         const u32 node = s::piece_node[piece];
+        if (node >= s::node_count) continue;                             // the clap: Clawd's own sticks
         i32 x = s::piece_x[piece] * unit, y = s::piece_y[piece] * unit, scale = unit;
         if (piece == s::piece_kick && !still && state.struck[piece] < 72) scale = unit + 64;     // the kick's skin jumps
         place(frame, node, x, y, scale, shade, Paint::fill_and_stroke);
@@ -83,8 +92,10 @@ inline void display(DisplayState& state, const opxy::KitScreenInput& input, Fram
     // Clawd hops on the kick and leans toward the side a stick comes down on.
     if (still) state.lean = clawd::Lean(); else state.lean.step(dt);
     const bool kicked = !still && state.piece == s::piece_kick;
-    const clawd::Pose body = clawd::pose(s::centre_x, s::feet_y, state.lean, kicked ? state.since_note : -1);
-    const bool blink = hit && state.piece == s::piece_kick;
+    clawd::Pose body = clawd::pose(s::centre_x, s::feet_y, state.lean, kicked ? state.since_note : -1);
+    body.x += state.go;
+    const bool clap = hit && state.piece == s::piece_clap;
+    const bool blink = clap || (hit && state.piece == s::piece_kick);
     for (u32 node = s::body; node < s::spark; ++node) {
         const bool open_eye = node >= s::eye_open && node < s::eye_shut, shut_eye = node >= s::eye_shut;
         if ((open_eye && blink) || (shut_eye && !blink)) { hide(frame, node); continue; }
@@ -96,9 +107,10 @@ inline void display(DisplayState& state, const opxy::KitScreenInput& input, Fram
     for (u32 hand = 0; hand < 2; ++hand) {
         const i32 x = body.x + (hand ? s::hand_dx : -s::hand_dx) * unit, y = body.y + (s::hand_y - s::feet_y) * unit;
         const bool down = hit && s::strike_hand[state.piece] == hand;
-        place(frame, s::stick + hand, x, y, down ? s::strike_scale[state.piece] : unit, hot, Paint::fill_and_stroke);
+        place(frame, s::stick + hand, x, y, down ? s::strike_scale[state.piece] : clap ? s::clap_scale : unit, hot, Paint::fill_and_stroke);
         const Turn rest = {s::rest_cos[hand], s::rest_sin[hand]}, strike = {s::strike_cos[state.piece < s::piece_count ? state.piece : 0], s::strike_sin[state.piece < s::piece_count ? state.piece : 0]};
-        turn(frame, s::stick + hand, down ? strike : rest);
+        const Turn knock = {s::clap_cos[hand], s::clap_sin[hand]};
+        turn(frame, s::stick + hand, down ? strike : clap ? knock : rest);
     }
 
     // Sparks fly off the hit for a moment.

@@ -4,7 +4,7 @@
     python3 tools/make_presets.py [OUT_DIR]
 
 The same five sounds, by name, ship with each synth on the OP-1 Field and the OP-XY. Where the original OP-1 plugin
-has other controls than the Field pack (acid rain has no dew, macro osc has eight models of its own), the sound is the
+has other controls than the Field pack (acid rain has no separate drive, macro osc has eight models of its own), the sound is the
 nearest one this plugin makes.
 
 The file is the one op1r's own plugins ship (op1r-src synth_sdk/plugins/hollowsaint/presets.py, by Hundekraft and the
@@ -37,12 +37,11 @@ def expo(value, low, high):
     return k(math.log(max(low, min(high, value)) / low) / math.log(high / low))
 
 
-def acid(cutoff, reso, env, decay, accent, slide, ph, octave=0):
+def acid(cutoff, reso, env, decay, wave, sub, ph, octave=0):
     """The Field's positions (0..1; cutoff 220 Hz..5.6 kHz, decay 0.2..2 s, pH 1 = clean) on this plugin's knobs
-    (30 Hz..15 kHz, 40..640 ms, pH word 0 = clean). accent and slide: 0 off, 1 on, 2 auto."""
-    lane = (5461, 16384, 27305)
+    (30 Hz..15 kHz, 40..640 ms, pH word 0 = clean). wave: 0 saw .. 1 square."""
     return ([expo(220 * (5600 / 220) ** cutoff, 30, 15360), k(reso), k(env), expo(200 * 10 ** decay, 40, 640)],
-            [lane[accent], lane[slide], k(1 - ph)], BASS, octave)
+            [k(wave), k(sub), k(1 - ph)], BASS, octave)
 
 
 def macro(model, timbre, color, tone, adsr, octave=0):
@@ -55,6 +54,11 @@ def stretch(start, end, semis, once, reverse, stretching):
             [FULL if once else 0, FULL if reverse else 0, FULL if stretching else 8192], CLIP, 0)
 
 
+def kit(tune, decay, tone, snap):
+    """A drum kit: tune in semitones, the rest 0 to 100. Full sustain and the longest release: the drums end by themselves."""
+    return [k((tune + 12) / 24), k(decay / 100), k(tone / 100), k(snap / 100)], [0, 0, 0], (64, 16320, 32767, 16320), 0
+
+
 def bass(punch, time, decay, drive, tone, click, sub):
     return [k(punch), k(decay), k(drive), k(tone)], [max(1, k(time)), k(click), k(sub)], (64, 16320, 32767, 2000), 0
 
@@ -62,11 +66,11 @@ def bass(punch, time, decay, drive, tone, click, sub):
 # folder in synth/, the plugin's name (the saved type), its sounds
 SOUNDS = [
     ("acidrain", "acid rain", [
-        ("drizzle", acid(0.549, 0.275, 0.275, 0.427, 0, 0, 1.0)),
-        ("bubble", acid(0.153, 0.916, 0.610, 0.214, 1, 0, 0.793)),
-        ("glide", acid(0.336, 0.610, 0.549, 0.366, 0, 1, 0.855)),
-        ("storm", acid(0.275, 0.885, 0.946, 0.122, 2, 2, 0.092)),
-        ("sub drip", acid(0.092, 0.244, 0.366, 0.610, 0, 0, 1.0, octave=-1)),
+        ("drizzle", acid(0.549, 0.275, 0.275, 0.427, 0, 0.3, 1.0)),
+        ("bubble", acid(0.153, 0.916, 0.610, 0.214, 1, 0.1, 0.793)),
+        ("glide", acid(0.336, 0.610, 0.549, 0.366, 0.5, 0.4, 0.855)),
+        ("storm", acid(0.275, 0.885, 0.946, 0.122, 1, 0.3, 0.092)),
+        ("sub drip", acid(0.092, 0.244, 0.366, 0.610, 0, 1, 1.0, octave=-1)),
     ]),
     ("macroosc", "macro osc", [             # this plugin's own eight models, not the Field's 47
         ("swarm", macro("super", 0.61, 0.70, 0.75, PAD)),
@@ -88,6 +92,20 @@ SOUNDS = [
         ("sub only", bass(0.15, 0.20, 0.75, 0.0, 0.30, 0.0, 0.60)),
         ("kick bass", bass(0.90, 0.45, 0.40, 0.30, 0.75, 0.60, 0.0)),
         ("endless", bass(0.30, 0.30, 1.0, 0.15, 0.55, 0.05, 0.30)),
+    ]),
+    ("drums808", "808 drums", [             # the whole kit at once here; the Field and the OP-XY set each kind of drum
+        ("classic", kit(0, 50, 50, 50)),
+        ("boom", kit(-3, 68, 43, 55)),
+        ("tight", kit(1, 31, 57, 66)),
+        ("electro", kit(3, 48, 66, 76)),
+        ("dusty", kit(-1, 40, 29, 36)),
+    ]),
+    ("drums909", "909 drums", [
+        ("classic", kit(0, 50, 50, 50)),
+        ("warehouse", kit(-2, 61, 48, 63)),
+        ("tight", kit(1, 32, 57, 66)),
+        ("rave", kit(3, 53, 66, 78)),
+        ("dub", kit(-4, 55, 31, 36)),
     ]),
 ]
 

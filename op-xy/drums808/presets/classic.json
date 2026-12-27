@@ -1,0 +1,355 @@
+{
+  "engine": {
+    "bendrange": 8191,
+    "highpass": 0,
+    "modulation": {
+      "aftertouch": {
+        "amount": 16384,
+        "target": 0
+      },
+      "modwheel": {
+        "amount": 16384,
+        "target": 0
+      },
+      "pitchbend": {
+        "amount": 16384,
+        "target": 0
+      },
+      "velocity": {
+        "amount": 16384,
+        "target": 0
+      }
+    },
+    "playmode": "poly",
+    "portamento.amount": 0,
+    "portamento.type": 0,
+    "transpose": 0,
+    "tuning.root": 0,
+    "tuning.scale": 0,
+    "velocity.sensitivity": 0,
+    "volume": 16384,
+    "width": 0,
+    "params": [
+      16384,
+      16384,
+      16384,
+      16384,
+      16384,
+      16384,
+      16384,
+      16384
+    ]
+  },
+  "envelope": {
+    "amp": {
+      "attack": 128,
+      "decay": 8192,
+      "release": 32767,
+      "sustain": 32767
+    },
+    "filter": {
+      "attack": 0,
+      "decay": 0,
+      "release": 0,
+      "sustain": 32767
+    }
+  },
+  "fx": {
+    "active": false,
+    "params": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      32767,
+      0,
+      0
+    ],
+    "type": "svf"
+  },
+  "lfo": {
+    "active": false,
+    "params": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "type": "value"
+  },
+  "octave": 0,
+  "platform": "OP-XY",
+  "regions": [
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30728
+      ],
+      "playmode": "oneshot",
+      "hikey": 53
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30744
+      ],
+      "playmode": "oneshot",
+      "hikey": 54
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30760
+      ],
+      "playmode": "oneshot",
+      "hikey": 55
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30776
+      ],
+      "playmode": "oneshot",
+      "hikey": 56
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30792
+      ],
+      "playmode": "oneshot",
+      "hikey": 57
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30808
+      ],
+      "playmode": "oneshot",
+      "hikey": 58
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30824
+      ],
+      "playmode": "oneshot",
+      "hikey": 59
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30840
+      ],
+      "playmode": "oneshot",
+      "hikey": 60
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30856
+      ],
+      "playmode": "oneshot",
+      "hikey": 61
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30872
+      ],
+      "playmode": "oneshot",
+      "hikey": 62
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30888
+      ],
+      "playmode": "oneshot",
+      "hikey": 63
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30904
+      ],
+      "playmode": "oneshot",
+      "hikey": 64
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30920
+      ],
+      "playmode": "oneshot",
+      "hikey": 65
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30936
+      ],
+      "playmode": "oneshot",
+      "hikey": 66
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30952
+      ],
+      "playmode": "oneshot",
+      "hikey": 67
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30968
+      ],
+      "playmode": "oneshot",
+      "hikey": 68
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        30984
+      ],
+      "playmode": "oneshot",
+      "hikey": 69
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31000
+      ],
+      "playmode": "oneshot",
+      "hikey": 70
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31016
+      ],
+      "playmode": "oneshot",
+      "hikey": 71
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31032
+      ],
+      "playmode": "oneshot",
+      "hikey": 72
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31048
+      ],
+      "playmode": "oneshot",
+      "hikey": 73
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31064
+      ],
+      "playmode": "oneshot",
+      "hikey": 74
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31080
+      ],
+      "playmode": "oneshot",
+      "hikey": 75
+    },
+    {
+      "model": "fm slap",
+      "params": [
+        8256,
+        4128,
+        2064,
+        31096
+      ],
+      "playmode": "oneshot",
+      "hikey": 76
+    }
+  ],
+  "version": 4,
+  "type": "drums808"
+}

@@ -1,9 +1,10 @@
-/* "808 bass" for the original OP-1 (op1r plugin): a sine bass in the manner of a long 808 kick played as a note.
+/* "808 bass" for the original OP-1 (op1r plugin): a sine bass in the manner of a long 808 kick played as a note, two
+ * octaves under the key, so the lowest F at octave 0 is 44 Hz.
  * A sine oscillator whose pitch starts high and drops to the played note (the punch), an exponential decay, an
  * optional octave-down sine and a noise click at the start, a soft-clipping drive and a one-pole tone filter.
  *   blue   punch: how far above the note the pitch starts, 0 .. 2 octaves      Shift + turn: punch time, 6 .. 120 ms
  *   green  decay: 0.15 .. 20 s to silence                                      Shift + turn: click
- *   white  drive: 1x .. 8x into a soft clip                                    Shift + turn: sub (octave down)
+ *   white  drive: 1.5x .. 10x into a soft clip                                    Shift + turn: sub (octave down)
  *   red    tone: dark .. open
  * Slides use the OP-1's own portamento (mono or legato play mode): the pitch increments already hold the glide.
  * The firmware's envelope and level come after this engine, as for every synth.
@@ -72,11 +73,11 @@ static void b8_render(void *self, int16_t *out, const int16_t *params)
     const int16_t *sine = op1_sin_tab();
     int32_t depth = (cw_k(params[0]) * 12288) >> 15;                 /* up to +3x the frequency, Q12 */
     int32_t kd = b8_tab(b8_decay, cw_k(params[1]));
-    int32_t drive = 4096 + ((cw_k(params[2]) * 28672) >> 15);        /* 1x .. 8x, Q12 */
+    int32_t drive = 6144 + ((cw_k(params[2]) * 34816) >> 15);        /* 1.5x .. 10x, Q12 */
     int32_t tone = 600 + ((cw_k(params[3]) >> 8) * (cw_k(params[3]) >> 8) >> 1);   /* one-pole coefficient, Q15 */
     int32_t kp = b8_tab(b8_ptime, b8_ptime_word(params));
-    int32_t click = cw_k(params[6]), sub = cw_k(params[7]);
-    int32_t norm = (32768 * 32768) / (32768 + sub + (click >> 1));   /* room for the sub and the click, Q15 */
+    int32_t click = 7000 + ((cw_k(params[6]) * 25767) >> 15), sub = cw_k(params[7]);
+    int32_t norm = (32768 * 32768) / (32768 + sub + (click >> 1));   /* room for the sub and half the click, Q15 */
     int32_t gain = op1_voice_vel_gain(self);
     uint32_t ph = v->ph, ph2 = v->ph2;
     int32_t amp = v->amp, lp = v->lp, penv = v->penv, cenv = v->cenv;
@@ -90,7 +91,7 @@ static void b8_render(void *self, int16_t *out, const int16_t *params)
         const int32_t a15 = (amp >> 15) * norm >> 15;
         const int32_t cl = (click * cenv) >> 15;
         for (int i = 0; i < 16; i++) {
-            uint32_t d = (uint32_t)inc[j * 16 + i];
+            uint32_t d = (uint32_t)inc[j * 16 + i] >> 2;                 /* two octaves under the key */
             if (d > (1u << 28)) d = 1u << 28;
             d = (d >> 12) * (uint32_t)pm;
             ph += d;
@@ -205,7 +206,7 @@ static void b8_screen_update(void *scr, int dt)
         cw_pct(val[0], k[0]);
         int32_t ms = b8_tab(b8_decay_ms, k[1]);
         if (ms < 1000) cw_put(cw_num(val[1], ms), "ms"); else cw_put(cw_tenths(val[1], ms / 100), "s");
-        char *q = cw_put(val[2], "x"); cw_tenths(q, 10 + (k[2] * 70 >> 15));
+        char *q = cw_put(val[2], "x"); cw_tenths(q, 15 + (k[2] * 85 >> 15));
     }
     cw_pct(val[3], k[3]);
     int16_t fill[4] = { k[0], k[1], k[2], k[3] };

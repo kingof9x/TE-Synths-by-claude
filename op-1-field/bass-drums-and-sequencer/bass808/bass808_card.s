@@ -24,7 +24,7 @@ op1f_card_808_bass_level:
 .global op1f_card_808_bass
 .type op1f_card_808_bass, STT_OBJECT
 op1f_card_808_bass:
-    .long 0x44524143, 64, 10, 1
+    .long 0x44524143, 64, 10, 2
     .ascii "808 bass"
     .fill 8, 1, 0
     .long bass808_frame
@@ -59,7 +59,7 @@ op1f_card_808_bass_ask_0:
     .fill 11, 1, 0
     .long 0
     .long 100
-    .long 40
+    .long 55
     .ascii "punch time"
     .fill 6, 1, 0
     .long 0
@@ -74,7 +74,7 @@ op1f_card_808_bass_ask_0:
     .fill 11, 1, 0
     .long 0
     .long 100
-    .long 20
+    .long 45
     .ascii "tone"
     .fill 12, 1, 0
     .long 0
@@ -84,7 +84,7 @@ op1f_card_808_bass_ask_0:
     .fill 11, 1, 0
     .long 0
     .long 100
-    .long 20
+    .long 35
     .ascii "sub"
     .fill 13, 1, 0
     .long 0
@@ -94,7 +94,7 @@ op1f_card_808_bass_ask_0:
     .fill 11, 1, 0
     .long 0
     .long 100
-    .long 80
+    .long 100
     .long 2
     .long op1f_card_808_bass_ask_0_sounds
 .size op1f_card_808_bass_ask_0, .-op1f_card_808_bass_ask_0
@@ -115,7 +115,7 @@ op1f_card_808_bass_ask_0_sounds:
 op1f_card_808_bass_ask_0_sound_0:
     .ascii "{\042op1f_engine\042: \042808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 4000, 4800, 18432, "
     .ascii "26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0, 0]"
-    .ascii ", \042fx_type\042: \042delay\042, \042knobs\042: [11468, 9830, 24575, 1638, 19660, 3277, 0, 27852]"
+    .ascii ", \042fx_type\042: \042delay\042, \042knobs\042: [11468, 9830, 24575, 6554, 19660, 3277, 0, 32767]"
     .ascii ", \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0], \042lfo"
     .ascii "_type\042: \042value\042, \042name\042: \042long boom\042, \042octave\042: 0, \042synth_version\042: 3, \042type\042: \042"
     .ascii "dsynth\042}"
@@ -126,7 +126,7 @@ op1f_card_808_bass_ask_0_sound_1:
     .ascii "{\042op1f_engine\042: \042808 bass\042, \042adsr\042: [64, 16320, 32767, 12288, 10000, 10000, 1843"
     .ascii "2, 20000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0,"
     .ascii " 0], \042fx_type\042: \042delay\042, \042knobs\042: [18022, 8192, 27852, 22937, 14745, 8192, 6553,"
-    .ascii " 26214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0"
+    .ascii " 32767], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0"
     .ascii "], \042lfo_type\042: \042value\042, \042name\042: \042trap slide\042, \042octave\042: 0, \042synth_version\042: 3, \042"
     .ascii "type\042: \042dsynth\042}"
 .size op1f_card_808_bass_ask_0_sound_1, .-op1f_card_808_bass_ask_0_sound_1

@@ -258,10 +258,69 @@ int main() {
             State again;
             std::memset(&again, 0, sizeof again);
             check("a full list is saved whole", full && load(again, bytes, bytes_full) && again.edit_count == edits_most && !std::memcmp(again.edits, s.edits, sizeof s.edits));
-            drop_edits(s, 1);
-            bool gone = s.edit_count == edits_most - 64;
-            for (u32 i = 0; i < s.edit_count; ++i) gone = gone && s.edits[i].key != 1;
-            check("a new line drops its key's written steps", gone);
+            s.chosen = 1;
+            Pattern full_line, line;
+            pattern_for(full_line, s, 1);
+            new_line(s);
+            State fresh;
+            std::memset(&fresh, 0, sizeof fresh);
+            load(fresh, bytes, save(s, bytes, sizeof bytes));
+            check("a new line is saved without its key's written steps", fresh.edit_count == edits_most - 64);
+            undo(s);
+            pattern_for(line, s, 1);
+            check("and undo brings them back", !std::memcmp(&line, &full_line, sizeof line));
+            new_line(s);
+            for (u32 i = 0; i < 64; ++i) write_step(s, 6, i, 100);
+            check("with the list full, written steps of a line that is gone give way", s.edit_count == edits_most && find_edit(s, 6, 63) < s.edit_count);
+        }
+        {   // The encoders' clicks: undo, the page, the line before, a new line.
+            Rig r;
+            r.press(key0 + 2); r.release(key0 + 2);
+            Key made[9];
+            made[0] = r.state.keys[2];
+            for (u32 i = 1; i < 9; ++i) { r.click(3); made[i] = r.state.keys[2]; }
+            bool fresh = true;
+            for (u32 i = 1; i < 9; ++i) fresh = fresh && made[i].seed != made[i - 1].seed;
+            check("encoder 4's click makes a new line in the chosen key", fresh && r.state.keys[3].seed == 0xac1d0000u + 3u * 0x101u);
+            bool back_five = true;
+            for (u32 i = 0; i < 5; ++i) { r.click(2); back_five = back_five && r.state.keys[2].seed == made[7 - i].seed; }
+            check("encoder 3's click goes back through the last five lines", back_five);
+            for (u32 i = 0; i < 5; ++i) r.click(0);
+            check("five undos take the five back again", r.state.keys[2].seed == made[8].seed);
+            r.click(0);
+            check("a sixth has nothing to undo", r.state.keys[2].seed == made[8].seed);
+            r.click(2);
+            check("and the lines before are still there", r.state.keys[2].seed == made[7].seed);
+            r.turn(p_density, 2); r.turn(p_density, 3);
+            r.turn(p_gate, -4);
+            check("two values turned", r.state.keys[2].density == 80 && get(r.state, p_gate) == 80);
+            r.click(0);
+            check("undo: the gate", get(r.state, p_gate) == 100 && r.state.keys[2].density == 80);
+            r.click(0);
+            check("undo: the whole turn of the density", r.state.keys[2].density == 70);
+            // A step written by hand goes with its line and comes back with it.
+            r.shift_plus(); r.turn(0, 5); r.turn(3, r.state.edit ? 1 : 0); r.turn(2, 9); r.shift_plus();
+            Pattern written, seen;
+            pattern_for(written, r.state, 2);
+            r.click(3); r.click(2);
+            pattern_for(seen, r.state, 2);
+            check("the line before comes back with its written steps", !std::memcmp(&seen, &written, sizeof seen));
+            r.click(0); r.click(0);
+            pattern_for(seen, r.state, 2);
+            check("and so it does undone", !std::memcmp(&seen, &written, sizeof seen));
+            r.click(0);
+            check("undo: one written value at a time", r.state.edit_count == 1);
+            r.shift_turn(5, 1);
+            Key all[key_count];
+            std::memcpy(all, r.state.keys, sizeof all);
+            r.shift_minus();
+            u32 changed = 0;
+            for (u32 k = 0; k < key_count; ++k) changed += all[k].seed != r.state.keys[k].seed;
+            r.click(2);
+            const bool one = r.state.keys[2].seed == all[2].seed && r.state.keys[3].seed != all[3].seed;
+            r.click(0); r.click(0);
+            check("a new line in every key: one key goes back alone, undo takes them all back", changed == key_count && one && !std::memcmp(all, r.state.keys, sizeof all));
+            check("no misuse of the firmware by clicks", r.errors == 0);
         }
         {   // A project of version 1: patterns, written steps and settings carry over.
             static u8 v1[974];

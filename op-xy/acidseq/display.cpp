@@ -93,7 +93,7 @@ inline void display(DisplayState& state, const State& player, const opxy::player
 
     // The header.
     const bool shift = controls.isShiftHeld();
-    const u32 row = (input.line() ? 4u : 0u) + (shift ? 8u : 0u);
+    const u32 row = (s.page ? 4u : 0u) + (shift ? 8u : 0u);
     char buffer[40];
     for (u32 i = 0; i < 4; ++i) {
         const i32 x = (sc::text_x + sc::text_step * static_cast<i32>(i)) * unit;
@@ -117,7 +117,7 @@ inline void display(DisplayState& state, const State& player, const opxy::player
         }
         text(frame, 4 + i, x, sc::value_y * unit, unit, buffer);
     }
-    char* end = put(buffer, s.edit ? "edit  key " : shift ? "shift  key " : input.line() ? "play  key " : "make  key ");
+    char* end = put(buffer, s.edit ? "edit  key " : shift ? "shift  key " : s.page ? "play  key " : "make  key ");
     end = put_number(end, static_cast<i32>(chosen) + 1);
     if (run && !here) put_number(put(end, "  plays "), s.key + 1);
     else if (s.edit && s.edit_count >= edits_most) put(end, "  edits full");

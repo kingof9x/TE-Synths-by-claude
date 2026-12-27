@@ -10,6 +10,11 @@ From the lowest key (F) up: kick, long kick, snare, rim shot, bright snare, clap
 open hat, high tom, crash, soft kick, ride, low snare, short rim, ghost snare, short clap, hard kick, pedal hat,
 floor tom, long open hat, ride bell, short crash. Any key can be given any of the 24 sounds.
 
+## Presets
+
+Classic, warehouse, tight, rave and dub: the same five kits as on the OP-1 Field and the original OP-1, in `presets/`. The builder installs
+them beside the init preset.
+
 Each key keeps its own four controls:
 
 | Encoder | Control |

@@ -60,7 +60,7 @@ def main():
         os.makedirs(ex)
         for name in ("drums909.cpp", "drums909_tables.h"):
             shutil.copy(os.path.join(HERE, "src", name), ex)
-        for name in ("screen.h", "clawd.h"):
+        for name in ("screen.h", "clawd.h", "drumpanel.h"):
             shutil.copy(os.path.join(HERE, "..", "common", name), ex)
         shutil.copy(os.path.join(HERE, "recipe.json"), ex)
         py = [sys.executable, "-I"]

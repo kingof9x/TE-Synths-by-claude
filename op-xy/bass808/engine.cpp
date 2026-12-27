@@ -1,4 +1,5 @@
-// 808 Bass: a sine bass in the manner of a long 808 kick played as a note. The
+// 808 Bass: a sine bass in the manner of a long 808 kick played as a note, two
+// octaves under the key. The
 // pitch starts above the note and drops onto it (the punch), the level decays
 // like a drum, and a soft clip and a one-pole filter shape the tone. A click and
 // an octave-down sine can be mixed in. Integers only, no division.
@@ -44,11 +45,11 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output, opxy::Parame
     const i32 depth = q15(controls.punch()) * 12288 >> 15;              // up to 3x more frequency, Q12
     const i32 punch_step = lookup(punch_steps, q15(controls.time()));
     const i32 decay_step = lookup(decay_steps, q15(controls.decay()));
-    const i32 drive = 4096 + (q15(controls.drive()) * 28672 >> 15);     // 1x to 8x, Q12
+    const i32 drive = 6144 + (q15(controls.drive()) * 34816 >> 15);     // 1.5x to 10x, Q12
     const i32 bright = q15(controls.tone()) >> 8;
     i32 tone = 1200 + bright * bright;                                  // the one-pole's coefficient, Q15
     if (tone > 32767) tone = 32767;
-    const i32 click = q15(controls.click()), sub = q15(controls.sub());
+    const i32 click = 5000 + (q15(controls.click()) * 27767 >> 15), sub = q15(controls.sub());
     const i32 floor = q15(controls.hold()) << 15;                       // the level a held note settles at, Q30
     // Room for the sub and the click: 1 / (1 + sub + click / 2), Q15.
     const i32 extra = sub + (click >> 1);
@@ -65,7 +66,7 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output, opxy::Parame
         const i32 level = (amp >> 15) * room >> 15;
         const i32 click_level = click * click_env >> 15;
         for (unsigned i = step * 8; i < step * 8 + 8; ++i) {
-            u32 increment = pitch[i];
+            u32 increment = pitch[i] >> 2;                          // two octaves under the key
             if (increment > (1u << 28)) increment = 1u << 28;
             increment = (increment >> 12) * bend;
             phase += increment;

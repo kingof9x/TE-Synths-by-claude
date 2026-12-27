@@ -10,6 +10,11 @@ From the lowest key (F) up: kick, long kick, snare, rim shot, tight snare, clap,
 open hat, high tom, cymbal, low conga, cowbell, mid conga, claves, high conga, maracas, hard kick, pedal hat,
 floor tom, long open hat, short clap, short cymbal. Any key can be given any of the 24 sounds.
 
+## Presets
+
+Classic, boom, tight, electro and dusty: the same five kits as on the OP-1 Field and the original OP-1, in `presets/`. The builder installs
+them beside the init preset.
+
 Each key keeps its own four controls:
 
 | Encoder | Control |
@@ -24,11 +29,12 @@ than in the OP-1 plugin, where they sat far under the kick.
 
 ## The screen
 
-Clawd sits behind a drum kit with a stick in each hand. The stock four-knob header stays at the top.
+Clawd stands at the whole kit, 15 pieces, with a stick in each hand: kick, snare, rim, clap, hat, three toms, three
+congas, cowbell, claves, maracas and cymbal. Clawd dashes to the piece you play. The stock four-knob header stays at the top.
 
 | What happens | What the screen shows |
 | --- | --- |
-| A key plays | Its piece of the kit lights up, white as it is struck, and a stick comes down on it |
+| A key plays | Its piece of the kit lights up, white as it is struck, and the stick lands on it. For a clap Clawd knocks the sticks together |
 | Kick | The skin jumps and Clawd hops |
 | Open hat | The top plate lifts while it rings |
 | Cymbal | It swings while it rings |

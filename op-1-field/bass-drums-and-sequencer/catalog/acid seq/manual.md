@@ -28,12 +28,12 @@ In hold mode this chooses the key without playing it, so you can change one patt
 
 Press the knobs:
 
-- `blue`: a new pattern in the chosen key
+- `orange`: a new pattern in the chosen key
+- `grey`: the pattern this key had before, up to five back
+- `blue`: undo your last change, up to five back
 - `ochre`: the next page of knobs
-- `grey`: new notes only
-- `orange`: new rhythm only
 
-`shift` and a press of blue fills every key. `shift` and a press of ochre goes back a page.
+With `shift`: orange makes a new rhythm only, grey new notes only, blue a new pattern in every key, and ochre goes back a page.
 
 ## The four pages
 
@@ -75,7 +75,7 @@ From 17 on, each type in a family has its own rhythm. Density 50 % plays just th
 
 ## With acid rain
 
-Set acid rain's accent and slide to auto. Accented steps are sent at velocity 100 or more, and a slide is a note that overlaps the next.
+Nothing to set. Accented steps are sent at velocity 100 or more, which acid rain accents, and a slide is a note that overlaps the next, which acid rain glides into. Use one of its mono sounds.
 
 ## The page
 

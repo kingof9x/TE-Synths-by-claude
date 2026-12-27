@@ -54,6 +54,11 @@ def stretch(start, end, semis, once, reverse, stretching):
             [FULL if once else 0, FULL if reverse else 0, FULL if stretching else 8192], CLIP, 0)
 
 
+def kit(tune, decay, tone, snap):
+    """A drum kit: tune in semitones, the rest 0 to 100. Full sustain and the longest release: the drums end by themselves."""
+    return [k((tune + 12) / 24), k(decay / 100), k(tone / 100), k(snap / 100)], [0, 0, 0], (64, 16320, 32767, 16320), 0
+
+
 def bass(punch, time, decay, drive, tone, click, sub):
     return [k(punch), k(decay), k(drive), k(tone)], [max(1, k(time)), k(click), k(sub)], (64, 16320, 32767, 2000), 0
 
@@ -87,6 +92,20 @@ SOUNDS = [
         ("sub only", bass(0.15, 0.20, 0.75, 0.0, 0.30, 0.0, 0.60)),
         ("kick bass", bass(0.90, 0.45, 0.40, 0.30, 0.75, 0.60, 0.0)),
         ("endless", bass(0.30, 0.30, 1.0, 0.15, 0.55, 0.05, 0.30)),
+    ]),
+    ("drums808", "808 drums", [             # the whole kit at once here; the Field and the OP-XY set each kind of drum
+        ("classic", kit(0, 50, 50, 50)),
+        ("boom", kit(-3, 68, 43, 55)),
+        ("tight", kit(1, 31, 57, 66)),
+        ("electro", kit(3, 48, 66, 76)),
+        ("dusty", kit(-1, 40, 29, 36)),
+    ]),
+    ("drums909", "909 drums", [
+        ("classic", kit(0, 50, 50, 50)),
+        ("warehouse", kit(-2, 61, 48, 63)),
+        ("tight", kit(1, 32, 57, 66)),
+        ("rave", kit(3, 53, 66, 78)),
+        ("dub", kit(-4, 55, 31, 36)),
     ]),
 ]
 

@@ -14,6 +14,7 @@ struct DisplayState {
     opxy::u32 open;                             // the hat's last hit was an open one
     opxy::u32 sparks;                           // how many fly off the last hit
     opxy::i32 spread;                           // and how far, px
+    opxy::i32 go;                               // Q10 px Clawd stands from the middle of the kit
     clawd::Lean lean;
 };
 }

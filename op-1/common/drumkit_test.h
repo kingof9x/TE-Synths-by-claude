@@ -16,7 +16,10 @@ static int dkt_run_voice(int vi, const int16_t *k, int blocks)
     return peak;
 }
 
-static int dkt_run(int argc, char **argv, const char *const labels[4], const int keys[4])
+#ifndef DKT_SHOTS
+#define DKT_SHOTS 4                     /* how many screens are drawn, the last with every knob at its top */
+#endif
+static int dkt_run(int argc, char **argv, const char *const *labels, const int *keys)
 {
     pt_init();
     int16_t k[8] = { 16384, 16384, 16384, 16384 };
@@ -67,8 +70,8 @@ static int dkt_run(int argc, char **argv, const char *const labels[4], const int
 
     /* screen */
     SCREEN.init(0);
-    for (int s = 0; s < 4; s++) {
-        for (int i = 0; i < 4; i++) host_knobs[0][i] = s == 3 ? 32767 : 16384;
+    for (int s = 0; s < DKT_SHOTS; s++) {
+        for (int i = 0; i < 4; i++) host_knobs[0][i] = s == DKT_SHOTS - 1 ? 32767 : 16384;
         dkt_hit(0, 53 + keys[s], host_knobs[0]);
         dkt_run_voice(0, host_knobs[0], 3);
         for (int f = 0; f < 4; f++) SCREEN.update(0, 16);

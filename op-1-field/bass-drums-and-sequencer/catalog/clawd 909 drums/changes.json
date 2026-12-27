@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "version": 2,
+      "date": "2026-12-27",
+      "items": [
+        "New name: clawd 909 drums."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "24 synthesized drums in the 909 manner in the drum engine list, with no samples.",
+        "Each key has its own tune, decay, tone and snap."
+      ]
+    }
+  ]
+}

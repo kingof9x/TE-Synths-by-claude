@@ -29,7 +29,7 @@ extern "C" int op1f_sample_get(const Op1fCard*, unsigned place, Op1fSample* out)
 
 #include "../timestretch.cpp"
 
-extern "C" const Op1fCard op1f_card_timestretch = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_stretch = Op1fCard();
 
 static const double PI = 3.14159265358979;
 
@@ -123,7 +123,7 @@ static void drop(unsigned place) {
     HOST_CHECK(timestretch_input(&down) == 1, "the drop key's down is taken on the page");
     HOST_CHECK(quiet[place] == 1, "the voices fade while the drop is under way");
     HOST_CHECK(timestretch_input(&up) == 1, "the drop key's up asks for the drop");
-    Op1fFrame fr = {40, 1, 100, 0, 0, 0, 0, &op1f_card_timestretch, 0, 0};
+    Op1fFrame fr = {40, 1, 100, 0, 0, 0, 0, &op1f_card_clawd_stretch, 0, 0};
     timestretch_frame(&fr);
     HOST_CHECK(quiet[place] == 0 && drop_ticket == 0, "the drop's answer comes back in a frame");
 }
@@ -229,7 +229,7 @@ int main(int argc, char** argv) {
         timestretch_shown(place, OP1F_SHOWN_UP);
         playhead[0] = 52000;
         heard[0] = heard[0] + 1u;
-        Op1fFrame fr = {40, 1, 1000, 0, 0, (unsigned)(k == 2), 0, &op1f_card_timestretch, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 1000, 0, 0, (unsigned)(k == 2), 0, &op1f_card_clawd_stretch, 0, (void*)1};
         for (int f = 0; f < 9; ++f) {      // the outline is built over a few frames
             host_paint_file = fopen((dir + "/timestretch_" + names[k] + ".page").c_str(), "w");
             timestretch_frame(&fr);
@@ -253,7 +253,7 @@ int main(int argc, char** argv) {
                 host_clip.push_back((seed >> 20) == 7u ? (short)-32768 : (short)((int)(short)(seed >> 16) * swell * 0.6));
             }
             drop(0);
-            Op1fFrame fr = {40, 1, 3000, 0, 0, 0, 0, &op1f_card_timestretch, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 3000, 0, 0, 0, 0, &op1f_card_clawd_stretch, 0, (void*)1};
             timestretch_shown(0, OP1F_SHOWN_UP);
             int pictures = 0;
             for (; pictures < 100 && (pictures == 0 || page.built < 432u); ++pictures) timestretch_frame(&fr);
@@ -275,7 +275,7 @@ int main(int argc, char** argv) {
         }
     }
     {
-        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_timestretch, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_stretch, 0, (void*)1};
         host_check_page(timestretch_frame, fr, 400, 900, "timestretch");
     }
     printf(host_failures ? "%d checks failed\n" : "all checks passed\n", host_failures);

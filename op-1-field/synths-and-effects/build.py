@@ -88,7 +88,7 @@ def build(names):
         card = json.load(open(os.path.join(src, "recipe.json")))["sources"][-1]
         run([sys.executable, "-I", "tools/pack_build.py", "card", "--recipe", recipe, "--out", card + ".new"], OF)
         os.replace(os.path.join(OF, card + ".new"), os.path.join(OF, card))
-        target = os.path.join(OUT, name + ".pack")
+        target = os.path.join(OUT, json.load(open(os.path.join(src, "recipe.json")))["name"] + ".pack")
         if os.path.exists(target):
             os.remove(target)
         laid = overlay(name, os.path.join(OF, "module"))

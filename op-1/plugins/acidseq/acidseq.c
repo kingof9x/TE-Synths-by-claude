@@ -417,7 +417,7 @@ void acidseq_screen_draw(void *r, int m)
     }
     if (steps > AQ_VIEW) q = cw_put(cw_num(cw_put(cw_num(q, view + 1), "-"), view + AQ_VIEW < steps ? view + AQ_VIEW : steps), "  ");
     cw_put(cw_put(cw_put(cw_put(q, "key "), aq_key_name[chosen % 12]), chosen < 12 ? "1 " : "2 "), s->latch ? "latch" : "hold");
-    cw_frame_draw(r, "acid seq", tag, lab[s->page], (const char (*)[16])val, fill);
+    cw_frame_draw(r, "clawd acid seq", tag, lab[s->page], (const char (*)[16])val, fill);
 }
 
 #ifndef OP1_HOST

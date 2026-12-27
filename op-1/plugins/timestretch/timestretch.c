@@ -280,7 +280,7 @@ static void ts_screen_update(void *scr, int dt)
     cw_put(cw_num(val[3], ts_bpm(k[3])), "bpm");
     int16_t fill[4] = { k[0], k[1], k[2], k[3] };
     if (op1_shift_held()) { fill[0] = (int16_t)(ts_once(w) ? 32767 : 0); fill[1] = (int16_t)(ts_reverse(w) ? 32767 : 0); fill[2] = (int16_t)(ts_stretch(w) ? 32767 : 0); }
-    cw_frame_draw(r, "timestretch", len < TS_MIN_SPAN * 2 ? "no sample" : op1_shift_held() ? "shift" : ts_stretch(w) ? "stretch" : "repitch",
+    cw_frame_draw(r, "clawd stretch", len < TS_MIN_SPAN * 2 ? "no sample" : op1_shift_held() ? "shift" : ts_stretch(w) ? "stretch" : "repitch",
                   op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
 }
 

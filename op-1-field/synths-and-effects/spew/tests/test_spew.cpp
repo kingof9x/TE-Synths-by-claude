@@ -5,7 +5,7 @@
 #include "../spew.cpp"
 #include "../../common/host/fxsends.h"
 
-extern "C" const Op1fCard op1f_card_spew = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_spew = Op1fCard();
 static unsigned char memory[STATE_BYTES] __attribute__((aligned(4)));
 static Stereo film_sound;
 
@@ -77,13 +77,13 @@ int main(int argc, char** argv) {
             fx_run(spew_process, memory, part, FX_PERIOD_120, fresh, [](unsigned) { return on; }, [](unsigned, int* v) { for (int i = 0; i < 4; ++i) v[i] = host_values[0][i]; });
         };
         for (int i = 0; i < 4; ++i) host_values[0][i] = start[i];
-        fx_film(spew_frame, &op1f_card_spew, dir + "/spew_film", 100, 1000, [](int k) { play(k); });
+        fx_film(spew_frame, &op1f_card_clawd_spew, dir + "/spew_film", 100, 1000, [](int k) { play(k); });
         for (int e = 0; e < 4; ++e) {                          // paint calls counted over 12 s, every 40 ms
             for (int i = 0; i < 4; ++i) host_values[0][i] = scenes[e][i];
             most = 0; bursts = 0;
             for (int k = 0; k < 300; ++k) {
                 play(k);
-                Op1fFrame fr = {40, (unsigned)k, 5000 + (unsigned)(e * 300 + k) * 40u, 0, 0, 0, 0, &op1f_card_spew, 0, (void*)1};
+                Op1fFrame fr = {40, (unsigned)k, 5000 + (unsigned)(e * 300 + k) * 40u, 0, 0, 0, 0, &op1f_card_clawd_spew, 0, (void*)1};
                 const int before = host_paint_calls;
                 if (e == 2 && k >= 100 && k < 160) host_paint_file = fopen((dir + "/spew_most_" + std::to_string(k) + ".page").c_str(), "w");
                 spew_frame(&fr);
@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
         on = false;                                             // punched out: the mouth empties, nothing new comes
         for (int k = 0; k < 100; ++k) {
             play(k);
-            Op1fFrame fr = {40, (unsigned)k, 53000 + (unsigned)k * 40u, 0, 0, 0, 0, &op1f_card_spew, 0, (void*)1};
+            Op1fFrame fr = {40, (unsigned)k, 53000 + (unsigned)k * 40u, 0, 0, 0, 0, &op1f_card_clawd_spew, 0, (void*)1};
             spew_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
             spew_frame(&fr);
         }
@@ -108,12 +108,12 @@ int main(int argc, char** argv) {
         const int ends[3][4] = {{0, 0, 0, 0}, {100, 100, FXC_RATES - 1, 100}, {100, 0, 0, 50}};
         for (int e = 0; e < 3; ++e) {
             for (int i = 0; i < 4; ++i) host_values[0][i] = ends[e][i];
-            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_spew, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_spew, 0, (void*)1};
             host_check_page(spew_frame, fr, 200, 900, e == 0 ? "spew, knobs low" : e == 1 ? "spew, knobs high" : "spew, mixed");
         }
         spew_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
         host_paint_file = fopen((dir + "/spew_off.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_spew, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_clawd_spew, 0, (void*)1};
         spew_frame(&fr);
         fclose(host_paint_file);
         host_paint_file = 0;
@@ -123,10 +123,10 @@ int main(int argc, char** argv) {
         static const int knobs[5] = {50, 55, 7, 100, 1};
         fx_check_sends(spew_process, memory, other, knobs);
         spew_shown(OP1F_PLACE_MASTER, OP1F_SHOWN_UP);
-        fx_check_turns(spew_input, spew_frame, &op1f_card_spew);
+        fx_check_turns(spew_input, spew_frame, &op1f_card_clawd_spew);
         host_more[1] = 40; host_more[3] = 0;
         host_paint_file = fopen((dir + "/spew_shift.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_spew, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_clawd_spew, 0, (void*)1};
         fr.shift = 1;
         spew_frame(&fr);
         fclose(host_paint_file);

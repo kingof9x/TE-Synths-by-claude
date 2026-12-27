@@ -1,0 +1,27 @@
+{
+  "id": "clawd 808 bass",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "synths"
+  ],
+  "description": "A boomy, melodic sine bass with a pitch punch, drive and a sub.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/bass-drums-and-sequencer/bass808/clawd 808 bass.pack",
+  "version": 2,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/clawd 808 bass/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/clawd 808 bass/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/bass-drums-and-sequencer/catalog/clawd 808 bass/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

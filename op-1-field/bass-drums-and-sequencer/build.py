@@ -57,11 +57,11 @@ def bash():
 def build():
     os.makedirs(OUT, exist_ok=True)
     of = OF.replace("\\", "/")
-    run([bash(), "bass808/build.sh", of, "out/808 bass.pack"])
+    run([bash(), "bass808/build.sh", of, "out/clawd 808 bass.pack"])
     run([sys.executable, "-I", "drums808/build.py", "--open-field", OF, "--out", OUT])
     run([sys.executable, "-I", "drums909/build.py", "--open-field", OF])
-    os.replace(os.path.join(ROOT, "drums909", "out", "drums909.pack"), os.path.join(OUT, "909 drums.pack"))
-    run([bash(), "seq/build.sh", of, os.path.join(OUT, "acid seq.pack").replace("\\", "/")])
+    os.replace(os.path.join(ROOT, "drums909", "out", "drums909.pack"), os.path.join(OUT, "clawd 909 drums.pack"))
+    run([bash(), "seq/build.sh", of, os.path.join(OUT, "clawd acid seq.pack").replace("\\", "/")])
 
 
 def test():

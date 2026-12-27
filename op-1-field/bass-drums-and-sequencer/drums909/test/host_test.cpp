@@ -16,7 +16,7 @@
 #include <math.h>
 
 // What the base would provide to the frame function: stubs.
-extern "C" const Op1fCard op1f_card_drums909 = {};
+extern "C" const Op1fCard op1f_card_clawd_909_drums = {};
 extern "C" int op1f_page_stand_in(const Op1fCard*, unsigned, void*) { return 1; }
 extern "C" void op1f_log(int, const char*, int, const char*, ...) {}
 
@@ -321,7 +321,7 @@ static void demo(const char* path) {
 static void test_page(const char* path) {
     static Player p;
     int canvas;
-    Op1fFrame f = {40, 0, 1000, 0, 0, 0, 0, &op1f_card_drums909, 0, &canvas};
+    Op1fFrame f = {40, 0, 1000, 0, 0, 0, 0, &op1f_card_clawd_909_drums, 0, &canvas};
     drums909_shown(OP1F_PLACE_DRUM + 5, OP1F_SHOWN_UP);
     page_shot(drums909_frame, f, 0);
     CHECK(page_says("strike a key"), "the page asks for a key before the first");

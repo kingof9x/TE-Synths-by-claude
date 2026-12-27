@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "New name: clawd syncdelay."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Hold shift: a send for each of tape tracks 1 to 4, on the master effect."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "Clean repeats in time with the tempo that bounce left and right, in the effect lists.",
+        "Eleven note lengths from 1/32 to 1/2, with triplets and dotted."
+      ]
+    }
+  ]
+}

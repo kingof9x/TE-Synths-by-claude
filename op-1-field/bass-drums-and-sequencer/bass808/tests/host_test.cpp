@@ -28,7 +28,7 @@ static int page_values[VALUES] = {60, 35, 55, 40, 50, 30, 50, 80};
 extern "C" int op1f_param_heard(const Op1fCard*, unsigned, unsigned, unsigned i, int* out) { *out = page_values[i & 7u]; return 0; }
 extern "C" void op1f_log(int, const char*, int, const char*, ...) {}
 extern "C" int op1f_extra_engine_twice(const Op1fCard*, const char*) { return 1; }
-extern "C" const Op1fCard op1f_card_808_bass = {};
+extern "C" const Op1fCard op1f_card_clawd_808_bass = {};
 
 static const double RATE = 88200.0;
 static const double PI = 3.14159265358979323846;
@@ -401,7 +401,7 @@ static void test_page(const char* path) {
     Engine e;
     for (int i = 0; i < VALUES; ++i) e.values[i] = page_values[i];
     int canvas;
-    Op1fFrame f = {40, 0, 1000, 0, 0, 0, 0, &op1f_card_808_bass, 0, &canvas};
+    Op1fFrame f = {40, 0, 1000, 0, 0, 0, 0, &op1f_card_clawd_808_bass, 0, &canvas};
     bass808_shown(0, OP1F_SHOWN_UP);
     std::vector<double> sound;
     e.block(step_of(note_hz(36)), 100 << 24, OP1F_VOICE_FRESH | OP1F_VOICE_BEGINS, sound);

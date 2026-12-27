@@ -24,7 +24,7 @@
 typedef unsigned u32;
 using opxy::i32;
 
-extern "C" const Op1fCard op1f_card_acidrain OP1F_NAMED("op1f_card_acidrain");
+extern "C" const Op1fCard op1f_card_clawd_acid_rain OP1F_NAMED("op1f_card_clawd_acid_rain");
 extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") __attribute__((weak));
 
 enum { VALUES = 8, FRAMES = 128, HALF = 64, ASK = 0, FRAME_LEVEL_4 = 40, BLOCK_LEVEL_9 = 52 };
@@ -196,7 +196,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        if (op1f_param_heard(&op1f_card_acidrain, ASK, where, i, &value[i]) != 0) value[i] = 0;
+        if (op1f_param_heard(&op1f_card_clawd_acid_rain, ASK, where, i, &value[i]) != 0) value[i] = 0;
     }
     // New notes: a ring in the water each, and lightning for an accent. More than the lane holds were not seen: let go.
     const u32 count = notes_count;
@@ -286,7 +286,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
             from = to;
         }
     }
-    clawd::header(canvas, "acid rain", "tb-303", shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd acid rain", "tb-303", shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
     const u32 first = shift ? 4u : 0u;
     for (u32 k = 0; k < 4u; ++k) {
         screen::Text t;
@@ -300,15 +300,15 @@ extern "C" void acidrain_frame(const Op1fFrame* now) OP1F_NAMED("acidrain_frame"
 extern "C" void acidrain_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!page.stood) {
-        if (op1f_page_stand_in(&op1f_card_acidrain, ASK, 0)) page.stood = 1;
+        if (op1f_page_stand_in(&op1f_card_clawd_acid_rain, ASK, 0)) page.stood = 1;
         else if (!page.refusal_said) {
             page.refusal_said = 1;
             op1f_log(2, "../src/main/acidrain.cpp", 1, "acid rain: the base did not take its page");
         }
     }
-    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_acidrain, "acid rain") ? 1u : 0u;
+    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_acid_rain, "clawd acid rain") ? 1u : 0u;
     const u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_acidrain && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP))
+    if (now->page == &op1f_card_clawd_acid_rain && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP))
         paint(now->canvas, now->ms | 1u, now->shift, where, how);
 }
 

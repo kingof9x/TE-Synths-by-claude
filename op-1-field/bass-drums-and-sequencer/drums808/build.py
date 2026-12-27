@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Build "808 drums.pack" with an open-field checkout's own tools, headers and pinned Blackfin toolchain.
+"""Build "clawd 808 drums.pack" with an open-field checkout's own tools, headers and pinned Blackfin toolchain.
 
     python -I drums808/build.py --open-field <path to open-field> [--out <folder>]
 
@@ -26,7 +26,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = ["drums808.cpp", "recipe.json", "../common/screen.h", "../common/clawd.h"]
-PACK = "808 drums.pack"
+PACK = "clawd 808 drums.pack"
 
 
 def run(cmd, cwd):

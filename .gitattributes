@@ -1,0 +1,2 @@
+# The same bytes on every system: open-field puts preset files into a pack as they are.
+*.json text eol=lf

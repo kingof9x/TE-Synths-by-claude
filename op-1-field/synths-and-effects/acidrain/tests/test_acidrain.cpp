@@ -5,7 +5,7 @@
 #include "host/host.h"
 #include "../acidrain.cpp"
 
-extern "C" const Op1fCard op1f_card_acidrain = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_acid_rain = Op1fCard();
 
 static int knob_to_value(int knob, int low, int high) { return low + (int)((long long)knob * (high - low) / 32767); }
 
@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
         // The page, part way through a note, with and without shift.
         for (int sh = 0; sh < 2; ++sh) {
             host_paint_file = fopen((dir + "/acidrain_" + sounds[s] + (sh ? "_shift" : "") + ".page").c_str(), "w");
-            Op1fFrame fr = {40, 1, 1000u + (unsigned)s * 10u, 0, 0, (unsigned)sh, 0, &op1f_card_acidrain, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 1000u + (unsigned)s * 10u, 0, 0, (unsigned)sh, 0, &op1f_card_clawd_acid_rain, 0, (void*)1};
             acidrain_shown(0, OP1F_SHOWN_UP);
             page.seen_notes = notes_count - 3;  // three drops in the water
             acidrain_frame(&fr);
@@ -62,7 +62,7 @@ int main(int argc, char** argv) {
         }
     }
     {
-        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_acidrain, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_acid_rain, 0, (void*)1};
         host_check_page(acidrain_frame, fr, 400, 900, "acidrain");
     }
     printf(host_failures ? "%d check(s) failed\n" : "all checks passed\n", host_failures);

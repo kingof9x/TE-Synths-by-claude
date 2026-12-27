@@ -36,7 +36,7 @@ typedef unsigned int u32;
 #define B8_WEAK __attribute__((weak))
 #endif
 
-extern "C" const Op1fCard op1f_card_808_bass OP1F_NAMED("op1f_card_808_bass");
+extern "C" const Op1fCard op1f_card_clawd_808_bass OP1F_NAMED("op1f_card_clawd_808_bass");
 // Base 59's call, weak: on an older base its address is 0 and the engine runs as before.
 extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") B8_WEAK;
 
@@ -260,7 +260,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     bool known[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        known[i] = op1f_param_heard(&op1f_card_808_bass, ASK, where, i, &value[i]) == 0;
+        known[i] = op1f_param_heard(&op1f_card_clawd_808_bass, ASK, where, i, &value[i]) == 0;
         value[i] = known[i] ? knob(value[i]) : 0;
     }
     if (begun != page.begun) { page.begun = begun; page.begun_at = ms; }
@@ -291,7 +291,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     pose.eyes = up > 8 ? clawd::HAPPY : clawd::blink(ms) ? clawd::SHUT : clawd::OPEN;
     clawd::body(canvas, 204, 72 - up + (up ? 0 : cone), 6, pose);
 
-    clawd::header(canvas, "808 bass", "sine bass", shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd 808 bass", "sine bass", shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
     const u32 first = shift ? 4u : 0u;
     for (u32 k = 0; k < 4u; ++k) {
         screen::Text t;
@@ -305,7 +305,7 @@ extern "C" void bass808_frame(const Op1fFrame* now) OP1F_NAMED("bass808_frame");
 extern "C" void bass808_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!page.stood) {                                    // the base's blank page, to paint on
-        if (op1f_page_stand_in(&op1f_card_808_bass, ASK, 0)) page.stood = 1;
+        if (op1f_page_stand_in(&op1f_card_clawd_808_bass, ASK, 0)) page.stood = 1;
         else if (!page.refusal_said) {
             page.refusal_said = 1;
             op1f_log(2, "bass808.cpp", 1, "808 bass: the base did not take its page; T1 shows the base's blank page with its name");
@@ -313,7 +313,7 @@ extern "C" void bass808_frame(const Op1fFrame* now) {
     }
     // A note's whole state lives in the voice memory `render` is handed, so the engine may sound on several sounds
     // at once (the unit's own and a pack's extra sounds).
-    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_808_bass, "808 bass") ? 1u : 0u;
+    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_808_bass, "clawd 808 bass") ? 1u : 0u;
     u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_808_bass && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, now->shift, where, how);
+    if (now->page == &op1f_card_clawd_808_bass && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, now->shift, where, how);
 }

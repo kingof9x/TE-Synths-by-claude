@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "tapeecho",
-  "name": "Tape Echo",
+  "name": "Clawd Tape Echo",
   "parameters": [
     {
       "id": "time",

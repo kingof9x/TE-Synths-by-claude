@@ -61,28 +61,28 @@ def bass(punch, time, decay, drive, tone, click, sub):
 
 # folder in synth/, the plugin's name (the saved type), its sounds
 SOUNDS = [
-    ("acidrain", "acid rain", [
+    ("clawd acid rain", "clawd acid rain", [
         ("drizzle", acid(0.549, 0.275, 0.275, 0.427, 0, 0, 1.0)),
         ("bubble", acid(0.153, 0.916, 0.610, 0.214, 1, 0, 0.793)),
         ("glide", acid(0.336, 0.610, 0.549, 0.366, 0, 1, 0.855)),
         ("storm", acid(0.275, 0.885, 0.946, 0.122, 2, 2, 0.092)),
         ("sub drip", acid(0.092, 0.244, 0.366, 0.610, 0, 0, 1.0, octave=-1)),
     ]),
-    ("macroosc", "macro osc", [             # this plugin's own eight models, not the Field's 47
+    ("clawd macro osc", "clawd macro osc", [             # this plugin's own eight models, not the Field's 47
         ("swarm", macro("super", 0.61, 0.70, 0.75, PAD)),
         ("bell", macro("fm", 0.45, 0.80, 0.85, KEYS)),
         ("fm bass", macro("fm", 0.37, 0.15, 0.55, BASS, octave=-1)),
         ("crushed", macro("fold", 0.85, 0.70, 1.0, (64, 9600, 26000, 4000))),
         ("clouds", macro("noise", 0.75, 0.35, 0.60, PAD)),
     ]),
-    ("timestretch", "timestretch", [        # load a recording first: the red knob's press
+    ("clawd stretch", "clawd stretch", [        # load a recording first: the red knob's press
         ("half speed", stretch(0.0, 1.0, -12, False, False, False)),
         ("octave up", stretch(0.0, 1.0, 12, False, False, True)),
         ("one shot", stretch(0.0, 1.0, 0, True, False, False)),
         ("slice", stretch(0.25, 0.5, 0, False, False, True)),
         ("back loop", stretch(0.0, 1.0, 0, False, True, True)),
     ]),
-    ("bass808", "808 bass", [
+    ("clawd 808 bass", "clawd 808 bass", [
         ("short thump", bass(0.60, 0.20, 0.25, 0.10, 0.60, 0.40, 0.0)),
         ("dirty", bass(0.45, 0.35, 0.55, 0.85, 0.80, 0.15, 0.20)),
         ("sub only", bass(0.15, 0.20, 0.75, 0.0, 0.30, 0.0, 0.60)),

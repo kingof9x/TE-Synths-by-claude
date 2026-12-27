@@ -31,7 +31,7 @@ typedef unsigned char u8;
 
 #define INLINE static inline __attribute__((always_inline))
 
-extern "C" const Op1fCard op1f_card_808_drums OP1F_NAMED("op1f_card_808_drums");
+extern "C" const Op1fCard op1f_card_clawd_808_drums OP1F_NAMED("op1f_card_clawd_808_drums");
 
 enum { FRAMES = 128, CHUNK = 8, CHUNKS = FRAMES / CHUNK, KEYS = 24, SLOTS = 8, ASK = 0 };
 enum { BLOCK_BYTES = 56, FRAME_LEVEL_4 = 40 };
@@ -610,7 +610,7 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how) {
     screen::Text tag;
     if (d) tag.put(d->name).put("  key ").put((int)key);
     else tag.put("play a key");
-    clawd::header(canvas, "808 drums", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd 808 drums", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
     static const char* const LABELS[4] = {"tune", "decay", "tone", "attack"};
     for (u32 k = 0; k < 4u; ++k) {
         screen::Text t;
@@ -633,12 +633,12 @@ extern "C" void drums808_frame(const Op1fFrame* now) OP1F_NAMED("drums808_frame"
 extern "C" void drums808_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!page.stood) {                                    // the base's blank page, to paint on
-        if (op1f_page_stand_in(&op1f_card_808_drums, ASK, 0)) page.stood = 1;
+        if (op1f_page_stand_in(&op1f_card_clawd_808_drums, ASK, 0)) page.stood = 1;
         else if (!page.said) {
             page.said = 1;
             op1f_log(2, "../src/main/drums808.cpp", 1, "808 drums: the base did not take its page; T1 shows the base's blank page with its name");
         }
     }
     u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_808_drums && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how);
+    if (now->page == &op1f_card_clawd_808_drums && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how);
 }

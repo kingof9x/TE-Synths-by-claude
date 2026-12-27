@@ -20,47 +20,47 @@
  */
 .section .rodata
 .balign 4
-.global op1f_card_808_drums_level
-.type op1f_card_808_drums_level, STT_OBJECT
-op1f_card_808_drums_level:
+.global op1f_card_clawd_808_drums_level
+.type op1f_card_clawd_808_drums_level, STT_OBJECT
+op1f_card_clawd_808_drums_level:
     .long op1f_level_10
-.size op1f_card_808_drums_level, .-op1f_card_808_drums_level
-.global op1f_card_808_drums_drum_engine
-.type op1f_card_808_drums_drum_engine, STT_OBJECT
-op1f_card_808_drums_drum_engine:
+.size op1f_card_clawd_808_drums_level, .-op1f_card_clawd_808_drums_level
+.global op1f_card_clawd_808_drums_drum_engine
+.type op1f_card_clawd_808_drums_drum_engine, STT_OBJECT
+op1f_card_clawd_808_drums_drum_engine:
     .long op1f_drum_engine_1
-.size op1f_card_808_drums_drum_engine, .-op1f_card_808_drums_drum_engine
-.global op1f_card_808_drums_drum_voices
-.type op1f_card_808_drums_drum_voices, STT_OBJECT
-op1f_card_808_drums_drum_voices:
+.size op1f_card_clawd_808_drums_drum_engine, .-op1f_card_clawd_808_drums_drum_engine
+.global op1f_card_clawd_808_drums_drum_voices
+.type op1f_card_clawd_808_drums_drum_voices, STT_OBJECT
+op1f_card_clawd_808_drums_drum_voices:
     .long op1f_drum_voices_1
-.size op1f_card_808_drums_drum_voices, .-op1f_card_808_drums_drum_voices
-.global op1f_card_808_drums
-.type op1f_card_808_drums, STT_OBJECT
-op1f_card_808_drums:
-    .long 0x44524143, 64, 10, 1
-    .ascii "808 drums"
-    .fill 7, 1, 0
+.size op1f_card_clawd_808_drums_drum_voices, .-op1f_card_clawd_808_drums_drum_voices
+.global op1f_card_clawd_808_drums
+.type op1f_card_clawd_808_drums, STT_OBJECT
+op1f_card_clawd_808_drums:
+    .long 0x44524143, 64, 10, 2
+    .ascii "clawd 808 drums"
+    .fill 1, 1, 0
     .long drums808_frame
     .long 0
     .long 0
     .long 0
     .long 0
     .long 0
-    .long op1f_card_808_drums_asks
+    .long op1f_card_clawd_808_drums_asks
     .long 1
-.size op1f_card_808_drums, .-op1f_card_808_drums
-.global op1f_card_808_drums_asks
-.type op1f_card_808_drums_asks, STT_OBJECT
-op1f_card_808_drums_asks:
-    .long 12, 48, op1f_card_808_drums_ask_0
-.size op1f_card_808_drums_asks, .-op1f_card_808_drums_asks
-.global op1f_card_808_drums_ask_0
-.type op1f_card_808_drums_ask_0, STT_OBJECT
-op1f_card_808_drums_ask_0:
+.size op1f_card_clawd_808_drums, .-op1f_card_clawd_808_drums
+.global op1f_card_clawd_808_drums_asks
+.type op1f_card_clawd_808_drums_asks, STT_OBJECT
+op1f_card_clawd_808_drums_asks:
+    .long 12, 48, op1f_card_clawd_808_drums_ask_0
+.size op1f_card_clawd_808_drums_asks, .-op1f_card_clawd_808_drums_asks
+.global op1f_card_clawd_808_drums_ask_0
+.type op1f_card_clawd_808_drums_ask_0, STT_OBJECT
+op1f_card_clawd_808_drums_ask_0:
     .long 48
-    .ascii "808 drums"
-    .fill 7, 1, 0
+    .ascii "clawd 808 drums"
+    .fill 1, 1, 0
     .long 3
     .long drums808_shown
     .long 36000
@@ -68,4 +68,4 @@ op1f_card_808_drums_ask_0:
     .long 4
     .long drums808_render
     .long 0
-.size op1f_card_808_drums_ask_0, .-op1f_card_808_drums_ask_0
+.size op1f_card_clawd_808_drums_ask_0, .-op1f_card_clawd_808_drums_ask_0

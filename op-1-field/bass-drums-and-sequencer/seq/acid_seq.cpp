@@ -62,7 +62,7 @@ static const char RANGE_NAME[5][6] = { "0", "0/+1", "-1/+1", "0/+2", "-1/+2" };
 static const char EVERY_NAME[6][4] = { "off", "1", "2", "4", "8", "16" };
 static const u8 TURN_STEP[PARAMS] = { 1, 2, 1, 1, 2, 5, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1 };   // per knob detent
 
-extern "C" const Op1fCard op1f_card_acid_seq OP1F_NAMED("op1f_card_acid_seq");
+extern "C" const Op1fCard op1f_card_clawd_acid_seq OP1F_NAMED("op1f_card_clawd_acid_seq");
 
 // ---------------------------------------------------------------- shared between the threads
 
@@ -109,13 +109,13 @@ static u32 tick_ready;
 static bool send_on(void*, u32 note, u32 velocity) {
     if (velocity < 1) velocity = 1;
     if (velocity > 127) velocity = 127;
-    if (op1f_note_on(&op1f_card_acid_seq, note, velocity, 0)) { ++notes_played; return true; }
+    if (op1f_note_on(&op1f_card_clawd_acid_seq, note, velocity, 0)) { ++notes_played; return true; }
     ++notes_refused;
     return false;
 }
 
 static void send_off(void*, u32 note) {
-    op1f_note_off(&op1f_card_acid_seq, note, 0);
+    op1f_note_off(&op1f_card_clawd_acid_seq, note, 0);
 }
 
 static const Out OUT = { 0, send_on, send_off };
@@ -361,7 +361,7 @@ static void show_key() {
 }
 
 static void load() {
-    int got = op1f_read(&op1f_card_acid_seq, FOLDER, SAVED, state.file, sizeof state.file);
+    int got = op1f_read(&op1f_card_clawd_acid_seq, FOLDER, SAVED, state.file, sizeof state.file);
     if (got < 0) {
         op1f_log(3, LOG_FILE, 2, "acid: no acid.bin read at the start (answer %d): the first settings", got);
         return;
@@ -403,7 +403,7 @@ static void save() {
         w[4] = (u32)key.type | (u32)key.density << 8 | (u32)key.length << 16 | (u32)key.range << 24;
     }
     state.unsaved = 0;
-    int answer = op1f_write(&op1f_card_acid_seq, FOLDER, SAVED, state.file, FILE_BYTES);
+    int answer = op1f_write(&op1f_card_clawd_acid_seq, FOLDER, SAVED, state.file, FILE_BYTES);
     if (answer == (int)FILE_BYTES) ++state.writes;
     else {
         ++state.failed;                                   // tried again at the next change (unsaved stays 0:
@@ -580,7 +580,7 @@ static void paint(void* canvas, u32 ms, u32 how) {
     if (length > VIEW) tag.put((int)view + 1).put("-").put((int)(view + VIEW < length ? view + VIEW : length)).put("  ");
     tag.put("key ").put(KEY_NAME[state.chosen < 12u ? state.chosen : state.chosen - 12u]).put(state.chosen < 12u ? "1" : "2");
     tag.put("  ").put(MODE_NAME[state.params[MODE] ? 1 : 0]);
-    clawd::header(canvas, "acid seq", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd acid seq", tag.s, false, (how & (u32)OP1F_SHOWN_OFF) != 0);
     for (u32 k = 0; k < (u32)KNOBS; ++k) {
         const u32 which = state.page * KNOBS + k;
         const Limits& l = LIMITS[which];
@@ -616,7 +616,7 @@ extern "C" void acid_frame(const Op1fFrame* now) {
         show_key();
     }
     if (!state.stood) {
-        if (op1f_page_stand_in(&op1f_card_acid_seq, ASK, 0)) {
+        if (op1f_page_stand_in(&op1f_card_clawd_acid_seq, ASK, 0)) {
             state.stood = 1;
             op1f_log(3, LOG_FILE, 6, "acid: its page stands in for the sequencer's screen");
         } else if (!state.refusal_said) {
@@ -672,7 +672,7 @@ extern "C" void acid_frame(const Op1fFrame* now) {
     }
     if (changed) { state.changed_at = now->ms; state.unsaved = 1; }
     publish();
-    u32 on_page = now->page == &op1f_card_acid_seq ? 1u : 0u;
+    u32 on_page = now->page == &op1f_card_clawd_acid_seq ? 1u : 0u;
     if (state.unsaved && !now->disk && (now->ms - state.changed_at >= (u32)SETTLE_MS || !on_page)) save();
     if (on_page && now->canvas != 0) paint(now->canvas, now->ms, shown_how);
     u32 moved = (keys_heard ^ state.printed[0]) | (notes_played ^ state.printed[1]) | (notes_refused ^ state.printed[2])

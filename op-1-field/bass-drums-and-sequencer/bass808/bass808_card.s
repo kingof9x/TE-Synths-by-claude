@@ -16,37 +16,37 @@
  */
 .section .rodata
 .balign 4
-.global op1f_card_808_bass_level
-.type op1f_card_808_bass_level, STT_OBJECT
-op1f_card_808_bass_level:
+.global op1f_card_clawd_808_bass_level
+.type op1f_card_clawd_808_bass_level, STT_OBJECT
+op1f_card_clawd_808_bass_level:
     .long op1f_level_10
-.size op1f_card_808_bass_level, .-op1f_card_808_bass_level
-.global op1f_card_808_bass
-.type op1f_card_808_bass, STT_OBJECT
-op1f_card_808_bass:
-    .long 0x44524143, 64, 10, 1
-    .ascii "808 bass"
-    .fill 8, 1, 0
+.size op1f_card_clawd_808_bass_level, .-op1f_card_clawd_808_bass_level
+.global op1f_card_clawd_808_bass
+.type op1f_card_clawd_808_bass, STT_OBJECT
+op1f_card_clawd_808_bass:
+    .long 0x44524143, 64, 10, 2
+    .ascii "clawd 808 bass"
+    .fill 2, 1, 0
     .long bass808_frame
     .long 0
     .long 0
     .long 0
     .long 0
     .long 0
-    .long op1f_card_808_bass_asks
+    .long op1f_card_clawd_808_bass_asks
     .long 1
-.size op1f_card_808_bass, .-op1f_card_808_bass
-.global op1f_card_808_bass_asks
-.type op1f_card_808_bass_asks, STT_OBJECT
-op1f_card_808_bass_asks:
-    .long 8, 284, op1f_card_808_bass_ask_0
-.size op1f_card_808_bass_asks, .-op1f_card_808_bass_asks
-.global op1f_card_808_bass_ask_0
-.type op1f_card_808_bass_ask_0, STT_OBJECT
-op1f_card_808_bass_ask_0:
+.size op1f_card_clawd_808_bass, .-op1f_card_clawd_808_bass
+.global op1f_card_clawd_808_bass_asks
+.type op1f_card_clawd_808_bass_asks, STT_OBJECT
+op1f_card_clawd_808_bass_asks:
+    .long 8, 284, op1f_card_clawd_808_bass_ask_0
+.size op1f_card_clawd_808_bass_asks, .-op1f_card_clawd_808_bass_asks
+.global op1f_card_clawd_808_bass_ask_0
+.type op1f_card_clawd_808_bass_ask_0, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0:
     .long 284
-    .ascii "808 bass"
-    .fill 8, 1, 0
+    .ascii "clawd 808 bass"
+    .fill 2, 1, 0
     .long 0
     .long bass808_shown
     .long 32000
@@ -95,39 +95,81 @@ op1f_card_808_bass_ask_0:
     .long 0
     .long 100
     .long 80
-    .long 2
-    .long op1f_card_808_bass_ask_0_sounds
-.size op1f_card_808_bass_ask_0, .-op1f_card_808_bass_ask_0
-.global op1f_card_808_bass_ask_0_sounds
-.type op1f_card_808_bass_ask_0_sounds, STT_OBJECT
-op1f_card_808_bass_ask_0_sounds:
-    .ascii "long boom"
-    .fill 15, 1, 0
-    .long op1f_card_808_bass_ask_0_sound_0
+    .long 5
+    .long op1f_card_clawd_808_bass_ask_0_sounds
+.size op1f_card_clawd_808_bass_ask_0, .-op1f_card_clawd_808_bass_ask_0
+.global op1f_card_clawd_808_bass_ask_0_sounds
+.type op1f_card_clawd_808_bass_ask_0_sounds, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sounds:
+    .ascii "short thump"
+    .fill 13, 1, 0
+    .long op1f_card_clawd_808_bass_ask_0_sound_0
+    .long 415
+    .ascii "dirty"
+    .fill 19, 1, 0
+    .long op1f_card_clawd_808_bass_ask_0_sound_1
+    .long 414
+    .ascii "sub only"
+    .fill 16, 1, 0
+    .long op1f_card_clawd_808_bass_ask_0_sound_2
     .long 408
-    .ascii "trap slide"
-    .fill 14, 1, 0
-    .long op1f_card_808_bass_ask_0_sound_1
-    .long 416
-.size op1f_card_808_bass_ask_0_sounds, .-op1f_card_808_bass_ask_0_sounds
-.global op1f_card_808_bass_ask_0_sound_0
-.type op1f_card_808_bass_ask_0_sound_0, STT_OBJECT
-op1f_card_808_bass_ask_0_sound_0:
-    .ascii "{\042op1f_engine\042: \042808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 4000, 4800, 18432, "
-    .ascii "26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0, 0]"
-    .ascii ", \042fx_type\042: \042delay\042, \042knobs\042: [11468, 9830, 24575, 1638, 19660, 3277, 0, 27852]"
+    .ascii "kick bass"
+    .fill 15, 1, 0
+    .long op1f_card_clawd_808_bass_ask_0_sound_3
+    .long 415
+    .ascii "endless"
+    .fill 17, 1, 0
+    .long op1f_card_clawd_808_bass_ask_0_sound_4
+    .long 413
+.size op1f_card_clawd_808_bass_ask_0_sounds, .-op1f_card_clawd_808_bass_ask_0_sounds
+.global op1f_card_clawd_808_bass_ask_0_sound_0
+.type op1f_card_clawd_808_bass_ask_0_sound_0, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sound_0:
+    .ascii "{\042op1f_engine\042: \042clawd 808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 6144, 64, 184"
+    .ascii "32, 26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0"
+    .ascii ", 0], \042fx_type\042: \042delay\042, \042knobs\042: [19660, 6553, 8192, 3277, 19660, 13107, 0, 26"
+    .ascii "214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0], "
+    .ascii "\042lfo_type\042: \042value\042, \042name\042: \042short thump\042, \042octave\042: 0, \042synth_version\042: 3, \042ty"
+    .ascii "pe\042: \042dsynth\042}\012"
+.size op1f_card_clawd_808_bass_ask_0_sound_0, .-op1f_card_clawd_808_bass_ask_0_sound_0
+.global op1f_card_clawd_808_bass_ask_0_sound_1
+.type op1f_card_clawd_808_bass_ask_0_sound_1, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sound_1:
+    .ascii "{\042op1f_engine\042: \042clawd 808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 6144, 64, 184"
+    .ascii "32, 26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0"
+    .ascii ", 0], \042fx_type\042: \042delay\042, \042knobs\042: [14745, 11468, 18022, 27852, 26214, 4915, 655"
+    .ascii "3, 26214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0,"
+    .ascii " 0], \042lfo_type\042: \042value\042, \042name\042: \042dirty\042, \042octave\042: 0, \042synth_version\042: 3, \042typ"
+    .ascii "e\042: \042dsynth\042}\012"
+.size op1f_card_clawd_808_bass_ask_0_sound_1, .-op1f_card_clawd_808_bass_ask_0_sound_1
+.global op1f_card_clawd_808_bass_ask_0_sound_2
+.type op1f_card_clawd_808_bass_ask_0_sound_2, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sound_2:
+    .ascii "{\042op1f_engine\042: \042clawd 808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 6144, 64, 184"
+    .ascii "32, 26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0"
+    .ascii ", 0], \042fx_type\042: \042delay\042, \042knobs\042: [4915, 6553, 24575, 0, 9830, 0, 19660, 26214]"
     .ascii ", \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0], \042lfo"
-    .ascii "_type\042: \042value\042, \042name\042: \042long boom\042, \042octave\042: 0, \042synth_version\042: 3, \042type\042: \042"
-    .ascii "dsynth\042}"
-.size op1f_card_808_bass_ask_0_sound_0, .-op1f_card_808_bass_ask_0_sound_0
-.global op1f_card_808_bass_ask_0_sound_1
-.type op1f_card_808_bass_ask_0_sound_1, STT_OBJECT
-op1f_card_808_bass_ask_0_sound_1:
-    .ascii "{\042op1f_engine\042: \042808 bass\042, \042adsr\042: [64, 16320, 32767, 12288, 10000, 10000, 1843"
-    .ascii "2, 20000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0,"
-    .ascii " 0], \042fx_type\042: \042delay\042, \042knobs\042: [18022, 8192, 27852, 22937, 14745, 8192, 6553,"
-    .ascii " 26214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0"
-    .ascii "], \042lfo_type\042: \042value\042, \042name\042: \042trap slide\042, \042octave\042: 0, \042synth_version\042: 3, \042"
-    .ascii "type\042: \042dsynth\042}"
-.size op1f_card_808_bass_ask_0_sound_1, .-op1f_card_808_bass_ask_0_sound_1
+    .ascii "_type\042: \042value\042, \042name\042: \042sub only\042, \042octave\042: 0, \042synth_version\042: 3, \042type\042: \042d"
+    .ascii "synth\042}\012"
+.size op1f_card_clawd_808_bass_ask_0_sound_2, .-op1f_card_clawd_808_bass_ask_0_sound_2
+.global op1f_card_clawd_808_bass_ask_0_sound_3
+.type op1f_card_clawd_808_bass_ask_0_sound_3, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sound_3:
+    .ascii "{\042op1f_engine\042: \042clawd 808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 6144, 64, 184"
+    .ascii "32, 26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0"
+    .ascii ", 0], \042fx_type\042: \042delay\042, \042knobs\042: [29490, 14745, 13107, 9830, 24575, 19660, 0, "
+    .ascii "26214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0]"
+    .ascii ", \042lfo_type\042: \042value\042, \042name\042: \042kick bass\042, \042octave\042: 0, \042synth_version\042: 3, \042ty"
+    .ascii "pe\042: \042dsynth\042}\012"
+.size op1f_card_clawd_808_bass_ask_0_sound_3, .-op1f_card_clawd_808_bass_ask_0_sound_3
+.global op1f_card_clawd_808_bass_ask_0_sound_4
+.type op1f_card_clawd_808_bass_ask_0_sound_4, STT_OBJECT
+op1f_card_clawd_808_bass_ask_0_sound_4:
+    .ascii "{\042op1f_engine\042: \042clawd 808 bass\042, \042adsr\042: [64, 16320, 32767, 7000, 6144, 64, 184"
+    .ascii "32, 26000], \042fx_active\042: false, \042fx_params\042: [10000, 12000, 8000, 16000, 0, 0, 0"
+    .ascii ", 0], \042fx_type\042: \042delay\042, \042knobs\042: [9830, 9830, 32767, 4915, 18022, 1638, 9830, "
+    .ascii "26214], \042lfo_active\042: false, \042lfo_params\042: [9280, 32606, 1296, 9200, 0, 0, 0, 0]"
+    .ascii ", \042lfo_type\042: \042value\042, \042name\042: \042endless\042, \042octave\042: 0, \042synth_version\042: 3, \042type"
+    .ascii "\042: \042dsynth\042}\012"
+.size op1f_card_clawd_808_bass_ask_0_sound_4, .-op1f_card_clawd_808_bass_ask_0_sound_4
 .balign 4

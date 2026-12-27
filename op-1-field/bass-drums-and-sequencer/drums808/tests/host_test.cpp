@@ -18,7 +18,7 @@
 #include "../drums808.cpp"
 #include "host/page.h"
 
-extern "C" const Op1fCard op1f_card_808_drums = {};
+extern "C" const Op1fCard op1f_card_clawd_808_drums = {};
 
 // The base's helpers the frame function calls, stood in for.
 static int stand_ins;
@@ -230,7 +230,7 @@ int main(int argc, char** argv) {
         p.render(0, out, 2);
         drums808_shown(OP1F_PLACE_DRUM + 2, OP1F_SHOWN_UP);
         Op1fFrame f; memset(&f, 0, sizeof f);
-        f.bytes = sizeof f; f.page = &op1f_card_808_drums; int canvas; f.canvas = &canvas;
+        f.bytes = sizeof f; f.page = &op1f_card_clawd_808_drums; int canvas; f.canvas = &canvas;
         f.ms = 1000;
         page_shot(drums808_frame, f, 0);
         check(stand_ins == 1 && page_says("cowbell") && page_says("+3") && page_says("attack") && page_says("key 19"),

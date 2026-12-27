@@ -1,7 +1,7 @@
 {
-  "about": "909 drums: an original, fully synthesized drum engine in the style of a classic analogue drum machine, for base 63's drum engine that sounds (docs/drum-engine.md). One drum per key across the 24 keys: kicks, snares, rim, claps, toms, hats, crash and ride, all made from oscillators, noise, envelopes and filters, no samples. Each key's own drum-sampler settings steer its drum (pitch tune, start decay, end tone, fade snap, gain, pan); velocity is the accent. Closed hats cut open hats. T1 shows the struck key's drum and its four settings. 256 bytes of working memory a voice, stereo. It changes no place of the firmware and needs the base.",
-  "name": "drums909",
-  "version": 1,
+  "about": "clawd 909 drums: an original, fully synthesized drum engine in the style of a classic analogue drum machine, for base 63's drum engine that sounds (docs/drum-engine.md). One drum per key across the 24 keys: kicks, snares, rim, claps, toms, hats, crash and ride, all made from oscillators, noise, envelopes and filters, no samples. Each key's own drum-sampler settings steer its drum (pitch tune, start decay, end tone, fade snap, gain, pan); velocity is the accent. Closed hats cut open hats. T1 shows the struck key's drum and its four settings. 256 bytes of working memory a voice, stereo. It changes no place of the firmware and needs the base.",
+  "name": "clawd 909 drums",
+  "version": 2,
   "interface": 1,
   "build": "build_drums909",
   "sources": [
@@ -22,7 +22,7 @@
     "asks": [
       {
         "kind": "drum engine",
-        "name": "909 drums",
+        "name": "clawd 909 drums",
         "shown": "drums909_shown",
         "render": "drums909_render",
         "reset": null,

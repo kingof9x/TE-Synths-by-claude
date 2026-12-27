@@ -402,7 +402,7 @@ static void ar_screen_update(void *scr, int dt)
     cw_put(cw_num(val[3], ac_tau_ms[kd] + (((ac_tau_ms[kd + (kd < 16)] - ac_tau_ms[kd]) * kf) >> 11)), "ms");
     int16_t fill[4] = { k[0], k[1], k[2], k[3] };
     if (op1_shift_held()) { fill[0] = (int16_t)(ar_choice(w[5]) * 16383); fill[1] = (int16_t)(ar_choice(w[6]) * 16383); fill[2] = (int16_t)cw_k(w[7]); }
-    cw_frame_draw(r, "acid rain", op1_shift_held() ? "shift" : "squelch", op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
+    cw_frame_draw(r, "clawd acid rain", op1_shift_held() ? "shift" : "squelch", op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
 }
 
 const op1_screen_t SCREEN_acidrain = { ar_screen_init, ar_screen_update };

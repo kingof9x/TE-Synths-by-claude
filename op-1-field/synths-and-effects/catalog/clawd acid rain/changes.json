@@ -1,0 +1,41 @@
+{
+  "changes": [
+    {
+      "version": 5,
+      "date": "2026-12-27",
+      "items": [
+        "New name: clawd acid rain.",
+        "Five sounds in its folder: drizzle, bubble, glide, storm, sub drip."
+      ]
+    },
+    {
+      "version": 4,
+      "date": "2026-12-27",
+      "items": [
+        "Fix: notes no longer start with a click at high cutoff, reso and env mod (from Acid Rain v1.0.2)."
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-26",
+      "items": [
+        "Fix: the pack was left out at start (it asked for memset, which no pack offers), so acid rain was missing from the engine list."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Five more sounds: drizzle, bubble, glide, storm and sub drip."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "A TB-303 voice in the synth engine list, with accent and slide and three sounds.",
+        "Its page shows Clawd in the rain under a smiley umbrella."
+      ]
+    }
+  ]
+}

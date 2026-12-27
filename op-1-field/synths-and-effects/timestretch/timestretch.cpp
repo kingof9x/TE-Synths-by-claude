@@ -29,7 +29,7 @@
 typedef unsigned u32;
 typedef int i32;
 
-extern "C" const Op1fCard op1f_card_timestretch OP1F_NAMED("op1f_card_timestretch");
+extern "C" const Op1fCard op1f_card_clawd_stretch OP1F_NAMED("op1f_card_clawd_stretch");
 extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") __attribute__((weak));
 
 enum { VALUES = 8, FRAMES = 128, ASK = 0, FRAME_LEVEL_4 = 40, BLOCK_LEVEL_9 = 52, PLACES = 8, DROP_KEY = 11 };
@@ -325,7 +325,7 @@ extern "C" int timestretch_input(const Op1fInput* e) {
     }
     if (e->what != (u32)OP1F_UP || !drop_down) return 0;     // an up comes only for a down this pack took
     drop_down = 0;
-    const int ticket = op1f_sample_drop(&op1f_card_timestretch, ASK, drop_place);
+    const int ticket = op1f_sample_drop(&op1f_card_clawd_stretch, ASK, drop_place);
     if (ticket > 0) drop_ticket = (u32)ticket;
     else quiet[drop_place] = 0;
     return 1;
@@ -491,7 +491,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        if (op1f_param_heard(&op1f_card_timestretch, ASK, where, i, &value[i]) != 0) value[i] = 0;
+        if (op1f_param_heard(&op1f_card_clawd_stretch, ASK, where, i, &value[i]) != 0) value[i] = 0;
     }
     const Clip& c = clips[where & 7u];
     const u32 frames = c.frames;
@@ -544,7 +544,7 @@ static void paint(void* canvas, u32 ms, u32 shift, u32 where, u32 how) {
         holder(canvas, ms, from, to, s, wide, head);
         tag.fixed(hundredths(frames), 2).put(" s  ").put(reverse ? "rev " : "").put(stretch ? "stretch" : "repitch");
     }
-    clawd::header(canvas, "timestretch", tag.s, shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
+    clawd::header(canvas, "clawd stretch", tag.s, shift != 0, (how & (u32)OP1F_SHOWN_OFF) != 0);
     const u32 first = shift ? 4u : 0u;
     for (u32 k = 0; k < 4u; ++k) {
         screen::Text t;
@@ -561,7 +561,7 @@ static void follow_clips() {
     if (drop_ticket) {
         const u32 place = drop_place;
         got.bytes = 0;
-        if (op1f_sample_get(&op1f_card_timestretch, place, &got) == 0 && got.done == drop_ticket) {
+        if (op1f_sample_get(&op1f_card_clawd_stretch, place, &got) == 0 && got.done == drop_ticket) {
             if (got.answer >= 0) set_clip(place, got.data, (u32)got.answer, got.stereo);
             else if (!page.drop_said) {
                 page.drop_said = 1;
@@ -571,7 +571,7 @@ static void follow_clips() {
             quiet[place] = 0;
         }
     }
-    const u32 riding = op1f_riding(&op1f_card_timestretch, ASK);
+    const u32 riding = op1f_riding(&op1f_card_clawd_stretch, ASK);
     for (u32 place = 0; place < (u32)PLACES; ++place) {
         if (drop_ticket && place == drop_place) continue;
         if (!(riding & (1u << place))) {
@@ -579,7 +579,7 @@ static void follow_clips() {
             continue;
         }
         got.bytes = 0;
-        if (op1f_sample_get(&op1f_card_timestretch, place, &got) != 0 || got.bytes < 36u) continue;
+        if (op1f_sample_get(&op1f_card_clawd_stretch, place, &got) != 0 || got.bytes < 36u) continue;
         if (got.ticket) continue;                                  // a drop under way there
         set_clip(place, got.dropped ? got.data : 0, got.dropped, got.stereo);
     }
@@ -589,7 +589,7 @@ extern "C" void timestretch_frame(const Op1fFrame* now) OP1F_NAMED("timestretch_
 extern "C" void timestretch_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!page.stood) {
-        if (op1f_page_stand_in(&op1f_card_timestretch, ASK, 0)) page.stood = 1;
+        if (op1f_page_stand_in(&op1f_card_clawd_stretch, ASK, 0)) page.stood = 1;
         else if (!page.refusal_said) {
             page.refusal_said = 1;
             op1f_log(2, "../src/main/timestretch.cpp", 1, "timestretch: the base did not take its page");
@@ -599,9 +599,9 @@ extern "C" void timestretch_frame(const Op1fFrame* now) {
         page.mark_said = 1;
         op1f_log(0, "../src/main/timestretch.cpp", 1, "timestretch: sample drop %u", op1f_sample_1);
     }
-    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_timestretch, "timestretch") ? 1u : 0u;
+    if (!page.twice && &op1f_extra_engine_twice != 0) page.twice = op1f_extra_engine_twice(&op1f_card_clawd_stretch, "clawd stretch") ? 1u : 0u;
     follow_clips();
     const u32 how = shown_how, where = shown_where;
-    if (now->page == &op1f_card_timestretch && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP) && where < (u32)PLACES)
+    if (now->page == &op1f_card_clawd_stretch && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP) && where < (u32)PLACES)
         paint(now->canvas, now->ms | 1u, now->shift, where, how);
 }

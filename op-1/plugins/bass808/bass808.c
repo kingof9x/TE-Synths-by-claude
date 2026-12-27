@@ -210,7 +210,7 @@ static void b8_screen_update(void *scr, int dt)
     cw_pct(val[3], k[3]);
     int16_t fill[4] = { k[0], k[1], k[2], k[3] };
     if (op1_shift_held()) { fill[0] = (int16_t)b8_ptime_word(w); fill[1] = (int16_t)cw_k(w[6]); fill[2] = (int16_t)cw_k(w[7]); }
-    cw_frame_draw(r, "808 bass", op1_shift_held() ? "shift" : "sub bass", op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
+    cw_frame_draw(r, "clawd 808 bass", op1_shift_held() ? "shift" : "sub bass", op1_shift_held() ? lab2 : lab, (const char (*)[16])val, fill);
 }
 
 const op1_screen_t SCREEN_bass808 = { b8_screen_init, b8_screen_update };

@@ -25,7 +25,7 @@ enum { TIME = 0, FEEDBACK = 1, TONE = 2, MIX = 3 };
 enum { STATE_BYTES = 262144, HEAD_BYTES = 256, LINE = (STATE_BYTES - HEAD_BYTES) / 2 };
 static_assert(sizeof(fxc_echo) <= HEAD_BYTES, "the echo's head fits in front of its line");
 
-extern "C" const Op1fCard op1f_card_tapeecho OP1F_NAMED("op1f_card_tapeecho");
+extern "C" const Op1fCard op1f_card_clawd_tape_echo OP1F_NAMED("op1f_card_clawd_tape_echo");
 
 static fx::Scratch scratch;
 static fx::Seen seen;
@@ -94,7 +94,7 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        op1f_param_heard(&op1f_card_tapeecho, ASK, where, i, &value[i]);
+        op1f_param_heard(&op1f_card_clawd_tape_echo, ASK, where, i, &value[i]);
     }
     const bool off = (how & (u32)OP1F_SHOWN_OFF) != 0;
     const int length = fx::held(value[TIME], 0, FXC_LENGTHS - 1), ticks = fxc_length_ticks[length];
@@ -149,8 +149,8 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     if (since < 120u) pose.lift -= 3;                       // a nod
     body(canvas, 60, 78, 6, pose);
 
-    clawd::header(canvas, "tape echo", fxc_length_name[length], shift, off);
-    if (shift) { fx::send_slots(canvas, &op1f_card_tapeecho, ASK, where); return; }
+    clawd::header(canvas, "clawd tape echo", fxc_length_name[length], shift, off);
+    if (shift) { fx::send_slots(canvas, &op1f_card_clawd_tape_echo, ASK, where); return; }
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         screen::Text t;
         if (i == (u32)TIME) t.put(fxc_length_name[length]);
@@ -164,10 +164,10 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
 extern "C" void tapeecho_frame(const Op1fFrame* now) OP1F_NAMED("tapeecho_frame");
 extern "C" void tapeecho_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)fx::FRAME_LEVEL_4) return;
-    if (!page.stood && op1f_page_stand_in(&op1f_card_tapeecho, ASK, 0)) page.stood = 1;
+    if (!page.stood && op1f_page_stand_in(&op1f_card_clawd_tape_echo, ASK, 0)) page.stood = 1;
     const u32 how = seen.how, where = seen.where;
-    turns.apply(&op1f_card_tapeecho, ASK, where);
-    if (now->page == &op1f_card_tapeecho && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how, now->shift != 0);
+    turns.apply(&op1f_card_clawd_tape_echo, ASK, where);
+    if (now->page == &op1f_card_clawd_tape_echo && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how, now->shift != 0);
 }
 
 // Shift and a knob on the page: how much of that tape track the effect hears. Everything else is the unit's.

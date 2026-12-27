@@ -33,7 +33,7 @@ enum { CHAOS = 0, FEEDBACK = 1, RATE = 2, MIX = 3 };
 enum { STATE_BYTES = 131072, HEAD_BYTES = 256, LINE = (STATE_BYTES - HEAD_BYTES) / 4 };
 static_assert(sizeof(fxc_spew) <= HEAD_BYTES && (int)LINE > (int)FXC_SPEW_LONGEST, "the head fits, and the lines hold the longest stutter");
 
-extern "C" const Op1fCard op1f_card_spew OP1F_NAMED("op1f_card_spew");
+extern "C" const Op1fCard op1f_card_clawd_spew OP1F_NAMED("op1f_card_clawd_spew");
 
 static fx::Scratch scratch;
 static fx::Seen seen;
@@ -113,7 +113,7 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     int value[VALUES];
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         value[i] = 0;
-        op1f_param_heard(&op1f_card_spew, ASK, where, i, &value[i]);
+        op1f_param_heard(&op1f_card_clawd_spew, ASK, where, i, &value[i]);
     }
     const bool off = (how & (u32)OP1F_SHOWN_OFF) != 0;
     const int chaos = fx::held(value[CHAOS], 0, 100), feedback = fx::held(value[FEEDBACK], 0, 100), rate = fx::held(value[RATE], 0, FXC_RATES - 1);
@@ -139,8 +139,8 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
     screen::Text tag;
     if (ring) tag.put("ring ").fixed((int)((time * 7431u) >> 15), 1).put(" ms");
     else tag.put("stutter ").put(time > 4000u ? "1/16" : "1/32");
-    clawd::header(canvas, "spew", tag.s, shift, off);
-    if (shift) { fx::send_slots(canvas, &op1f_card_spew, ASK, where); return; }
+    clawd::header(canvas, "clawd spew", tag.s, shift, off);
+    if (shift) { fx::send_slots(canvas, &op1f_card_clawd_spew, ASK, where); return; }
     for (u32 i = 0; i < (u32)VALUES; ++i) {
         screen::Text t;
         if (i == (u32)RATE) t.put(fxc_rate_name[rate]);
@@ -152,10 +152,10 @@ static void paint(void* canvas, u32 ms, u32 where, u32 how, bool shift) {
 extern "C" void spew_frame(const Op1fFrame* now) OP1F_NAMED("spew_frame");
 extern "C" void spew_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)fx::FRAME_LEVEL_4) return;
-    if (!page.stood && op1f_page_stand_in(&op1f_card_spew, ASK, 0)) page.stood = 1;
+    if (!page.stood && op1f_page_stand_in(&op1f_card_clawd_spew, ASK, 0)) page.stood = 1;
     const u32 how = seen.how, where = seen.where;
-    turns.apply(&op1f_card_spew, ASK, where);
-    if (now->page == &op1f_card_spew && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how, now->shift != 0);
+    turns.apply(&op1f_card_clawd_spew, ASK, where);
+    if (now->page == &op1f_card_clawd_spew && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) paint(now->canvas, now->ms | 1u, where, how, now->shift != 0);
 }
 
 // Shift and a knob on the page: how much of that tape track the effect hears. Everything else is the unit's.

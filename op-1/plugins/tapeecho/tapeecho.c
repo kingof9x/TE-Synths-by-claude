@@ -124,7 +124,7 @@ static void te_screen_update(void *scr, int dt)
     cw_put(val[2], tone < 13100 ? "dark" : tone > 19700 ? "thin" : "open");
     cw_pct(val[3], k[3]);
     const int16_t fill[4] = { (int16_t)(length * 32767 / (FXC_LENGTHS - 1)), k[1], k[2], k[3] };
-    fx_frame_draw(r, pos, "tape echo", fxc_length_name[length], lab, (const char (*)[16])val, fill);
+    fx_frame_draw(r, pos, "clawd tape echo", fxc_length_name[length], lab, (const char (*)[16])val, fill);
 }
 
 const op1_screen_t SCREEN_tapeecho = { te_screen_init, te_screen_update };

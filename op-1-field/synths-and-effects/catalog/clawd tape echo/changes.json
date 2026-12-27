@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "version": 3,
+      "date": "2026-12-27",
+      "items": [
+        "New name: clawd tape echo."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "items": [
+        "Hold shift: a send for each of tape tracks 1 to 4, on the master effect."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "items": [
+        "A tape echo in time with the tempo, in the effect lists.",
+        "Repeats darken or thin with tone, and the pitch slides when time changes."
+      ]
+    }
+  ]
+}

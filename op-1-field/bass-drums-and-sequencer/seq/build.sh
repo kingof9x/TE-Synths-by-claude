@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds "acid seq.pack" with open-field's own tools.
+# Builds "clawd acid seq.pack" with open-field's own tools.
 #   seq/build.sh <open-field checkout> [output file]
 # The open-field checkout needs open-xy and its Blackfin toolchain in open-xy/
 # (open-field docs/build.md). This copies the pack's sources into the checkout
@@ -8,7 +8,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 of=$(cd "$1" && pwd)
-out=${2:-$here/acid seq.pack}
+out=${2:-$here/clawd acid seq.pack}
 rm -rf "$of/acid-seq" "$of"/build/acid_seq*
 mkdir "$of/acid-seq"
 cp "$here"/*.h "$here"/*.cpp "$here"/*.json "$here"/../common/*.h "$of/acid-seq/"

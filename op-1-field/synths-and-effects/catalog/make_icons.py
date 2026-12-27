@@ -20,9 +20,9 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 # The scene on a 480 x 224 screen: left, top, right, bottom.
 SCENES = {
-    "acidrain": (140, 22, 345, 165), "macroosc": (130, 30, 350, 160), "timestretch": (60, 24, 420, 160),
-    "syncdelay": (20, 40, 420, 150), "tapeecho": (30, 28, 450, 152), "spew": (6, 32, 330, 154),
-    "808 bass": (120, 28, 360, 165), "808 drums": (95, 28, 465, 165), "drums909": (105, 22, 385, 165), "acid seq": (130, 37, 400, 160),
+    "clawd acid rain": (140, 22, 345, 165), "clawd macro osc": (130, 30, 350, 160), "clawd stretch": (60, 24, 420, 160),
+    "clawd syncdelay": (20, 40, 420, 150), "clawd tape echo": (30, 28, 450, 152), "clawd spew": (6, 32, 330, 154),
+    "clawd 808 bass": (120, 28, 360, 165), "clawd 808 drums": (95, 28, 465, 165), "clawd 909 drums": (105, 22, 385, 165), "clawd acid seq": (130, 37, 400, 160),
 }
 
 

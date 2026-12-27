@@ -173,7 +173,28 @@ static const uint8_t cw_font[95 * 7] = {
 };
 static inline int cw_len(const char *s) { int n = 0; while (s[n]) n++; return n; }
 static inline int cw_tw(const char *s, int k) { int n = cw_len(s); return n ? (6 * n - 1) * k : 0; }
-static inline int cw_pop5(int b) { return (b & 1) + (b >> 1 & 1) + (b >> 2 & 1) + (b >> 3 & 1) + (b >> 4 & 1); }
+/* a letter's dots as boxes: `rows` lines of `wide` bits (the leftmost highest), turned on its side when `down`. Answers
+ * how many boxes; draws them when there is a colour. */
+static inline int cw_glyph(void *r, int x, int y, const uint8_t *g, int rows, int wide, int k, int down, const uint8_t *c)
+{
+    int boxes = 0;
+    for (int row = 0; row < rows; row++)
+        for (int q = 0; q < wide; q++) {
+            if (!(g[row] >> (wide - 1 - q) & 1)) continue;
+            const int q0 = q;
+            while (q < wide && (g[row] >> (wide - 1 - q) & 1)) q++;
+            const int run = ((1 << (q - q0)) - 1) << (wide - q);                      /* these dots .. */
+            const int around = run | run << 1 | run >> 1;                             /* .. and the ones beside them */
+            if (row && (g[row - 1] & around) == run) continue;                        /* in the box begun above */
+            int end = row + 1;
+            while (end < rows && (g[end] & around) == run) end++;
+            boxes++;
+            if (!c) continue;
+            if (down) cw_box(r, x + row * k, y + q0 * k, (end - row) * k, (q - q0) * k, c);
+            else cw_box(r, x + q0 * k, y + row * k, (q - q0) * k, (end - row) * k, c);
+        }
+    return boxes;
+}
 static inline void cw_str(void *r, int x, int y, const char *s, int k, const uint8_t *c)
 {
     for (; *s; s++, x += 6 * k) {
@@ -181,27 +202,13 @@ static inline void cw_str(void *r, int x, int y, const char *s, int k, const uin
         if (n < 0 || n > 94) n = 31;
         if (n == 0 || x < 0 || x + 5 * k > 320 || y < 0 || y + 7 * k > 160) continue;
         const uint8_t *g = &cw_font[n * 7];
-        /* one box per run of dots, along the rows or down the columns, whichever takes fewer boxes */
-        int across = 0, down = 0;
-        for (int row = 0; row < 7; row++) across += cw_pop5(g[row] & ~(g[row] >> 1) & 31);
-        for (int row = 0; row < 7; row++) down += cw_pop5(g[row] & ~(row ? g[row - 1] : 0) & 31);
-        if (across <= down) {
-            for (int row = 0; row < 7; row++)
-                for (int q = 0; q < 5; q++) {
-                    if (!(g[row] >> (4 - q) & 1)) continue;
-                    int q0 = q;
-                    while (q < 5 && (g[row] >> (4 - q) & 1)) q++;
-                    cw_box(r, x + q0 * k, y + row * k, (q - q0) * k, k, c);
-                }
-        } else {
-            for (int q = 0; q < 5; q++)
-                for (int row = 0; row < 7; row++) {
-                    if (!(g[row] >> (4 - q) & 1)) continue;
-                    int r0 = row;
-                    while (row < 7 && (g[row] >> (4 - q) & 1)) row++;
-                    cw_box(r, x + q * k, y + r0 * k, k, (row - r0) * k, c);
-                }
-        }
+        /* one box per run of dots, a run that the rows (or columns) after it repeat in the same box; along the rows or
+         * down the columns, whichever takes fewer boxes */
+        uint8_t col[5] = { 0 };
+        for (int row = 0; row < 7; row++)
+            for (int q = 0; q < 5; q++) col[q] |= (uint8_t)((g[row] >> (4 - q) & 1) << (6 - row));
+        const int down = cw_glyph(r, x, y, col, 5, 7, k, 1, 0) < cw_glyph(r, x, y, g, 7, 5, k, 0, 0);
+        cw_glyph(r, x, y, down ? col : g, down ? 5 : 7, down ? 7 : 5, k, down, c);
     }
 }
 static inline void cw_str_mid(void *r, int mid, int y, const char *s, int k, const uint8_t *c)

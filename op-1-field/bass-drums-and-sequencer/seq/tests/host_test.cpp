@@ -24,7 +24,7 @@
 
 // ------------------------------------------------------------------ what the base would offer
 
-extern "C" const Op1fCard op1f_card_acid_seq = {};
+extern "C" const Op1fCard op1f_card_clawd_acid_seq = {};
 
 struct Event { unsigned at; bool on; unsigned note, velocity; };
 static std::vector<Event> events;
@@ -445,7 +445,7 @@ static char canvas_dummy[4];
 
 static void frame(bool page = true) {
     std::memset(&frame_now, 0, sizeof frame_now);
-    frame_now.bytes = 40; frame_now.ms = ms_now; frame_now.page = page ? &op1f_card_acid_seq : 0;
+    frame_now.bytes = 40; frame_now.ms = ms_now; frame_now.page = page ? &op1f_card_clawd_acid_seq : 0;
     frame_now.canvas = page ? canvas_dummy : 0;
     acid_frame(&frame_now);
     ms_now += 16;

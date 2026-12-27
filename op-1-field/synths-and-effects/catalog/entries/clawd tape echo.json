@@ -1,0 +1,27 @@
+{
+  "id": "clawd tape echo",
+  "author": "kingof9x",
+  "status": "listed",
+  "stage": "beta",
+  "categories": [
+    "effects"
+  ],
+  "description": "A tape echo in time with the tempo: repeats that darken, pitch slides and a little wobble.",
+  "repository": "https://github.com/kingof9x/TE-Synths-by-claude",
+  "follow": "main",
+  "path": "op-1-field/synths-and-effects/packs/clawd tape echo.pack",
+  "version": 3,
+  "firmware": "1.7.3",
+  "needs": [],
+  "folders": [],
+  "picture": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd tape echo/picture.png"
+  },
+  "changes": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd tape echo/changes.json"
+  },
+  "manual": {
+    "path": "op-1-field/synths-and-effects/catalog/clawd tape echo/manual.md"
+  },
+  "report": "https://github.com/kingof9x/TE-Synths-by-claude/issues"
+}

@@ -17,16 +17,16 @@ FIELD, KITS, OG, XY = "op-1-field/synths-and-effects", "op-1-field/bass-drums-an
 
 # id: name, OP-1 Field pack, its licence notes, original OP-1 plugin file, its sounds folder, OP-XY machine folder
 THINGS = {
-    "acidrain": ("acid rain", f"{FIELD}/packs/acidrain.pack", f"{FIELD}/acidrain", "acid_rain", "acidrain", "acidrain"),
-    "macroosc": ("macro osc", f"{FIELD}/packs/macroosc.pack", f"{FIELD}/macroosc", "macro_osc", "macroosc", "macroosc"),
-    "timestretch": ("timestretch", f"{FIELD}/packs/timestretch.pack", f"{FIELD}/timestretch", "timestretch", "timestretch", "stretch"),
-    "bass808": ("808 bass", f"{KITS}/bass808/808 bass.pack", f"{KITS}/bass808", "808_bass", "bass808", "bass808"),
-    "drums808": ("808 drums", f"{KITS}/drums808/808 drums.pack", f"{KITS}/drums808", "808_drums", None, "drums808"),
-    "drums909": ("909 drums", f"{KITS}/drums909/drums909.pack", f"{KITS}/drums909", "909_drums", None, "drums909"),
-    "acidseq": ("acid seq", f"{KITS}/seq/acid seq.pack", f"{KITS}/seq", "acid_seq", None, "acidseq"),
-    "syncdelay": ("sync delay", f"{FIELD}/packs/syncdelay.pack", f"{FIELD}/syncdelay", "sync_delay", None, "syncdelay"),
-    "tapeecho": ("tape echo", f"{FIELD}/packs/tapeecho.pack", f"{FIELD}/tapeecho", "tape_echo", None, "tapeecho"),
-    "spew": ("spew", f"{FIELD}/packs/spew.pack", f"{FIELD}/spew", "spew", None, "spew"),
+    "acidrain": ("clawd acid rain", f"{FIELD}/packs/clawd acid rain.pack", f"{FIELD}/acidrain", "clawd_acid_rain", "clawd acid rain", "acidrain"),
+    "macroosc": ("clawd macro osc", f"{FIELD}/packs/clawd macro osc.pack", f"{FIELD}/macroosc", "clawd_macro_osc", "clawd macro osc", "macroosc"),
+    "timestretch": ("clawd stretch", f"{FIELD}/packs/clawd stretch.pack", f"{FIELD}/timestretch", "clawd_stretch", "clawd stretch", "stretch"),
+    "bass808": ("clawd 808 bass", f"{KITS}/bass808/clawd 808 bass.pack", f"{KITS}/bass808", "clawd_808_bass", "clawd 808 bass", "bass808"),
+    "drums808": ("clawd 808 drums", f"{KITS}/drums808/clawd 808 drums.pack", f"{KITS}/drums808", "clawd_808_drums", None, "drums808"),
+    "drums909": ("clawd 909 drums", f"{KITS}/drums909/clawd 909 drums.pack", f"{KITS}/drums909", "clawd_909_drums", None, "drums909"),
+    "acidseq": ("clawd acid seq", f"{KITS}/seq/clawd acid seq.pack", f"{KITS}/seq", "clawd_acid_seq", None, "acidseq"),
+    "syncdelay": ("clawd syncdelay", f"{FIELD}/packs/clawd syncdelay.pack", f"{FIELD}/syncdelay", "clawd_syncdelay", None, "syncdelay"),
+    "tapeecho": ("clawd tape echo", f"{FIELD}/packs/clawd tape echo.pack", f"{FIELD}/tapeecho", "clawd_tape_echo", None, "tapeecho"),
+    "spew": ("clawd spew", f"{FIELD}/packs/clawd spew.pack", f"{FIELD}/spew", "clawd_spew", None, "spew"),
 }
 
 INSTALL = {

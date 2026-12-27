@@ -12,46 +12,46 @@
  */
 .section .rodata
 .balign 4
-.global op1f_card_acid_seq_level
-.type op1f_card_acid_seq_level, STT_OBJECT
-op1f_card_acid_seq_level:
+.global op1f_card_clawd_acid_seq_level
+.type op1f_card_clawd_acid_seq_level, STT_OBJECT
+op1f_card_clawd_acid_seq_level:
     .long op1f_level_5
-.size op1f_card_acid_seq_level, .-op1f_card_acid_seq_level
-.global op1f_card_acid_seq
-.type op1f_card_acid_seq, STT_OBJECT
-op1f_card_acid_seq:
-    .long 0x44524143, 64, 5, 2
-    .ascii "acid seq"
-    .fill 8, 1, 0
+.size op1f_card_clawd_acid_seq_level, .-op1f_card_clawd_acid_seq_level
+.global op1f_card_clawd_acid_seq
+.type op1f_card_clawd_acid_seq, STT_OBJECT
+op1f_card_clawd_acid_seq:
+    .long 0x44524143, 64, 5, 3
+    .ascii "clawd acid seq"
+    .fill 2, 1, 0
     .long acid_frame
     .long 0
     .long 0
     .long acid_input
-    .long op1f_card_acid_seq_folders
+    .long op1f_card_clawd_acid_seq_folders
     .long 1
-    .long op1f_card_acid_seq_asks
+    .long op1f_card_clawd_acid_seq_asks
     .long 1
-.size op1f_card_acid_seq, .-op1f_card_acid_seq
-.global op1f_card_acid_seq_folders
-.type op1f_card_acid_seq_folders, STT_OBJECT
-op1f_card_acid_seq_folders:
-    .ascii "acid seq"
-    .fill 8, 1, 0
-    .ascii "acid seq"
-    .fill 8, 1, 0
+.size op1f_card_clawd_acid_seq, .-op1f_card_clawd_acid_seq
+.global op1f_card_clawd_acid_seq_folders
+.type op1f_card_clawd_acid_seq_folders, STT_OBJECT
+op1f_card_clawd_acid_seq_folders:
+    .ascii "clawd acid seq"
+    .fill 2, 1, 0
+    .ascii "clawd acid seq"
+    .fill 2, 1, 0
     .long 0
-.size op1f_card_acid_seq_folders, .-op1f_card_acid_seq_folders
-.global op1f_card_acid_seq_asks
-.type op1f_card_acid_seq_asks, STT_OBJECT
-op1f_card_acid_seq_asks:
-    .long 1, 48, op1f_card_acid_seq_ask_0
-.size op1f_card_acid_seq_asks, .-op1f_card_acid_seq_asks
-.global op1f_card_acid_seq_ask_0
-.type op1f_card_acid_seq_ask_0, STT_OBJECT
-op1f_card_acid_seq_ask_0:
+.size op1f_card_clawd_acid_seq_folders, .-op1f_card_clawd_acid_seq_folders
+.global op1f_card_clawd_acid_seq_asks
+.type op1f_card_clawd_acid_seq_asks, STT_OBJECT
+op1f_card_clawd_acid_seq_asks:
+    .long 1, 48, op1f_card_clawd_acid_seq_ask_0
+.size op1f_card_clawd_acid_seq_asks, .-op1f_card_clawd_acid_seq_asks
+.global op1f_card_clawd_acid_seq_ask_0
+.type op1f_card_clawd_acid_seq_ask_0, STT_OBJECT
+op1f_card_clawd_acid_seq_ask_0:
     .long 48
-    .ascii "acid"
-    .fill 12, 1, 0
+    .ascii "clawd-acid-seq"
+    .fill 2, 1, 0
     .long 1
     .long acid_shown
     .long acid_tick
@@ -59,4 +59,4 @@ op1f_card_acid_seq_ask_0:
     .long acid_run
     .long 0
     .long 0
-.size op1f_card_acid_seq_ask_0, .-op1f_card_acid_seq_ask_0
+.size op1f_card_clawd_acid_seq_ask_0, .-op1f_card_clawd_acid_seq_ask_0

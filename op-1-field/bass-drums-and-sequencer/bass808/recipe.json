@@ -1,7 +1,7 @@
 {
-  "about": "808 bass: a melodic, boomy sine bass synth engine (open-field levels 9 and 10), played across the keyboard like any synth. Pitch punch at note start, optional click, its own decay, soft-clip drive with a low-pass tone control, a sub octave and a DC-blocking high-pass. Eight values: punch, punch time, decay, drive on the knobs; tone, click, sub, level with shift. 64 bytes of working memory a voice. Two sounds of its own, long boom and trap slide. T1 shows the eight values as the sound plays them. It changes no place of the firmware and needs the base. MIT License.",
-  "name": "808 bass",
-  "version": 1,
+  "about": "clawd 808 bass: a melodic, boomy sine bass synth engine (open-field levels 9 and 10), played across the keyboard like any synth. Pitch punch at note start, optional click, its own decay, soft-clip drive with a low-pass tone control, a sub octave and a DC-blocking high-pass. Eight values: punch, punch time, decay, drive on the knobs; tone, click, sub, level with shift. 64 bytes of working memory a voice. Two sounds of its own, long boom and trap slide. T1 shows the eight values as the sound plays them. It changes no place of the firmware and needs the base. MIT License.",
+  "name": "clawd 808 bass",
+  "version": 2,
   "interface": 1,
   "build": "build_bass808",
   "sources": [
@@ -22,7 +22,7 @@
     "asks": [
       {
         "kind": "engine",
-        "name": "808 bass",
+        "name": "clawd 808 bass",
         "stereo": false,
         "cycles": 32000,
         "voice_bytes": 64,
@@ -82,12 +82,24 @@
         ],
         "sounds": [
           {
-            "name": "long boom",
-            "file": "long_boom.json"
+            "name": "short thump",
+            "file": "short_thump.json"
           },
           {
-            "name": "trap slide",
-            "file": "trap_slide.json"
+            "name": "dirty",
+            "file": "dirty.json"
+          },
+          {
+            "name": "sub only",
+            "file": "sub_only.json"
+          },
+          {
+            "name": "kick bass",
+            "file": "kick_bass.json"
+          },
+          {
+            "name": "endless",
+            "file": "endless.json"
           }
         ]
       }

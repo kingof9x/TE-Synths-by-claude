@@ -148,7 +148,7 @@ static void sp_screen_update(void *scr, int dt)
     else cw_put(cw_put(tag, "stutter "), time > 4000u ? "1/16" : "1/32");
     cw_pct(val[0], k[0]); cw_pct(val[1], k[1]); cw_put(val[2], fxc_rate_name[rate]); cw_pct(val[3], k[3]);
     const int16_t fill[4] = { k[0], k[1], (int16_t)(rate * 32767 / (FXC_RATES - 1)), k[3] };
-    fx_frame_draw(r, pos, "spew", tag, lab, (const char (*)[16])val, fill);
+    fx_frame_draw(r, pos, "clawd spew", tag, lab, (const char (*)[16])val, fill);
 }
 
 const op1_screen_t SCREEN_spew = { sp_screen_init, sp_screen_update };

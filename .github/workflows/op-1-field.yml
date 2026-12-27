@@ -71,9 +71,9 @@ jobs:
           if [ -d packs ]; then
             for f in packs/*.pack; do same "$f" "out/$(basename "$f")"; done
           else
-            same "bass808/808 bass.pack" "out/808 bass.pack"
-            same "drums808/808 drums.pack" "out/808 drums.pack"
-            same "drums909/drums909.pack" "out/909 drums.pack"
-            same "seq/acid seq.pack" "out/acid seq.pack"
+            same "bass808/clawd 808 bass.pack" "out/clawd 808 bass.pack"
+            same "drums808/clawd 808 drums.pack" "out/clawd 808 drums.pack"
+            same "drums909/clawd 909 drums.pack" "out/clawd 909 drums.pack"
+            same "seq/clawd acid seq.pack" "out/clawd acid seq.pack"
           fi
           exit $bad

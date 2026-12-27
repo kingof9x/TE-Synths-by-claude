@@ -131,7 +131,7 @@ static void d9_screen_update(void *scr, int dt)
 
     char val[4][16];
     dk_values(k, val);
-    cw_frame_draw(r, "909 drums", hits ? d9_sounds[key].name : "play a key", lab, (const char (*)[16])val, k);
+    cw_frame_draw(r, "clawd 909 drums", hits ? d9_sounds[key].name : "play a key", lab, (const char (*)[16])val, k);
 }
 
 const op1_screen_t SCREEN_drums909 = { d9_screen_init, d9_screen_update };

@@ -148,7 +148,7 @@ static void d8_screen_update(void *scr, int dt)
     char val[4][16];
     for (int i = 0; i < 4; i++) k[i] = (int16_t)cw_k(k[i]);
     dk_values(k, val);
-    cw_frame_draw(r, "808 drums", hits ? d8_sounds[key].name : "play a key", lab, (const char (*)[16])val, k);
+    cw_frame_draw(r, "clawd 808 drums", hits ? d8_sounds[key].name : "play a key", lab, (const char (*)[16])val, k);
 }
 
 const op1_screen_t SCREEN_drums808 = { d8_screen_init, d8_screen_update };

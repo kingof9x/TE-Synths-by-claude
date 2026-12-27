@@ -5,7 +5,7 @@
 #include "../tapeecho.cpp"
 #include "../../common/host/fxsends.h"
 
-extern "C" const Op1fCard op1f_card_tapeecho = Op1fCard();
+extern "C" const Op1fCard op1f_card_clawd_tape_echo = Op1fCard();
 static unsigned char memory[STATE_BYTES] __attribute__((aligned(4)));
 static Stereo film_sound;
 
@@ -57,7 +57,7 @@ int main(int argc, char** argv) {
         tapeecho_shown(0, OP1F_SHOWN_UP);
         film_sound = fx_loop(120, 2, 0);
         static bool fresh = true;
-        fx_film(tapeecho_frame, &op1f_card_tapeecho, dir + "/tapeecho_film", 100, 1000, [](int k) {
+        fx_film(tapeecho_frame, &op1f_card_clawd_tape_echo, dir + "/tapeecho_film", 100, 1000, [](int k) {
             Stereo part;
             const size_t from = (size_t)k * 1764 / 64 * 64, to = (size_t)(k + 1) * 1764 / 64 * 64;
             part.left.assign(film_sound.left.begin() + from, film_sound.left.begin() + to);
@@ -67,12 +67,12 @@ int main(int argc, char** argv) {
         const int ends[3][4] = {{0, 0, 0, 0}, {10, 98, 100, 100}, {5, 98, 50, 50}};
         for (int e = 0; e < 3; ++e) {
             for (int i = 0; i < 4; ++i) host_values[0][i] = ends[e][i];
-            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_tapeecho, 0, (void*)1};
+            Op1fFrame fr = {40, 1, 0, 0, 0, 0, 0, &op1f_card_clawd_tape_echo, 0, (void*)1};
             host_check_page(tapeecho_frame, fr, 200, 400, e == 0 ? "tape echo, knobs low" : e == 1 ? "tape echo, knobs high" : "tape echo, mixed");
         }
         tapeecho_shown(0, OP1F_SHOWN_UP | OP1F_SHOWN_OFF);
         host_paint_file = fopen((dir + "/tapeecho_off.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_tapeecho, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 0, 0, &op1f_card_clawd_tape_echo, 0, (void*)1};
         tapeecho_frame(&fr);
         fclose(host_paint_file);
         host_paint_file = 0;
@@ -82,10 +82,10 @@ int main(int argc, char** argv) {
         static const int knobs[5] = {2, 40, 50, 100, 0};
         fx_check_sends(tapeecho_process, memory, other, knobs);
         tapeecho_shown(OP1F_PLACE_MASTER, OP1F_SHOWN_UP);
-        fx_check_turns(tapeecho_input, tapeecho_frame, &op1f_card_tapeecho);
+        fx_check_turns(tapeecho_input, tapeecho_frame, &op1f_card_clawd_tape_echo);
         host_more[1] = 40; host_more[3] = 0;
         host_paint_file = fopen((dir + "/tapeecho_shift.page").c_str(), "w");
-        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_tapeecho, 0, (void*)1};
+        Op1fFrame fr = {40, 1, 5000, 0, 0, 1, 0, &op1f_card_clawd_tape_echo, 0, (void*)1};
         fr.shift = 1;
         tapeecho_frame(&fr);
         fclose(host_paint_file);

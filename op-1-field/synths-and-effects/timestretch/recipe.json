@@ -1,7 +1,7 @@
 {
   "about": "Timestretch for the OP-1 Field: plays a clip dropped from the tape, as a synth engine in the unit's engine list (shift and T1 on a synth sound). Repitch like a tape, or timestretch: the clip keeps the project's tempo while the keys set its pitch (the splice of etcetc000/open-xy-core-machines' Timestretch, from Capicola; AGPL-3.0). Knobs start, end, pitch, tempo; with shift play, reverse, mode, volume. Needs base 39 or later.",
-  "name": "timestretch",
-  "version": 2,
+  "name": "clawd stretch",
+  "version": 3,
   "interface": 1,
   "build": "build_timestretch",
   "sources": [
@@ -22,7 +22,7 @@
     "asks": [
       {
         "kind": "engine",
-        "name": "timestretch",
+        "name": "clawd stretch",
         "stereo": false,
         "cycles": 30000,
         "voice_bytes": 128,
@@ -81,18 +81,6 @@
           }
         ],
         "sounds": [
-          {
-            "name": "tape",
-            "file": "tape.json"
-          },
-          {
-            "name": "stretch",
-            "file": "stretch.json"
-          },
-          {
-            "name": "reverse",
-            "file": "reverse.json"
-          },
           {
             "name": "half speed",
             "file": "half_speed.json"

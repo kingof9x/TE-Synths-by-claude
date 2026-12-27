@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "acidrain",
-  "name": "Acid Rain",
+  "name": "Clawd Acid Rain",
   "parameters": [
     {
       "id": "cutoff",
